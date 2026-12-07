@@ -36,7 +36,6 @@ function useIsNarrow() {
   return narrow;
 }
 
-
 /** Pick the drawing to open on start: the last opened one, else the first. */
 function pickInitialActiveId(drawings) {
   const stored = storage.getActiveId();
