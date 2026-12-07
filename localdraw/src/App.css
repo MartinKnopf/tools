@@ -281,11 +281,6 @@ body,
     left: 0;
   }
 
-  /* Excalidraw's UI layer is z-index 4. The closed panel stays below its menus. */
-  .sidebar.closed {
-    z-index: 4;
-  }
-
   .sidebar.open {
     z-index: 10;
     top: 0;
@@ -294,7 +289,9 @@ body,
     box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
   }
 
+  /* Excalidraw's UI layer is z-index 4. The closed panel stays below its menus. */
   .sidebar.closed {
+    z-index: 4;
     top: 80px;
     left: 8px;
     width: auto;

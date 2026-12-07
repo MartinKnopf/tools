@@ -47,7 +47,10 @@ function useNow() {
   return now;
 }
 
-/** Inline text field to rename a drawing. Enter or blur saves, Escape cancels. */
+/**
+ * Inline text field to rename a drawing. Enter or blur saves, Escape cancels.
+ * Calls onDone(name or null, byKey).
+ */
 function RenameInput({ name, onDone }) {
   const [value, setValue] = useState(name);
   const doneRef = useRef(false);
@@ -56,10 +59,10 @@ function RenameInput({ name, onDone }) {
   const inputRef = useRef(null);
   useEffect(() => inputRef.current?.select(), []);
 
-  const finish = (save) => {
+  const finish = (save, byKey) => {
     if (doneRef.current) return;
     doneRef.current = true;
-    onDone(save ? value.trim() : null);
+    onDone(save ? value.trim() : null, byKey);
   };
 
   return (
@@ -71,10 +74,10 @@ function RenameInput({ name, onDone }) {
       value={value}
       maxLength={100}
       onChange={(e) => setValue(e.target.value)}
-      onBlur={() => finish(true)}
+      onBlur={() => finish(true, false)}
       onKeyDown={(e) => {
-        if (e.key === 'Enter') finish(true);
-        if (e.key === 'Escape') finish(false);
+        if (e.key === 'Enter') finish(true, true);
+        if (e.key === 'Escape') finish(false, true);
       }}
     />
   );
@@ -145,7 +148,7 @@ export default function Sidebar({
                   {renamingId === drawing.id ? (
                     <RenameInput
                       name={drawing.name}
-                      onDone={(name) => onRename(drawing.id, name)}
+                      onDone={(name, byKey) => onRename(drawing.id, name, byKey)}
                     />
                   ) : (
                     <>

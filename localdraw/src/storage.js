@@ -27,6 +27,9 @@ export const DEFAULT_BACKGROUND = '#ffffff';
 /** Thrown when localStorage has no space left for a save. */
 export class StorageFullError extends Error {}
 
+/** Thrown when a drawing to save is no longer in the list (deleted in another tab). */
+export class DrawingMissingError extends Error {}
+
 function drawingKey(id) {
   return `localdraw:drawing:${id}`;
 }
@@ -98,22 +101,38 @@ export function createDrawing() {
 }
 
 /**
+ * Keep only elements that are not deleted, and only the image files they use.
+ * Undo history is not stored, so deleted elements and their images only use space.
+ */
+function compactScene(elements, files) {
+  const visible = elements.filter((element) => !element.isDeleted);
+  const fileIds = new Set(visible.map((element) => element.fileId).filter(Boolean));
+  const usedFiles = Object.fromEntries(
+    Object.entries(files || {}).filter(([fileId]) => fileIds.has(fileId))
+  );
+  return { elements: visible, files: usedFiles };
+}
+
+/**
  * Save the scene of a drawing. Only a small set of appState fields is kept.
  *
  * Set `contentChanged` when elements or files changed: this also updates the
  * "last edited" time. Without it, only the view (zoom, scroll, background) is
  * saved and the stored elements are kept. So a second tab that only scrolls
  * does not overwrite drawing changes made in another tab.
+ *
+ * Throws DrawingMissingError when another tab deleted the drawing, so its
+ * scene is not written back.
  */
 export function saveDrawingData(id, { elements, appState, files }, contentChanged) {
-  // Another tab can delete the drawing. Do not write its scene back then.
   const drawings = getDrawingList();
   const drawing = drawings.find((d) => d.id === id);
-  if (!drawing) return;
+  if (!drawing) throw new DrawingMissingError();
 
   const stored = contentChanged ? null : getDrawingData(id);
+  const scene = stored ? { elements: stored.elements, files: stored.files } : compactScene(elements, files);
   writeJSON(drawingKey(id), {
-    elements: stored?.elements ?? elements,
+    elements: scene.elements ?? [],
     appState: {
       viewBackgroundColor: appState?.viewBackgroundColor,
       theme: appState?.theme,
@@ -121,7 +140,7 @@ export function saveDrawingData(id, { elements, appState, files }, contentChange
       scrollX: appState?.scrollX,
       scrollY: appState?.scrollY,
     },
-    files: stored?.files ?? files ?? {},
+    files: scene.files ?? {},
   });
 
   if (contentChanged) {

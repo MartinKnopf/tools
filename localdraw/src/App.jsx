@@ -78,11 +78,10 @@ export default function App() {
     try {
       storage.saveDrawingData(pending.id, pending.scene, pending.contentChanged);
     } catch (error) {
-      setSaveError(
-        error instanceof storage.StorageFullError
-          ? STORAGE_FULL_MESSAGE
-          : 'Could not save the drawing. Recent changes are not saved.'
-      );
+      if (error instanceof storage.StorageFullError) setSaveError(STORAGE_FULL_MESSAGE);
+      else if (error instanceof storage.DrawingMissingError) {
+        setSaveError('This drawing was deleted in another tab. Recent changes are not saved.');
+      } else setSaveError('Could not save the drawing. Recent changes are not saved.');
       return false;
     }
     pendingRef.current = null;
@@ -157,11 +156,11 @@ export default function App() {
   };
 
   // Create a drawing, open it, and let the user type a name. When the current
-  // drawing cannot be saved, storage is full: keep its changes pending.
+  // drawing cannot be saved, keep its changes pending and its error shown.
   const createDrawing = () => {
+    if (!flushSave()) return;
     let drawing;
     try {
-      if (!flushSave()) throw new storage.StorageFullError();
       drawing = storage.createDrawing();
     } catch {
       setSaveError('Browser storage is full. Delete drawings or images to make a new one.');
@@ -176,11 +175,11 @@ export default function App() {
     setRenamingId(drawing.id);
   };
 
-  // Finish renaming. `name` is null when the user cancelled.
-  // Then focus the canvas, so shortcuts work at once.
-  const renameDrawing = (id, name) => {
+  // Finish renaming. `name` is null when the user cancelled. After Enter or
+  // Escape on desktop, focus the canvas, so shortcuts work at once.
+  const renameDrawing = (id, name, byKey) => {
     setRenamingId(null);
-    document.querySelector('.canvas .excalidraw')?.focus();
+    if (byKey && !isNarrow()) document.querySelector('.canvas .excalidraw')?.focus();
     if (!name) return;
     try {
       storage.renameDrawing(id, name);
@@ -197,8 +196,9 @@ export default function App() {
     const index = drawings.findIndex((d) => d.id === id);
     if (!confirm(`Delete "${drawings[index].name}"? This cannot be undone.`)) return;
 
-    // There is always one drawing: make the replacement before the delete
-    if (drawings.length === 1) {
+    // There is always one drawing: make the replacement before the delete.
+    // Check the stored list, because another tab can have changed it.
+    if (storage.getDrawingList().every((d) => d.id === id)) {
       try {
         storage.createDrawing();
       } catch {
@@ -217,7 +217,9 @@ export default function App() {
     setDrawings(list);
     setStorageBytes(storage.getStorageBytes());
 
-    if (wasActive) setActiveId(list[Math.min(index, list.length - 1)].id);
+    if (wasActive || !list.some((d) => d.id === activeId)) {
+      setActiveId(list[Math.min(index, list.length - 1)].id);
+    }
     // Deleting frees space, so try again to save changes that failed before
     if (flushSave()) setSaveError(null);
   };
