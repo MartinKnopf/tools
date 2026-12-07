@@ -1,22 +1,23 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Excalidraw } from '@excalidraw/excalidraw';
+import { Excalidraw, hashElementsVersion } from '@excalidraw/excalidraw';
 import '@excalidraw/excalidraw/index.css';
 import './App.css';
 import Sidebar from './Sidebar.jsx';
 import * as storage from './storage.js';
 
 const SAVE_DELAY_MS = 300;
-const NARROW_QUERY = '(max-width: 640px)';
+// Same width as Excalidraw's own phone layout. Keep in sync with App.css.
+const NARROW_QUERY = '(max-width: 730px)';
 const STORAGE_FULL_MESSAGE =
   'Browser storage is full. Recent changes are not saved. Delete drawings or images to free space.';
 
 /**
  * Return a value that changes when the drawing content changes, but not on
- * zoom, scroll or selection. Element versions only go up, so the sum works.
+ * zoom, scroll or selection. Excalidraw gives each element a new random
+ * versionNonce on every change, and the hash includes it.
  */
 function contentVersion(elements, files) {
-  const sum = elements.reduce((total, element) => total + element.version, 0);
-  return `${elements.length}:${sum}:${Object.keys(files || {}).length}`;
+  return `${hashElementsVersion(elements)}:${Object.keys(files || {}).join(',')}`;
 }
 
 /** Load the drawing list. Create a first drawing if the list is empty. */
@@ -86,8 +87,10 @@ export default function App() {
     }
     pendingRef.current = null;
     setSaveError(null);
-    if (pending.contentChanged) setDrawings(storage.getDrawingList());
-    setStorageBytes(storage.getStorageBytes());
+    if (pending.contentChanged) {
+      setDrawings(storage.getDrawingList());
+      setStorageBytes(storage.getStorageBytes());
+    }
     return true;
   }, []);
 
@@ -148,35 +151,45 @@ export default function App() {
 
   // Open another drawing. On phones, close the sidebar to show the canvas.
   const openDrawing = (id) => {
+    if (id !== activeId && !confirmLeave()) return;
     if (isNarrow()) setSidebarOpen(false);
-    if (id === activeId || !confirmLeave()) return;
     setActiveId(id);
   };
 
-  // Create a drawing, open it, and let the user type a name
+  // Create a drawing, open it, and let the user type a name. When the current
+  // drawing cannot be saved, storage is full: keep its changes pending.
   const createDrawing = () => {
-    if (!confirmLeave()) return;
+    let drawing;
     try {
-      const drawing = storage.createDrawing();
-      setDrawings(storage.getDrawingList());
-      setActiveId(drawing.id);
-      setSidebarOpen(true);
-      setRenamingId(drawing.id);
+      if (!flushSave()) throw new storage.StorageFullError();
+      drawing = storage.createDrawing();
     } catch {
       setSaveError('Browser storage is full. Delete drawings or images to make a new one.');
+      return;
     }
+    setSaveError(null);
+    setDrawings(storage.getDrawingList());
+    setStorageBytes(storage.getStorageBytes());
+    setActiveId(drawing.id);
+    setSidebarOpen(true);
+    if (!isNarrow()) storage.setSidebarOpen(true);
+    setRenamingId(drawing.id);
   };
 
   // Finish renaming. `name` is null when the user cancelled.
+  // Then focus the canvas, so shortcuts work at once.
   const renameDrawing = (id, name) => {
     setRenamingId(null);
+    document.querySelector('.canvas .excalidraw')?.focus();
     if (!name) return;
     try {
       storage.renameDrawing(id, name);
-      setDrawings(storage.getDrawingList());
     } catch {
       setSaveError('Browser storage is full. The new name is not saved.');
+      return;
     }
+    setDrawings(storage.getDrawingList());
+    if (!pendingRef.current) setSaveError(null);
   };
 
   // Delete a drawing after confirmation. Open a neighbour if it was active.
@@ -184,22 +197,29 @@ export default function App() {
     const index = drawings.findIndex((d) => d.id === id);
     if (!confirm(`Delete "${drawings[index].name}"? This cannot be undone.`)) return;
 
+    // There is always one drawing: make the replacement before the delete
+    if (drawings.length === 1) {
+      try {
+        storage.createDrawing();
+      } catch {
+        setSaveError('Browser storage is full. Delete images from this drawing to free space.');
+        return;
+      }
+    }
+
     const wasActive = id === activeId;
     if (wasActive) {
       clearTimeout(timerRef.current);
       pendingRef.current = null;
-      setSaveError(null);
     }
-
     storage.deleteDrawing(id);
-    let list = storage.getDrawingList();
-    if (list.length === 0) list = [storage.createDrawing()];
+    const list = storage.getDrawingList();
     setDrawings(list);
     setStorageBytes(storage.getStorageBytes());
 
     if (wasActive) setActiveId(list[Math.min(index, list.length - 1)].id);
     // Deleting frees space, so try again to save changes that failed before
-    else flushSave();
+    if (flushSave()) setSaveError(null);
   };
 
   return (

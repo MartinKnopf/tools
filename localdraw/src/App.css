@@ -254,7 +254,7 @@ body,
   position: absolute;
   bottom: 72px;
   left: 50%;
-  z-index: 5;
+  z-index: 20;
   width: max-content;
   max-width: calc(100% - 32px);
   margin: 0;
@@ -272,16 +272,22 @@ body,
   display: none;
 }
 
-@media (max-width: 640px) {
+/* Keep the width in sync with NARROW_QUERY in App.jsx */
+@media (max-width: 730px) {
   /* Phones: the canvas uses the full width. The closed sidebar is a small
      floating panel below Excalidraw's toolbar, the open one covers the canvas. */
   .sidebar {
     position: absolute;
     left: 0;
-    z-index: 10;
+  }
+
+  /* Excalidraw's UI layer is z-index 4. The closed panel stays below its menus. */
+  .sidebar.closed {
+    z-index: 4;
   }
 
   .sidebar.open {
+    z-index: 10;
     top: 0;
     bottom: 0;
     width: min(300px, 85vw);

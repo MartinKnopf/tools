@@ -106,6 +106,11 @@ export function createDrawing() {
  * does not overwrite drawing changes made in another tab.
  */
 export function saveDrawingData(id, { elements, appState, files }, contentChanged) {
+  // Another tab can delete the drawing. Do not write its scene back then.
+  const drawings = getDrawingList();
+  const drawing = drawings.find((d) => d.id === id);
+  if (!drawing) return;
+
   const stored = contentChanged ? null : getDrawingData(id);
   writeJSON(drawingKey(id), {
     elements: stored?.elements ?? elements,
@@ -120,12 +125,8 @@ export function saveDrawingData(id, { elements, appState, files }, contentChange
   });
 
   if (contentChanged) {
-    const drawings = getDrawingList();
-    const drawing = drawings.find((d) => d.id === id);
-    if (drawing) {
-      drawing.updatedAt = Date.now();
-      writeJSON(DRAWINGS_KEY, drawings);
-    }
+    drawing.updatedAt = Date.now();
+    writeJSON(DRAWINGS_KEY, drawings);
   }
 }
 

@@ -82,7 +82,8 @@ function RenameInput({ name, onDone }) {
 
 /**
  * Sidebar to list, open, create, rename and delete drawings.
- * When `open` is false, it shows a narrow rail with the toggle and "new" buttons.
+ * When `open` is false, it shows only the toggle and "new" buttons: a narrow
+ * rail on desktop, a small floating panel on phones (see App.css).
  */
 export default function Sidebar({
   open,

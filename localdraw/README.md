@@ -8,7 +8,7 @@ A static HTML drawing application using Excalidraw with multi-drawing support an
 - **localStorage Persistence**: All drawings automatically saved to browser localStorage
 - **Auto-save**: Changes are saved after 300ms, and before the page is hidden or closed
 - **Dark by default**: New drawings get a black canvas
-- **Sidebar**: Create, open, rename (pencil or double-click) and delete drawings. Shows when each drawing was last edited and how much browser storage LocalDraw uses. Collapses to a narrow rail; opens as an overlay on phones
+- **Sidebar**: Create, open, rename (pencil or double-click) and delete drawings. Shows when each drawing was last edited and how much browser storage LocalDraw uses. Collapses to a narrow rail on desktop. On phones (up to 730px) it is a small floating panel when closed and an overlay when open
 - **Full Excalidraw Features**: Complete Excalidraw functionality including:
   - Hand-drawn style shapes and arrows
   - Text and images
