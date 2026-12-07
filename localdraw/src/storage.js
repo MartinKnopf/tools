@@ -30,6 +30,9 @@ export class StorageFullError extends Error {}
 /** Thrown when a drawing to save is no longer in the list (deleted in another tab). */
 export class DrawingMissingError extends Error {}
 
+/** Thrown when another tab saved new content for a drawing since this tab loaded it. */
+export class DrawingChangedError extends Error {}
+
 function drawingKey(id) {
   return `localdraw:drawing:${id}`;
 }
@@ -121,13 +124,17 @@ function compactScene(elements, files) {
  * saved and the stored elements are kept. So a second tab that only scrolls
  * does not overwrite drawing changes made in another tab.
  *
- * Throws DrawingMissingError when another tab deleted the drawing, so its
- * scene is not written back.
+ * `knownUpdatedAt` is the "last edited" time this tab knows. If the stored
+ * time is different, another tab saved newer content: a content save then
+ * throws DrawingChangedError, so it does not overwrite that content.
+ * Throws DrawingMissingError when another tab deleted the drawing.
+ * Returns the stored "last edited" time after the save.
  */
-export function saveDrawingData(id, { elements, appState, files }, contentChanged) {
+export function saveDrawingData(id, { elements, appState, files }, contentChanged, knownUpdatedAt) {
   const drawings = getDrawingList();
   const drawing = drawings.find((d) => d.id === id);
   if (!drawing) throw new DrawingMissingError();
+  if (contentChanged && drawing.updatedAt !== knownUpdatedAt) throw new DrawingChangedError();
 
   const stored = contentChanged ? null : getDrawingData(id);
   const scene = stored ? { elements: stored.elements, files: stored.files } : compactScene(elements, files);
@@ -147,6 +154,7 @@ export function saveDrawingData(id, { elements, appState, files }, contentChange
     drawing.updatedAt = Date.now();
     writeJSON(DRAWINGS_KEY, drawings);
   }
+  return drawing.updatedAt;
 }
 
 export function renameDrawing(id, name) {
@@ -196,7 +204,7 @@ export function getStorageBytes() {
   let chars = 0;
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
-    if (key.startsWith('localdraw:')) chars += key.length + localStorage.getItem(key).length;
+    if (key?.startsWith('localdraw:')) chars += key.length + (localStorage.getItem(key) ?? '').length;
   }
   return chars * 2;
 }

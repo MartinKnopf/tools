@@ -14,10 +14,12 @@ const STORAGE_FULL_MESSAGE =
 /**
  * Return a value that changes when the drawing content changes, but not on
  * zoom, scroll or selection. Excalidraw gives each element a new random
- * versionNonce on every change, and the hash includes it.
+ * versionNonce on every change, and the hash includes it. Ids and versions
+ * are added for imported scenes, which can reuse nonces.
  */
 function contentVersion(elements, files) {
-  return `${hashElementsVersion(elements)}:${Object.keys(files || {}).join(',')}`;
+  const ids = elements.map((element) => `${element.id}@${element.version}`).join(',');
+  return `${hashElementsVersion(elements)}:${ids}:${Object.keys(files || {}).join(',')}`;
 }
 
 /** Load the drawing list. Create a first drawing if the list is empty. */
@@ -54,6 +56,8 @@ export default function App() {
   const timerRef = useRef(null);
   // Content version last seen in onChange: { id, version }
   const versionRef = useRef(null);
+  // "Last edited" time of the active drawing as this tab knows it (see saveDrawingData)
+  const knownUpdatedAtRef = useRef(null);
 
   // Scene for the active drawing. Excalidraw reads it only on mount, so the
   // canvas is remounted (key={activeId}) when the user opens another drawing.
@@ -76,11 +80,18 @@ export default function App() {
     if (!pending) return true;
 
     try {
-      storage.saveDrawingData(pending.id, pending.scene, pending.contentChanged);
+      knownUpdatedAtRef.current = storage.saveDrawingData(
+        pending.id,
+        pending.scene,
+        pending.contentChanged,
+        knownUpdatedAtRef.current
+      );
     } catch (error) {
       if (error instanceof storage.StorageFullError) setSaveError(STORAGE_FULL_MESSAGE);
       else if (error instanceof storage.DrawingMissingError) {
         setSaveError('This drawing was deleted in another tab. Recent changes are not saved.');
+      } else if (error instanceof storage.DrawingChangedError) {
+        setSaveError('This drawing was changed in another tab. Reload the page to see it. Recent changes here are not saved.');
       } else setSaveError('Could not save the drawing. Recent changes are not saved.');
       return false;
     }
@@ -103,9 +114,12 @@ export default function App() {
       // The first call after a drawing opens is Excalidraw loading the scene.
       // Excalidraw can change element versions while it loads, so this call
       // only sets the baseline and saves nothing.
-      if (previous?.id !== activeId) return;
+      if (previous?.id !== activeId) {
+        knownUpdatedAtRef.current = storage.getDrawingList().find((d) => d.id === activeId)?.updatedAt;
+        return;
+      }
 
-      const pending = pendingRef.current;
+      const pending = pendingRef.current?.id === activeId ? pendingRef.current : null;
       const contentChanged = version !== previous.version || pending?.contentChanged === true;
       pendingRef.current = { id: activeId, scene: { elements, appState, files }, contentChanged };
       clearTimeout(timerRef.current);
@@ -207,18 +221,19 @@ export default function App() {
       }
     }
 
-    const wasActive = id === activeId;
-    if (wasActive) {
-      clearTimeout(timerRef.current);
-      pendingRef.current = null;
-    }
     storage.deleteDrawing(id);
     const list = storage.getDrawingList();
     setDrawings(list);
     setStorageBytes(storage.getStorageBytes());
 
-    if (wasActive || !list.some((d) => d.id === activeId)) {
+    // The active drawing is gone (deleted here or in another tab): drop its
+    // pending changes and open a neighbour
+    if (!list.some((d) => d.id === activeId)) {
+      clearTimeout(timerRef.current);
+      pendingRef.current = null;
+      setSaveError(null);
       setActiveId(list[Math.min(index, list.length - 1)].id);
+      return;
     }
     // Deleting frees space, so try again to save changes that failed before
     if (flushSave()) setSaveError(null);
@@ -247,12 +262,13 @@ export default function App() {
           onClick={() => setSidebarOpen(false)}
         />
       )}
-      <main className="canvas">
-        {saveError && (
-          <p className="save-error" role="alert">
-            {saveError}
-          </p>
-        )}
+      {saveError && (
+        <p className="save-error" role="alert">
+          {saveError}
+        </p>
+      )}
+      {/* inert: while the phone drawer covers the canvas, Tab must not reach it */}
+      <main className="canvas" inert={sidebarOpen && isNarrow()}>
         <Excalidraw
           key={activeId}
           theme="dark"

@@ -97,6 +97,7 @@ is shown as near-black. New drawings use `#ffffff`.
 - **Flush before switch**: Pending changes are saved immediately before the active drawing changes
 - **Safe appState persistence**: Only persists safe fields (zoom, scroll, background) to avoid localStorage quota issues
 - **Edited time**: `updatedAt` changes only when elements or files change, not on zoom or scroll
+- **Several tabs**: a tab does not overwrite content that another tab saved or deleted. It shows an error and keeps its own changes unsaved
 - **Auto-initialization**: Creates first drawing automatically on initial visit
 - **Build output**: `dist/` is committed, because GitHub Pages serves `localdraw/dist/index.html`. Run `pnpm build` after changes
 
