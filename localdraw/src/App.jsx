@@ -12,14 +12,28 @@ const STORAGE_FULL_MESSAGE =
   'Browser storage is full. Recent changes are not saved. Delete drawings or images to free space.';
 
 /**
- * Return a value that changes when the drawing content changes, but not on
- * zoom, scroll or selection. Excalidraw gives each element a new random
- * versionNonce on every change, and the hash includes it. Ids and versions
- * are added for imported scenes, which can reuse nonces.
+ * Return a value that changes when the drawing content (elements, images or
+ * background color) changes, but not on zoom, scroll or selection. Excalidraw
+ * gives each element a new random versionNonce on every change, and the hash
+ * includes it. Ids and versions are added for imported scenes, which can
+ * reuse nonces.
  */
-function contentVersion(elements, files) {
+function contentVersion(elements, appState, files) {
   const ids = elements.map((element) => `${element.id}@${element.version}`).join(',');
-  return `${hashElementsVersion(elements)}:${ids}:${Object.keys(files || {}).join(',')}`;
+  const fileIds = Object.keys(files || {}).join(',');
+  return `${hashElementsVersion(elements)}:${ids}:${fileIds}:${appState.viewBackgroundColor}`;
+}
+
+/** Return true while the screen is narrow (phone layout). Updates on resize. */
+function useIsNarrow() {
+  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW_QUERY).matches);
+  useEffect(() => {
+    const query = window.matchMedia(NARROW_QUERY);
+    const onChange = () => setNarrow(query.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+  return narrow;
 }
 
 /** Load the drawing list. Create a first drawing if the list is empty. */
@@ -48,6 +62,7 @@ export default function App() {
   const [renamingId, setRenamingId] = useState(null);
   const [saveError, setSaveError] = useState(null);
   const [storageBytes, setStorageBytes] = useState(storage.getStorageBytes);
+  const narrow = useIsNarrow();
 
   // Debounced save state. `pending` keeps its drawing id, so a late flush
   // always writes to the drawing the changes belong to. A failed save stays
@@ -56,19 +71,24 @@ export default function App() {
   const timerRef = useRef(null);
   // Content version last seen in onChange: { id, version }
   const versionRef = useRef(null);
-  // "Last edited" time of the active drawing as this tab knows it (see saveDrawingData)
+  // "Last edited" time of the scene this tab shows (see saveDrawingData).
+  // It changes only when the scene is loaded or its content is saved.
   const knownUpdatedAtRef = useRef(null);
 
-  // Scene for the active drawing. Excalidraw reads it only on mount, so the
-  // canvas is remounted (key={activeId}) when the user opens another drawing.
-  const initialData = useMemo(() => {
+  // Scene for the active drawing and its "last edited" time, read together.
+  // Excalidraw reads the scene only on mount, so the canvas is remounted
+  // (key={activeId}) when the user opens another drawing.
+  const { initialData, loadedUpdatedAt } = useMemo(() => {
     const data = storage.getDrawingData(activeId) ?? {};
     return {
-      elements: data.elements ?? [],
-      files: data.files ?? {},
-      appState: {
-        ...data.appState,
-        viewBackgroundColor: data.appState?.viewBackgroundColor ?? storage.DEFAULT_BACKGROUND,
+      loadedUpdatedAt: storage.getDrawingList().find((d) => d.id === activeId)?.updatedAt,
+      initialData: {
+        elements: data.elements ?? [],
+        files: data.files ?? {},
+        appState: {
+          ...data.appState,
+          viewBackgroundColor: data.appState?.viewBackgroundColor ?? storage.DEFAULT_BACKGROUND,
+        },
       },
     };
   }, [activeId]);
@@ -80,12 +100,13 @@ export default function App() {
     if (!pending) return true;
 
     try {
-      knownUpdatedAtRef.current = storage.saveDrawingData(
+      const updatedAt = storage.saveDrawingData(
         pending.id,
         pending.scene,
         pending.contentChanged,
         knownUpdatedAtRef.current
       );
+      if (pending.contentChanged) knownUpdatedAtRef.current = updatedAt;
     } catch (error) {
       if (error instanceof storage.StorageFullError) setSaveError(STORAGE_FULL_MESSAGE);
       else if (error instanceof storage.DrawingMissingError) {
@@ -107,7 +128,7 @@ export default function App() {
   // Collect changes from Excalidraw and save them after a short delay
   const handleChange = useCallback(
     (elements, appState, files) => {
-      const version = contentVersion(elements, files);
+      const version = contentVersion(elements, appState, files);
       const previous = versionRef.current;
       versionRef.current = { id: activeId, version };
 
@@ -115,7 +136,7 @@ export default function App() {
       // Excalidraw can change element versions while it loads, so this call
       // only sets the baseline and saves nothing.
       if (previous?.id !== activeId) {
-        knownUpdatedAtRef.current = storage.getDrawingList().find((d) => d.id === activeId)?.updatedAt;
+        knownUpdatedAtRef.current = loadedUpdatedAt;
         return;
       }
 
@@ -125,7 +146,7 @@ export default function App() {
       clearTimeout(timerRef.current);
       timerRef.current = setTimeout(flushSave, SAVE_DELAY_MS);
     },
-    [activeId, flushSave]
+    [activeId, loadedUpdatedAt, flushSave]
   );
 
   // Save pending changes before leaving the active drawing. If that fails,
@@ -154,18 +175,16 @@ export default function App() {
   // Remember the open drawing and the sidebar state
   useEffect(() => storage.setActiveId(activeId), [activeId]);
 
-  const isNarrow = () => window.matchMedia(NARROW_QUERY).matches;
-
   const toggleSidebar = () => {
     const open = !sidebarOpen;
     setSidebarOpen(open);
-    if (!isNarrow()) storage.setSidebarOpen(open);
+    if (!narrow) storage.setSidebarOpen(open);
   };
 
   // Open another drawing. On phones, close the sidebar to show the canvas.
   const openDrawing = (id) => {
     if (id !== activeId && !confirmLeave()) return;
-    if (isNarrow()) setSidebarOpen(false);
+    if (narrow) setSidebarOpen(false);
     setActiveId(id);
   };
 
@@ -185,7 +204,7 @@ export default function App() {
     setStorageBytes(storage.getStorageBytes());
     setActiveId(drawing.id);
     setSidebarOpen(true);
-    if (!isNarrow()) storage.setSidebarOpen(true);
+    if (!narrow) storage.setSidebarOpen(true);
     setRenamingId(drawing.id);
   };
 
@@ -193,7 +212,7 @@ export default function App() {
   // Escape on desktop, focus the canvas, so shortcuts work at once.
   const renameDrawing = (id, name, byKey) => {
     setRenamingId(null);
-    if (byKey && !isNarrow()) document.querySelector('.canvas .excalidraw')?.focus();
+    if (byKey && !narrow) document.querySelector('.canvas .excalidraw')?.focus();
     if (!name) return;
     try {
       storage.renameDrawing(id, name);
@@ -268,7 +287,7 @@ export default function App() {
         </p>
       )}
       {/* inert: while the phone drawer covers the canvas, Tab must not reach it */}
-      <main className="canvas" inert={sidebarOpen && isNarrow()}>
+      <main className="canvas" inert={sidebarOpen && narrow}>
         <Excalidraw
           key={activeId}
           theme="dark"

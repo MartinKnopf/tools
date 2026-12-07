@@ -121,8 +121,8 @@ function compactScene(elements, files) {
  *
  * Set `contentChanged` when elements or files changed: this also updates the
  * "last edited" time. Without it, only the view (zoom, scroll, background) is
- * saved and the stored elements are kept. So a second tab that only scrolls
- * does not overwrite drawing changes made in another tab.
+ * saved, and the stored elements, files and background are kept. So a second
+ * tab that only scrolls does not overwrite changes made in another tab.
  *
  * `knownUpdatedAt` is the "last edited" time this tab knows. If the stored
  * time is different, another tab saved newer content: a content save then
@@ -141,7 +141,7 @@ export function saveDrawingData(id, { elements, appState, files }, contentChange
   writeJSON(drawingKey(id), {
     elements: scene.elements ?? [],
     appState: {
-      viewBackgroundColor: appState?.viewBackgroundColor,
+      viewBackgroundColor: stored?.appState?.viewBackgroundColor ?? appState?.viewBackgroundColor,
       theme: appState?.theme,
       zoom: appState?.zoom,
       scrollX: appState?.scrollX,

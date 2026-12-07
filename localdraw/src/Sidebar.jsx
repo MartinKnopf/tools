@@ -110,8 +110,8 @@ export default function Sidebar({
   }, [activeId, open]);
 
   return (
-    <aside className={`sidebar ${open ? 'open' : 'closed'}`} aria-label="Drawings">
-      <header className="sidebar-header">
+    <aside className={`ld-sidebar ${open ? 'open' : 'closed'}`} aria-label="Drawings">
+      <header className="ld-sidebar-header">
         <button
           className="icon-button"
           onClick={onToggle}
@@ -189,7 +189,7 @@ export default function Sidebar({
             })}
           </ul>
 
-          <footer className="sidebar-footer">
+          <footer className="ld-sidebar-footer">
             <p>
               {drawings.length} {drawings.length === 1 ? 'drawing' : 'drawings'} ·{' '}
               {formatBytes(storageBytes)} stored in this browser

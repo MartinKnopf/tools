@@ -46,9 +46,9 @@ body,
   position: relative;
 }
 
-/* Sidebar */
+/* Sidebar (prefixed: Excalidraw has its own .sidebar class) */
 
-.sidebar {
+.ld-sidebar {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -60,31 +60,31 @@ body,
   color: var(--text);
 }
 
-.sidebar.closed {
+.ld-sidebar.closed {
   width: 52px;
   align-items: center;
 }
 
-.sidebar-header {
+.ld-sidebar-header {
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 36px;
 }
 
-.sidebar-header h1 {
+.ld-sidebar-header h1 {
   margin: 0;
   font-size: 16px;
   font-weight: 700;
 }
 
-.sidebar button {
+.ld-sidebar button {
   font: inherit;
   color: inherit;
   cursor: pointer;
 }
 
-.sidebar svg {
+.ld-sidebar svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -93,7 +93,7 @@ body,
   flex-shrink: 0;
 }
 
-.sidebar :focus-visible {
+.ld-sidebar :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: -2px;
 }
@@ -120,7 +120,7 @@ body,
   color: var(--danger);
 }
 
-.sidebar .new-button {
+.ld-sidebar .new-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -133,7 +133,7 @@ body,
   font-weight: 600;
 }
 
-.sidebar .new-button:hover {
+.ld-sidebar .new-button:hover {
   filter: brightness(1.08);
 }
 
@@ -239,12 +239,12 @@ body,
 
 /* Footer */
 
-.sidebar-footer {
+.ld-sidebar-footer {
   font-size: 12px;
   color: var(--text-muted);
 }
 
-.sidebar-footer p {
+.ld-sidebar-footer p {
   margin: 0;
   padding: 0 4px;
 }
@@ -276,12 +276,12 @@ body,
 @media (max-width: 730px) {
   /* Phones: the canvas uses the full width. The closed sidebar is a small
      floating panel below Excalidraw's toolbar, the open one covers the canvas. */
-  .sidebar {
+  .ld-sidebar {
     position: absolute;
     left: 0;
   }
 
-  .sidebar.open {
+  .ld-sidebar.open {
     z-index: 10;
     top: 0;
     bottom: 0;
@@ -290,7 +290,7 @@ body,
   }
 
   /* Excalidraw's UI layer is z-index 4. The closed panel stays below its menus. */
-  .sidebar.closed {
+  .ld-sidebar.closed {
     z-index: 4;
     top: 80px;
     left: 8px;
@@ -301,7 +301,7 @@ body,
     border-radius: 8px;
   }
 
-  .sidebar.closed .sidebar-header {
+  .ld-sidebar.closed .ld-sidebar-header {
     min-height: 0;
   }
 
