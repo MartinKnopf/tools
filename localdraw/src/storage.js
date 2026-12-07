@@ -66,9 +66,11 @@ function writeJSON(key, value) {
  */
 export function getDrawingList() {
   const json = localStorage.getItem(DRAWINGS_KEY);
-  if (!json) return [];
+  if (json === null) return [];
   const list = JSON.parse(json);
-  if (!Array.isArray(list)) throw new Error('localdraw:drawings is not a list');
+  if (!Array.isArray(list) || !list.every((d) => typeof d?.id === 'string')) {
+    throw new Error('localdraw:drawings is not a list of drawings');
+  }
   return list;
 }
 
@@ -174,9 +176,11 @@ export function renameDrawing(id, name) {
 }
 
 export function deleteDrawing(id) {
-  // Remove the scene first: this frees space, so the smaller list always fits
+  // Read the list first: if it is unreadable, nothing is removed. Then remove
+  // the scene: this frees space, so the smaller list always fits.
+  const remaining = getDrawingList().filter((d) => d.id !== id);
   localStorage.removeItem(drawingKey(id));
-  writeJSON(DRAWINGS_KEY, getDrawingList().filter((d) => d.id !== id));
+  writeJSON(DRAWINGS_KEY, remaining);
 }
 
 export function getActiveId() {

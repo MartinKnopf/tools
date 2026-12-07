@@ -77,7 +77,8 @@ function RenameInput({ name, onDone }) {
       onChange={(e) => setValue(e.target.value)}
       onBlur={() => finish(true, false)}
       onKeyDown={(e) => {
-        if (e.nativeEvent.isComposing) return; // Enter confirms an IME candidate
+        // Enter confirms an IME candidate (Safari reports keyCode 229 instead)
+        if (e.nativeEvent.isComposing || e.keyCode === 229) return;
         if (e.key === 'Enter') finish(true, true);
         if (e.key === 'Escape') finish(false, true);
       }}

@@ -61,11 +61,12 @@ export default function App() {
   const narrow = useIsNarrow();
 
   // Debounced save state. `pending` keeps its drawing id, so a late flush
-  // always writes to the drawing the changes belong to. A failed save stays
-  // pending, so the next flush tries again.
+  // always writes to the drawing the changes belong to. A failed content save
+  // stays pending, so the next flush tries again. A failed zoom/scroll-only
+  // save is dropped.
   const pendingRef = useRef(null);
   const timerRef = useRef(null);
-  // Content version last seen in onChange: { id, version }
+  // Content version and view last seen in onChange: { id, version, view }
   const versionRef = useRef(null);
   // "Last edited" time of the scene this tab shows (see saveDrawingData).
   // It changes only when the scene is loaded or its content is saved.
@@ -197,8 +198,12 @@ export default function App() {
     let drawing;
     try {
       drawing = storage.createDrawing();
-    } catch {
-      setSaveError('Browser storage is full. Delete drawings or images to make a new one.');
+    } catch (error) {
+      setSaveError(
+        error instanceof storage.StorageFullError
+          ? 'Browser storage is full. Delete drawings or images to make a new one.'
+          : 'Could not create the drawing.'
+      );
       return;
     }
     clearTimeout(timerRef.current);
@@ -220,8 +225,12 @@ export default function App() {
     if (!name) return;
     try {
       storage.renameDrawing(id, name);
-    } catch {
-      setSaveError('Browser storage is full. The new name is not saved.');
+    } catch (error) {
+      setSaveError(
+        error instanceof storage.StorageFullError
+          ? 'Browser storage is full. The new name is not saved.'
+          : 'Could not rename the drawing.'
+      );
       return;
     }
     setDrawings(storage.getDrawingList());
@@ -233,8 +242,19 @@ export default function App() {
     const index = drawings.findIndex((d) => d.id === id);
     if (!confirm(`Delete "${drawings[index].name}"? This cannot be undone.`)) return;
 
-    storage.deleteDrawing(id);
-    let list = storage.getDrawingList();
+    let list;
+    try {
+      // Another tab deleted the open drawing, and it has unsaved edits. The
+      // app must open another drawing after this delete, so ask first.
+      const activeGone = !storage.getDrawingList().some((d) => d.id === activeId);
+      if (activeGone && id !== activeId && pendingRef.current && !confirm(LEAVE_MESSAGE)) return;
+
+      storage.deleteDrawing(id);
+      list = storage.getDrawingList();
+    } catch {
+      setSaveError('Could not delete the drawing.');
+      return;
+    }
 
     // There is always one drawing. The delete freed space, so the new empty
     // drawing fits. If it still does not, reload: main.jsx shows the problem.
