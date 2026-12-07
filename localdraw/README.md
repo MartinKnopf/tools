@@ -6,9 +6,9 @@ A static HTML drawing application using Excalidraw with multi-drawing support an
 
 - **Multiple Drawings**: Create and manage multiple separate drawings
 - **localStorage Persistence**: All drawings automatically saved to browser localStorage
-- **Auto-save**: Changes are automatically saved with 300ms debounce
-- **Drawing Management**: Rename drawings (double-click), delete drawings (× button)
-- **Sidebar Navigation**: Easy switching between drawings
+- **Auto-save**: Changes are saved after 300ms, and before the page is hidden or closed
+- **Dark by default**: New drawings get a black canvas
+- **Sidebar**: Create, open, rename (pencil, or double-click on desktop) and delete drawings. Shows when each drawing was last edited and how much browser storage LocalDraw uses. Collapses to a narrow rail on desktop. On phones (up to 730px) it is a small floating panel when closed and an overlay when open
 - **Full Excalidraw Features**: Complete Excalidraw functionality including:
   - Hand-drawn style shapes and arrows
   - Text and images
@@ -82,12 +82,24 @@ Preview the production build locally.
 
 This separation ensures fast sidebar loading without parsing all scene data.
 
+3. **`localdraw:activeId`** - id of the last opened drawing
+4. **`localdraw:sidebarOpen`** - `"true"` or `"false"` (desktop only)
+
+### Background color
+
+The app always uses Excalidraw's dark theme. Excalidraw shows the canvas through an
+`invert(93%) hue-rotate(180deg)` filter in that theme, so the stored color `#ffffff`
+is shown as near-black. New drawings use `#ffffff`.
+
 ## Implementation Details
 
 - **Key-based remounting**: Uses `key={activeId}` on Excalidraw wrapper to force remount when switching drawings, since Excalidraw only reads `initialData` on mount
-- **Flush before switch**: Cancels debounce timer and saves immediately via `excalidrawAPI` before changing active drawing
+- **Flush before switch**: Pending changes are saved immediately before the active drawing changes
 - **Safe appState persistence**: Only persists safe fields (zoom, scroll, background) to avoid localStorage quota issues
-- **Auto-initialization**: Creates first drawing automatically on initial visit
+- **Edited time**: `updatedAt` changes only when elements, files or the background color change, not on zoom or scroll
+- **Several tabs**: a tab does not overwrite content that another tab saved or deleted. It shows an error and keeps its own changes unsaved
+- **Auto-initialization**: `main.jsx` creates the first drawing before React renders. If storage is full, it shows a message instead
+- **Build output**: `dist/` is committed, because GitHub Pages serves `localdraw/dist/index.html`. Run `pnpm build` after changes
 
 ## License
 
