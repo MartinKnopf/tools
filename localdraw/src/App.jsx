@@ -1,272 +1,217 @@
-import { useState, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Excalidraw } from '@excalidraw/excalidraw';
 import '@excalidraw/excalidraw/index.css';
 import './App.css';
-import {
-  getDrawingList,
-  getDrawingData,
-  createDrawing,
-  saveDrawingData,
-  renameDrawing,
-  deleteDrawing,
-} from './storage';
+import Sidebar from './Sidebar.jsx';
+import * as storage from './storage.js';
+
+const SAVE_DELAY_MS = 300;
+const NARROW_QUERY = '(max-width: 640px)';
 
 /**
- * Main App component with sidebar and Excalidraw canvas
+ * Return a value that changes when the drawing content changes, but not on
+ * zoom, scroll or selection. Element versions only go up, so the sum works.
  */
+function contentVersion(elements, files) {
+  const sum = elements.reduce((total, element) => total + element.version, 0);
+  return `${elements.length}:${sum}:${Object.keys(files || {}).length}`;
+}
+
+/** Load the drawing list. Create a first drawing if the list is empty. */
+function loadInitialDrawings() {
+  const list = storage.getDrawingList();
+  return list.length > 0 ? list : [storage.createDrawing()];
+}
+
+/** Pick the drawing to open on start: the last opened one, else the first. */
+function pickInitialActiveId(drawings) {
+  const stored = storage.getActiveId();
+  return drawings.some((d) => d.id === stored) ? stored : drawings[0].id;
+}
+
+/** Sidebar starts closed on phones, else it uses the last stored state. */
+function pickInitialSidebarOpen() {
+  if (window.matchMedia(NARROW_QUERY).matches) return false;
+  return storage.getSidebarOpen() ?? true;
+}
+
+/** Main app: drawing sidebar + one Excalidraw canvas for the active drawing. */
 export default function App() {
-  const [drawings, setDrawings] = useState([]);
-  const [activeId, setActiveId] = useState(null);
-  const [editingId, setEditingId] = useState(null);
-  const [editName, setEditName] = useState('');
-  const [apiReady, setApiReady] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [drawings, setDrawings] = useState(loadInitialDrawings);
+  const [activeId, setActiveId] = useState(() => pickInitialActiveId(drawings));
+  const [sidebarOpen, setSidebarOpen] = useState(pickInitialSidebarOpen);
+  const [renamingId, setRenamingId] = useState(null);
+  const [saveError, setSaveError] = useState(null);
+  const [storageBytes, setStorageBytes] = useState(storage.getStorageBytes);
 
-  const excalidrawAPI = useRef(null);
-  const saveTimerRef = useRef(null);
-  const [, forceUpdate] = useState({});
-  const isInitializing = useRef(false);
+  // Debounced save state. `pending` keeps its drawing id, so a late flush
+  // always writes to the drawing the changes belong to.
+  const pendingRef = useRef(null);
+  const timerRef = useRef(null);
+  const versionRef = useRef(null);
 
-  // Initialize: load drawings and create first drawing if needed
-  useEffect(() => {
-    let list = getDrawingList();
+  // Scene for the active drawing. Excalidraw reads it only on mount, so the
+  // canvas is remounted (key={activeId}) when the user opens another drawing.
+  const initialData = useMemo(() => {
+    const data = storage.getDrawingData(activeId) ?? {};
+    // Excalidraw can change element versions while it loads a scene, so the
+    // first onChange sets the baseline for "content changed".
+    versionRef.current = null;
+    return {
+      elements: data.elements ?? [],
+      files: data.files ?? {},
+      appState: {
+        ...data.appState,
+        viewBackgroundColor: data.appState?.viewBackgroundColor ?? storage.DEFAULT_BACKGROUND,
+      },
+    };
+  }, [activeId]);
 
-    if (list.length === 0) {
-      const firstDrawing = createDrawing('Drawing 1');
-      list = [firstDrawing];
+  // Write pending changes now
+  const flushSave = useCallback(() => {
+    clearTimeout(timerRef.current);
+    const pending = pendingRef.current;
+    if (!pending) return;
+    pendingRef.current = null;
+
+    try {
+      storage.saveDrawingData(pending.id, pending.scene, pending.touch);
+      setSaveError(null);
+    } catch (error) {
+      setSaveError(
+        error instanceof storage.StorageFullError
+          ? 'Browser storage is full. Recent changes are not saved. Delete drawings or images to free space.'
+          : 'Could not save the drawing.'
+      );
+      return;
     }
-
-    setDrawings(list);
-    isInitializing.current = true;
-    setActiveId(list[0].id);
+    if (pending.touch) setDrawings(storage.getDrawingList());
+    setStorageBytes(storage.getStorageBytes());
   }, []);
 
-  // Allow saves after Excalidraw has processed initialData
+  // Collect changes from Excalidraw and save them after a short delay
+  const handleChange = useCallback(
+    (elements, appState, files) => {
+      const version = contentVersion(elements, files);
+      const changed = versionRef.current !== null && version !== versionRef.current;
+      const touch = changed || pendingRef.current?.touch === true;
+      versionRef.current = version;
+
+      pendingRef.current = { id: activeId, scene: { elements, appState, files }, touch };
+      clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(flushSave, SAVE_DELAY_MS);
+    },
+    [activeId, flushSave]
+  );
+
+  // Save before the page is hidden or closed
   useEffect(() => {
-    if (!activeId || !apiReady) return;
-
-    // Reinforce stored background color via imperative API
-    if (excalidrawAPI.current) {
-      const data = getDrawingData(activeId);
-      if (data?.appState?.viewBackgroundColor) {
-        excalidrawAPI.current.updateScene({
-          appState: { viewBackgroundColor: data.appState.viewBackgroundColor },
-        });
-      }
-    }
-
-    // Allow saves after Excalidraw has processed initialData
-    const timer = setTimeout(() => {
-      isInitializing.current = false;
-    }, 300);
+    const onHide = () => document.visibilityState === 'hidden' && flushSave();
+    window.addEventListener('pagehide', flushSave);
+    document.addEventListener('visibilitychange', onHide);
     return () => {
-      clearTimeout(timer);
-      isInitializing.current = false;
+      window.removeEventListener('pagehide', flushSave);
+      document.removeEventListener('visibilitychange', onHide);
     };
-  }, [activeId, apiReady]);
+  }, [flushSave]);
 
-  // Flush save before switching drawings
-  const flushSave = () => {
-    if (saveTimerRef.current) {
-      clearTimeout(saveTimerRef.current);
-      saveTimerRef.current = null;
-    }
+  // Remember the open drawing and the sidebar state
+  useEffect(() => storage.setActiveId(activeId), [activeId]);
 
-    if (activeId && excalidrawAPI.current) {
-      const elements = excalidrawAPI.current.getSceneElements();
-      const appState = excalidrawAPI.current.getAppState();
-      const files = excalidrawAPI.current.getFiles();
+  const isNarrow = () => window.matchMedia(NARROW_QUERY).matches;
 
-      saveDrawingData(activeId, { elements, appState, files });
-    }
+  const toggleSidebar = () => {
+    const open = !sidebarOpen;
+    setSidebarOpen(open);
+    if (!isNarrow()) storage.setSidebarOpen(open);
   };
 
-  // Handle Excalidraw onChange with debounced auto-save
-  const handleChange = (elements, appState, files) => {
-    if (!activeId || isInitializing.current) return;
-
-    if (saveTimerRef.current) {
-      clearTimeout(saveTimerRef.current);
-    }
-
-    saveTimerRef.current = setTimeout(() => {
-      saveDrawingData(activeId, { elements, appState, files });
-      saveTimerRef.current = null;
-    }, 300);
-  };
-
-  // Switch to a different drawing
-  const switchDrawing = (id) => {
+  // Open another drawing. On phones, close the sidebar to show the canvas.
+  const openDrawing = (id) => {
+    if (isNarrow()) setSidebarOpen(false);
     if (id === activeId) return;
-
     flushSave();
-    isInitializing.current = true;
-    setApiReady(false);
     setActiveId(id);
   };
 
-  // Create new drawing
-  const handleNewDrawing = () => {
+  // Create a drawing, open it, and let the user type a name
+  const createDrawing = () => {
     flushSave();
-
-    const newDrawing = createDrawing(`Drawing ${drawings.length + 1}`);
-    const updatedDrawings = [...drawings, newDrawing];
-    setDrawings(updatedDrawings);
-    isInitializing.current = true;
-    setApiReady(false);
-    setActiveId(newDrawing.id);
-
-    // Force update to refresh color indicators
-    setTimeout(() => forceUpdate({}), 50);
-  };
-
-  // Start renaming a drawing
-  const startRename = (id, currentName) => {
-    setEditingId(id);
-    setEditName(currentName);
-  };
-
-  // Commit rename
-  const commitRename = () => {
-    if (editingId && editName.trim()) {
-      renameDrawing(editingId, editName.trim());
-      setDrawings(getDrawingList());
+    try {
+      const drawing = storage.createDrawing();
+      setDrawings(storage.getDrawingList());
+      setActiveId(drawing.id);
+      setSidebarOpen(true);
+      setRenamingId(drawing.id);
+    } catch {
+      setSaveError('Browser storage is full. Delete drawings to make a new one.');
     }
-    setEditingId(null);
-    setEditName('');
   };
 
-  // Cancel rename
-  const cancelRename = () => {
-    setEditingId(null);
-    setEditName('');
+  // Finish renaming. `name` is null when the user cancelled.
+  const renameDrawing = (id, name) => {
+    setRenamingId(null);
+    if (!name) return;
+    storage.renameDrawing(id, name);
+    setDrawings(storage.getDrawingList());
   };
 
-  // Delete a drawing
-  const handleDelete = (id) => {
-    if (drawings.length === 1) {
-      alert('Cannot delete the last drawing');
-      return;
-    }
-
-    if (!confirm('Delete this drawing?')) {
-      return;
-    }
-
-    deleteDrawing(id);
-    const newList = getDrawingList();
-    setDrawings(newList);
+  // Delete a drawing after confirmation. Open a neighbour if it was active.
+  const deleteDrawing = (id) => {
+    const index = drawings.findIndex((d) => d.id === id);
+    if (!confirm(`Delete "${drawings[index].name}"? This cannot be undone.`)) return;
 
     if (id === activeId) {
-      setActiveId(newList[0].id);
+      clearTimeout(timerRef.current);
+      pendingRef.current = null;
+    } else {
+      flushSave();
     }
-  };
 
-  // Get initial data for active drawing - ensure it's always a valid structure
-  const getInitialData = () => {
-    if (!activeId) return null;
-    const data = getDrawingData(activeId);
-    if (!data) return null;
-
-    return {
-      elements: data.elements || [],
-      appState: data.appState || {},
-      files: data.files || {},
-    };
+    storage.deleteDrawing(id);
+    let list = storage.getDrawingList();
+    if (list.length === 0) {
+      storage.createDrawing();
+      list = storage.getDrawingList();
+    }
+    setDrawings(list);
+    setStorageBytes(storage.getStorageBytes());
+    if (id === activeId) setActiveId(list[Math.min(index, list.length - 1)].id);
   };
 
   return (
     <div className="app">
-      <div className={`sidebar ${sidebarOpen ? '' : 'collapsed'}`}>
-        <div className="sidebar-header">
-          <div className="sidebar-header-row">
-            {sidebarOpen && <h1>LocalDraw</h1>}
-            <button
-              className="sidebar-toggle"
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              title={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
-            >
-              {sidebarOpen ? '\u00AB' : '\u00BB'}
-            </button>
-          </div>
-          {sidebarOpen && (
-            <button className="new-drawing-btn" onClick={handleNewDrawing}>
-              + New Drawing
-            </button>
-          )}
-        </div>
-        <div className="drawing-list">
-          {sidebarOpen && drawings.map((drawing) => {
-            const drawingData = getDrawingData(drawing.id);
-            const bgColor = drawingData?.appState?.viewBackgroundColor || '#121212';
-
-            return (
-              <div
-                key={drawing.id}
-                className={`drawing-item ${drawing.id === activeId ? 'active' : ''}`}
-                onClick={() => editingId !== drawing.id && switchDrawing(drawing.id)}
-              >
-                <div
-                  className="drawing-color-indicator"
-                  style={{ backgroundColor: bgColor }}
-                  title={`Background: ${bgColor}`}
-                />
-                {editingId === drawing.id ? (
-                  <input
-                    className="drawing-name-input"
-                    type="text"
-                    value={editName}
-                    onChange={(e) => setEditName(e.target.value)}
-                    onBlur={commitRename}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') commitRename();
-                      if (e.key === 'Escape') cancelRename();
-                    }}
-                    autoFocus
-                    onClick={(e) => e.stopPropagation()}
-                  />
-                ) : (
-                  <span
-                    className="drawing-name"
-                    onDoubleClick={(e) => {
-                      e.stopPropagation();
-                      startRename(drawing.id, drawing.name);
-                    }}
-                  >
-                    {drawing.name}
-                  </span>
-                )}
-                <button
-                  className="delete-btn"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDelete(drawing.id);
-                  }}
-                >
-                  ×
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-      <div className="canvas-area">
-        {activeId && (
-          <div key={activeId} className="excalidraw-wrapper">
-            <Excalidraw
-              theme="dark"
-              excalidrawAPI={(api) => {
-                excalidrawAPI.current = api;
-                if (api) {
-                  setApiReady(true);
-                }
-              }}
-              initialData={getInitialData()}
-              onChange={handleChange}
-            />
-          </div>
-        )}
-      </div>
+      <Sidebar
+        open={sidebarOpen}
+        drawings={drawings}
+        activeId={activeId}
+        renamingId={renamingId}
+        storageBytes={storageBytes}
+        saveError={saveError}
+        onToggle={toggleSidebar}
+        onSelect={openDrawing}
+        onCreate={createDrawing}
+        onStartRename={setRenamingId}
+        onRename={renameDrawing}
+        onDelete={deleteDrawing}
+      />
+      {sidebarOpen && (
+        <button
+          className="backdrop"
+          aria-label="Close drawings"
+          tabIndex={-1}
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+      <main className="canvas">
+        <Excalidraw
+          key={activeId}
+          theme="dark"
+          handleKeyboardGlobally
+          initialData={initialData}
+          onChange={handleChange}
+        />
+      </main>
     </div>
   );
 }
