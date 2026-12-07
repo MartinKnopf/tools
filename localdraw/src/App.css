@@ -120,7 +120,7 @@ body,
   color: var(--danger);
 }
 
-.new-button {
+.sidebar .new-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -129,11 +129,11 @@ body,
   border: 0;
   border-radius: 8px;
   background: var(--primary);
-  color: var(--primary-text) !important;
+  color: var(--primary-text);
   font-weight: 600;
 }
 
-.new-button:hover {
+.sidebar .new-button:hover {
   filter: brightness(1.08);
 }
 
@@ -249,12 +249,22 @@ body,
   padding: 0 4px;
 }
 
-.sidebar-footer .save-error {
-  margin-bottom: 8px;
-  padding: 8px;
-  border-radius: 6px;
-  background: rgba(255, 168, 168, 0.12);
+/* Save errors show over the canvas, so they are visible when the sidebar is closed */
+.save-error {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  z-index: 5;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 8px 12px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: #3b2325;
   color: var(--danger);
+  font-size: 14px;
+  text-align: center;
 }
 
 /* The backdrop is only used on phones, where the open sidebar covers the canvas */
@@ -263,16 +273,33 @@ body,
 }
 
 @media (max-width: 640px) {
-  .sidebar.open {
+  /* Phones: the canvas uses the full width. The closed sidebar is a small
+     floating panel below Excalidraw's toolbar, the open one covers the canvas. */
+  .sidebar {
     position: absolute;
-    inset: 0 auto 0 0;
+    left: 0;
     z-index: 10;
+  }
+
+  .sidebar.open {
+    top: 0;
+    bottom: 0;
     width: min(300px, 85vw);
     box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
   }
 
-  .sidebar.open ~ .canvas {
-    margin-left: 52px;
+  .sidebar.closed {
+    top: 80px;
+    left: 8px;
+    width: auto;
+    padding: 2px;
+    gap: 2px;
+    border: 0;
+    border-radius: 8px;
+  }
+
+  .sidebar.closed .sidebar-header {
+    min-height: 0;
   }
 
   .backdrop {

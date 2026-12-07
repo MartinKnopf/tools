@@ -20,6 +20,7 @@ const relativeTime = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' })
 
 /** Format a timestamp as "just now", "5 minutes ago", "yesterday", or a date. */
 function formatEdited(timestamp, now) {
+  if (!Number.isFinite(timestamp)) return '';
   const minutes = Math.round((now - timestamp) / 60000);
   if (minutes < 1) return 'Edited just now';
   if (minutes < 60) return `Edited ${relativeTime.format(-minutes, 'minute')}`;
@@ -65,6 +66,7 @@ function RenameInput({ name, onDone }) {
     <input
       ref={inputRef}
       className="rename-input"
+      autoFocus
       aria-label="Drawing name"
       value={value}
       maxLength={100}
@@ -88,7 +90,6 @@ export default function Sidebar({
   activeId,
   renamingId,
   storageBytes,
-  saveError,
   onToggle,
   onSelect,
   onCreate,
@@ -185,7 +186,6 @@ export default function Sidebar({
           </ul>
 
           <footer className="sidebar-footer">
-            {saveError && <p className="save-error" role="alert">{saveError}</p>}
             <p>
               {drawings.length} {drawings.length === 1 ? 'drawing' : 'drawings'} ·{' '}
               {formatBytes(storageBytes)} stored in this browser

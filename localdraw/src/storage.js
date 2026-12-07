@@ -8,6 +8,9 @@
  * UI preferences:
  * - localdraw:activeId     → id of the last opened drawing
  * - localdraw:sidebarOpen  → "true" | "false"
+ *
+ * Write functions throw StorageFullError when the quota is reached, except
+ * the preference setters, which ignore errors.
  */
 
 const DRAWINGS_KEY = 'localdraw:drawings';
@@ -43,7 +46,9 @@ function writeJSON(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    if (error?.name === 'QuotaExceededError') throw new StorageFullError();
+    if (error?.name === 'QuotaExceededError' || error?.name === 'NS_ERROR_DOM_QUOTA_REACHED') {
+      throw new StorageFullError();
+    }
     throw error;
   }
 }
@@ -83,17 +88,27 @@ export function createDrawing() {
     appState: { theme: 'dark', viewBackgroundColor: DEFAULT_BACKGROUND },
     files: {},
   });
-  writeJSON(DRAWINGS_KEY, [...drawings, drawing]);
+  try {
+    writeJSON(DRAWINGS_KEY, [...drawings, drawing]);
+  } catch (error) {
+    localStorage.removeItem(drawingKey(drawing.id));
+    throw error;
+  }
   return drawing;
 }
 
 /**
  * Save the scene of a drawing. Only a small set of appState fields is kept.
- * Set `touch` to update the "last edited" time (use it for content changes only).
+ *
+ * Set `contentChanged` when elements or files changed: this also updates the
+ * "last edited" time. Without it, only the view (zoom, scroll, background) is
+ * saved and the stored elements are kept. So a second tab that only scrolls
+ * does not overwrite drawing changes made in another tab.
  */
-export function saveDrawingData(id, { elements, appState, files }, touch) {
+export function saveDrawingData(id, { elements, appState, files }, contentChanged) {
+  const stored = contentChanged ? null : getDrawingData(id);
   writeJSON(drawingKey(id), {
-    elements,
+    elements: stored?.elements ?? elements,
     appState: {
       viewBackgroundColor: appState?.viewBackgroundColor,
       theme: appState?.theme,
@@ -101,10 +116,10 @@ export function saveDrawingData(id, { elements, appState, files }, touch) {
       scrollX: appState?.scrollX,
       scrollY: appState?.scrollY,
     },
-    files: files || {},
+    files: stored?.files ?? files ?? {},
   });
 
-  if (touch) {
+  if (contentChanged) {
     const drawings = getDrawingList();
     const drawing = drawings.find((d) => d.id === id);
     if (drawing) {
@@ -124,16 +139,26 @@ export function renameDrawing(id, name) {
 }
 
 export function deleteDrawing(id) {
-  writeJSON(DRAWINGS_KEY, getDrawingList().filter((d) => d.id !== id));
+  // Remove the scene first: this frees space, so the smaller list always fits
   localStorage.removeItem(drawingKey(id));
+  writeJSON(DRAWINGS_KEY, getDrawingList().filter((d) => d.id !== id));
 }
 
 export function getActiveId() {
   return localStorage.getItem(ACTIVE_KEY);
 }
 
+/** Store a UI preference. Ignore errors: a full storage must not break the app. */
+function setPreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Not important enough to report
+  }
+}
+
 export function setActiveId(id) {
-  localStorage.setItem(ACTIVE_KEY, id);
+  setPreference(ACTIVE_KEY, id);
 }
 
 /** Return the stored sidebar state, or null if the user never toggled it. */
@@ -143,7 +168,7 @@ export function getSidebarOpen() {
 }
 
 export function setSidebarOpen(open) {
-  localStorage.setItem(SIDEBAR_KEY, String(open));
+  setPreference(SIDEBAR_KEY, String(open));
 }
 
 /** Approximate bytes used by LocalDraw in localStorage (strings are stored as UTF-16). */

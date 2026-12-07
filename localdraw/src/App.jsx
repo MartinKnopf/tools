@@ -7,6 +7,8 @@ import * as storage from './storage.js';
 
 const SAVE_DELAY_MS = 300;
 const NARROW_QUERY = '(max-width: 640px)';
+const STORAGE_FULL_MESSAGE =
+  'Browser storage is full. Recent changes are not saved. Delete drawings or images to free space.';
 
 /**
  * Return a value that changes when the drawing content changes, but not on
@@ -45,18 +47,17 @@ export default function App() {
   const [storageBytes, setStorageBytes] = useState(storage.getStorageBytes);
 
   // Debounced save state. `pending` keeps its drawing id, so a late flush
-  // always writes to the drawing the changes belong to.
+  // always writes to the drawing the changes belong to. A failed save stays
+  // pending, so the next flush tries again.
   const pendingRef = useRef(null);
   const timerRef = useRef(null);
+  // Content version last seen in onChange: { id, version }
   const versionRef = useRef(null);
 
   // Scene for the active drawing. Excalidraw reads it only on mount, so the
   // canvas is remounted (key={activeId}) when the user opens another drawing.
   const initialData = useMemo(() => {
     const data = storage.getDrawingData(activeId) ?? {};
-    // Excalidraw can change element versions while it loads a scene, so the
-    // first onChange sets the baseline for "content changed".
-    versionRef.current = null;
     return {
       elements: data.elements ?? [],
       files: data.files ?? {},
@@ -67,42 +68,61 @@ export default function App() {
     };
   }, [activeId]);
 
-  // Write pending changes now
+  // Write pending changes now. Return false if they could not be saved.
   const flushSave = useCallback(() => {
     clearTimeout(timerRef.current);
     const pending = pendingRef.current;
-    if (!pending) return;
-    pendingRef.current = null;
+    if (!pending) return true;
 
     try {
-      storage.saveDrawingData(pending.id, pending.scene, pending.touch);
-      setSaveError(null);
+      storage.saveDrawingData(pending.id, pending.scene, pending.contentChanged);
     } catch (error) {
       setSaveError(
         error instanceof storage.StorageFullError
-          ? 'Browser storage is full. Recent changes are not saved. Delete drawings or images to free space.'
-          : 'Could not save the drawing.'
+          ? STORAGE_FULL_MESSAGE
+          : 'Could not save the drawing. Recent changes are not saved.'
       );
-      return;
+      return false;
     }
-    if (pending.touch) setDrawings(storage.getDrawingList());
+    pendingRef.current = null;
+    setSaveError(null);
+    if (pending.contentChanged) setDrawings(storage.getDrawingList());
     setStorageBytes(storage.getStorageBytes());
+    return true;
   }, []);
 
   // Collect changes from Excalidraw and save them after a short delay
   const handleChange = useCallback(
     (elements, appState, files) => {
       const version = contentVersion(elements, files);
-      const changed = versionRef.current !== null && version !== versionRef.current;
-      const touch = changed || pendingRef.current?.touch === true;
-      versionRef.current = version;
+      const previous = versionRef.current;
+      versionRef.current = { id: activeId, version };
 
-      pendingRef.current = { id: activeId, scene: { elements, appState, files }, touch };
+      // The first call after a drawing opens is Excalidraw loading the scene.
+      // Excalidraw can change element versions while it loads, so this call
+      // only sets the baseline and saves nothing.
+      if (previous?.id !== activeId) return;
+
+      const pending = pendingRef.current;
+      const contentChanged = version !== previous.version || pending?.contentChanged === true;
+      pendingRef.current = { id: activeId, scene: { elements, appState, files }, contentChanged };
       clearTimeout(timerRef.current);
       timerRef.current = setTimeout(flushSave, SAVE_DELAY_MS);
     },
     [activeId, flushSave]
   );
+
+  // Save pending changes before leaving the active drawing. If that fails,
+  // ask the user. Return false if the user wants to stay.
+  const confirmLeave = () => {
+    if (flushSave()) return true;
+    if (!confirm('Recent changes to this drawing could not be saved. Leave it and lose them?')) {
+      return false;
+    }
+    pendingRef.current = null;
+    setSaveError(null);
+    return true;
+  };
 
   // Save before the page is hidden or closed
   useEffect(() => {
@@ -129,14 +149,13 @@ export default function App() {
   // Open another drawing. On phones, close the sidebar to show the canvas.
   const openDrawing = (id) => {
     if (isNarrow()) setSidebarOpen(false);
-    if (id === activeId) return;
-    flushSave();
+    if (id === activeId || !confirmLeave()) return;
     setActiveId(id);
   };
 
   // Create a drawing, open it, and let the user type a name
   const createDrawing = () => {
-    flushSave();
+    if (!confirmLeave()) return;
     try {
       const drawing = storage.createDrawing();
       setDrawings(storage.getDrawingList());
@@ -144,7 +163,7 @@ export default function App() {
       setSidebarOpen(true);
       setRenamingId(drawing.id);
     } catch {
-      setSaveError('Browser storage is full. Delete drawings to make a new one.');
+      setSaveError('Browser storage is full. Delete drawings or images to make a new one.');
     }
   };
 
@@ -152,8 +171,12 @@ export default function App() {
   const renameDrawing = (id, name) => {
     setRenamingId(null);
     if (!name) return;
-    storage.renameDrawing(id, name);
-    setDrawings(storage.getDrawingList());
+    try {
+      storage.renameDrawing(id, name);
+      setDrawings(storage.getDrawingList());
+    } catch {
+      setSaveError('Browser storage is full. The new name is not saved.');
+    }
   };
 
   // Delete a drawing after confirmation. Open a neighbour if it was active.
@@ -161,22 +184,22 @@ export default function App() {
     const index = drawings.findIndex((d) => d.id === id);
     if (!confirm(`Delete "${drawings[index].name}"? This cannot be undone.`)) return;
 
-    if (id === activeId) {
+    const wasActive = id === activeId;
+    if (wasActive) {
       clearTimeout(timerRef.current);
       pendingRef.current = null;
-    } else {
-      flushSave();
+      setSaveError(null);
     }
 
     storage.deleteDrawing(id);
     let list = storage.getDrawingList();
-    if (list.length === 0) {
-      storage.createDrawing();
-      list = storage.getDrawingList();
-    }
+    if (list.length === 0) list = [storage.createDrawing()];
     setDrawings(list);
     setStorageBytes(storage.getStorageBytes());
-    if (id === activeId) setActiveId(list[Math.min(index, list.length - 1)].id);
+
+    if (wasActive) setActiveId(list[Math.min(index, list.length - 1)].id);
+    // Deleting frees space, so try again to save changes that failed before
+    else flushSave();
   };
 
   return (
@@ -187,7 +210,6 @@ export default function App() {
         activeId={activeId}
         renamingId={renamingId}
         storageBytes={storageBytes}
-        saveError={saveError}
         onToggle={toggleSidebar}
         onSelect={openDrawing}
         onCreate={createDrawing}
@@ -204,10 +226,17 @@ export default function App() {
         />
       )}
       <main className="canvas">
+        {saveError && (
+          <p className="save-error" role="alert">
+            {saveError}
+          </p>
+        )}
         <Excalidraw
           key={activeId}
           theme="dark"
-          handleKeyboardGlobally
+          // Focus the canvas so shortcuts work at once, except when a new
+          // drawing opens with its name field focused
+          autoFocus={renamingId === null}
           initialData={initialData}
           onChange={handleChange}
         />
