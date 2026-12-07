@@ -12,7 +12,7 @@ try {
   startError =
     error instanceof StorageFullError
       ? 'LocalDraw cannot start: browser storage for this site is full. Free space in other tools on this site, then reload.'
-      : 'LocalDraw cannot start: browser storage is not available. Check that this site may store data, then reload.';
+      : 'LocalDraw cannot start: browser storage is not available or cannot be read. Check that this site may store data, then reload.';
 }
 
 createRoot(document.getElementById('root')).render(

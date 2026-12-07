@@ -59,10 +59,17 @@ function writeJSON(key, value) {
   }
 }
 
-/** @returns {Array<{id: string, name: string, createdAt: number, updatedAt: number}>} */
+/**
+ * Throws if the stored list cannot be read. It is never replaced in that
+ * case, because the scenes of all drawings are only reachable through it.
+ * @returns {Array<{id: string, name: string, createdAt: number, updatedAt: number}>}
+ */
 export function getDrawingList() {
-  const list = readJSON(DRAWINGS_KEY, []);
-  return Array.isArray(list) ? list : [];
+  const json = localStorage.getItem(DRAWINGS_KEY);
+  if (!json) return [];
+  const list = JSON.parse(json);
+  if (!Array.isArray(list)) throw new Error('localdraw:drawings is not a list');
+  return list;
 }
 
 /** @returns {{elements: Array, appState: object, files: object} | null} */

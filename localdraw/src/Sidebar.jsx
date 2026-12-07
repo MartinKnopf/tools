@@ -16,17 +16,18 @@ function Icon({ name }) {
   );
 }
 
-const relativeTime = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+// English, like the rest of the UI
+const relativeTime = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 
 /** Format a timestamp as "just now", "5 minutes ago", "yesterday", or a date. */
 function formatEdited(timestamp, now) {
   if (!Number.isFinite(timestamp)) return '';
-  const minutes = Math.round((now - timestamp) / 60000);
+  const minutes = Math.floor((now - timestamp) / 60000);
   if (minutes < 1) return 'Edited just now';
   if (minutes < 60) return `Edited ${relativeTime.format(-minutes, 'minute')}`;
-  const hours = Math.round(minutes / 60);
+  const hours = Math.floor(minutes / 60);
   if (hours < 24) return `Edited ${relativeTime.format(-hours, 'hour')}`;
-  const days = Math.round(hours / 24);
+  const days = Math.floor(hours / 24);
   if (days < 7) return `Edited ${relativeTime.format(-days, 'day')}`;
   return `Edited ${new Date(timestamp).toLocaleDateString()}`;
 }
@@ -76,6 +77,7 @@ function RenameInput({ name, onDone }) {
       onChange={(e) => setValue(e.target.value)}
       onBlur={() => finish(true, false)}
       onKeyDown={(e) => {
+        if (e.nativeEvent.isComposing) return; // Enter confirms an IME candidate
         if (e.key === 'Enter') finish(true, true);
         if (e.key === 'Escape') finish(false, true);
       }}

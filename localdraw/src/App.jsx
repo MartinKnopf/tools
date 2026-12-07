@@ -8,6 +8,7 @@ import * as storage from './storage.js';
 const SAVE_DELAY_MS = 300;
 // Same width as Excalidraw's own phone layout. Keep in sync with App.css.
 const NARROW_QUERY = '(max-width: 730px)';
+const LEAVE_MESSAGE = 'Recent changes to this drawing could not be saved. Leave it and lose them?';
 const STORAGE_FULL_MESSAGE =
   'Browser storage is full. Recent changes are not saved. Delete drawings or images to free space.';
 
@@ -88,7 +89,8 @@ export default function App() {
     };
   }, [activeId]);
 
-  // Write pending changes now. Return false if they could not be saved.
+  // Write pending changes now. Return false if edits could not be saved.
+  // A failed zoom/scroll-only save is dropped: it loses no drawing content.
   const flushSave = useCallback(() => {
     clearTimeout(timerRef.current);
     const pending = pendingRef.current;
@@ -103,6 +105,10 @@ export default function App() {
       );
       if (pending.contentChanged) knownUpdatedAtRef.current = updatedAt;
     } catch (error) {
+      if (!pending.contentChanged) {
+        pendingRef.current = null;
+        return true;
+      }
       if (error instanceof storage.StorageFullError) setSaveError(STORAGE_FULL_MESSAGE);
       else if (error instanceof storage.DrawingMissingError) {
         setSaveError('This drawing was deleted in another tab. Recent changes are not saved.');
@@ -124,8 +130,9 @@ export default function App() {
   const handleChange = useCallback(
     (elements, appState, files) => {
       const version = contentVersion(elements, appState, files);
+      const view = `${appState.zoom.value}:${appState.scrollX}:${appState.scrollY}`;
       const previous = versionRef.current;
-      versionRef.current = { id: activeId, version };
+      versionRef.current = { id: activeId, version, view };
 
       // The first call after a drawing opens is Excalidraw loading the scene.
       // Excalidraw can change element versions while it loads, so this call
@@ -137,6 +144,8 @@ export default function App() {
 
       const pending = pendingRef.current?.id === activeId ? pendingRef.current : null;
       const contentChanged = version !== previous.version || pending?.contentChanged === true;
+      // Selection, hover or tool changes: nothing to save
+      if (!contentChanged && view === previous.view) return;
       pendingRef.current = { id: activeId, scene: { elements, appState, files }, contentChanged };
       clearTimeout(timerRef.current);
       timerRef.current = setTimeout(flushSave, SAVE_DELAY_MS);
@@ -148,9 +157,7 @@ export default function App() {
   // ask the user. Return false if the user wants to stay.
   const confirmLeave = () => {
     if (flushSave()) return true;
-    if (!confirm('Recent changes to this drawing could not be saved. Leave it and lose them?')) {
-      return false;
-    }
+    if (!confirm(LEAVE_MESSAGE)) return false;
     pendingRef.current = null;
     setSaveError(null);
     return true;
@@ -183,10 +190,10 @@ export default function App() {
     setActiveId(id);
   };
 
-  // Create a drawing, open it, and let the user type a name. When the current
-  // drawing cannot be saved, keep its changes pending and its error shown.
+  // Create a drawing, open it, and let the user type a name. Unsaved changes
+  // of the current drawing are dropped only after the new drawing exists.
   const createDrawing = () => {
-    if (!flushSave()) return;
+    if (!flushSave() && !confirm(LEAVE_MESSAGE)) return;
     let drawing;
     try {
       drawing = storage.createDrawing();
@@ -194,6 +201,8 @@ export default function App() {
       setSaveError('Browser storage is full. Delete drawings or images to make a new one.');
       return;
     }
+    clearTimeout(timerRef.current);
+    pendingRef.current = null;
     setSaveError(null);
     setDrawings(storage.getDrawingList());
     setStorageBytes(storage.getStorageBytes());
@@ -224,19 +233,19 @@ export default function App() {
     const index = drawings.findIndex((d) => d.id === id);
     if (!confirm(`Delete "${drawings[index].name}"? This cannot be undone.`)) return;
 
-    // There is always one drawing: make the replacement before the delete.
-    // Check the stored list, because another tab can have changed it.
-    if (storage.getDrawingList().every((d) => d.id === id)) {
+    storage.deleteDrawing(id);
+    let list = storage.getDrawingList();
+
+    // There is always one drawing. The delete freed space, so the new empty
+    // drawing fits. If it still does not, reload: main.jsx shows the problem.
+    if (list.length === 0) {
       try {
-        storage.createDrawing();
+        list = [storage.createDrawing()];
       } catch {
-        setSaveError('Browser storage is full. Delete images from this drawing to free space.');
+        location.reload();
         return;
       }
     }
-
-    storage.deleteDrawing(id);
-    const list = storage.getDrawingList();
     setDrawings(list);
     setStorageBytes(storage.getStorageBytes());
 
