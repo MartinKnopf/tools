@@ -36,11 +36,6 @@ function useIsNarrow() {
   return narrow;
 }
 
-/** Load the drawing list. Create a first drawing if the list is empty. */
-function loadInitialDrawings() {
-  const list = storage.getDrawingList();
-  return list.length > 0 ? list : [storage.createDrawing()];
-}
 
 /** Pick the drawing to open on start: the last opened one, else the first. */
 function pickInitialActiveId(drawings) {
@@ -56,7 +51,8 @@ function pickInitialSidebarOpen() {
 
 /** Main app: drawing sidebar + one Excalidraw canvas for the active drawing. */
 export default function App() {
-  const [drawings, setDrawings] = useState(loadInitialDrawings);
+  // main.jsx makes sure the list has at least one drawing
+  const [drawings, setDrawings] = useState(storage.getDrawingList);
   const [activeId, setActiveId] = useState(() => pickInitialActiveId(drawings));
   const [sidebarOpen, setSidebarOpen] = useState(pickInitialSidebarOpen);
   const [renamingId, setRenamingId] = useState(null);

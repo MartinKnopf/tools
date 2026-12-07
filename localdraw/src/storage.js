@@ -119,9 +119,9 @@ function compactScene(elements, files) {
 /**
  * Save the scene of a drawing. Only a small set of appState fields is kept.
  *
- * Set `contentChanged` when elements or files changed: this also updates the
- * "last edited" time. Without it, only the view (zoom, scroll, background) is
- * saved, and the stored elements, files and background are kept. So a second
+ * Set `contentChanged` when elements, files or the background color changed:
+ * this also updates the "last edited" time. Without it, only the view (zoom,
+ * scroll) is saved, and the stored elements, files and background are kept. So a second
  * tab that only scrolls does not overwrite changes made in another tab.
  *
  * `knownUpdatedAt` is the "last edited" time this tab knows. If the stored

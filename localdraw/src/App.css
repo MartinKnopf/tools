@@ -267,6 +267,15 @@ body,
   text-align: center;
 }
 
+/* Shown by main.jsx when the first drawing cannot be created */
+.start-error {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 48px 16px;
+  color: var(--text);
+  font-size: 16px;
+}
+
 /* The backdrop is only used on phones, where the open sidebar covers the canvas */
 .backdrop {
   display: none;
