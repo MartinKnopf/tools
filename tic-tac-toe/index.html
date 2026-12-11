@@ -193,9 +193,10 @@
       <h1>Tic Tac Toe</h1>
 
       <!-- Mode selector -->
-      <div class="flex gap-md justify-center mb-4">
+      <div class="flex flex-wrap gap-md justify-center mb-4">
         <button id="btnVsBot" class="active">vs Bot</button>
         <button id="btnVsHuman" class="outline">vs Human</button>
+        <button id="btnOnline" class="outline">Online</button>
       </div>
 
       <!-- Difficulty selector (only visible in bot mode) -->
@@ -203,6 +204,39 @@
         <button id="btnEasy" class="outline">Easy</button>
         <button id="btnHard" class="active">Hard</button>
       </div>
+
+      <!-- Online setup (only visible in online mode). Players exchange
+           connection codes through any messenger, no server involved. -->
+      <section id="onlinePanel" class="hidden mb-4">
+        <div id="onlineStart" class="flex gap-md justify-center">
+          <button id="btnHost">Host game</button>
+          <button id="btnJoin" class="outline">Join game</button>
+        </div>
+
+        <div id="onlineHost" class="hidden">
+          <label>1. Send this code to your friend
+            <textarea id="hostOffer" rows="3" readonly></textarea>
+          </label>
+          <button id="btnCopyOffer" class="outline">Copy code</button>
+          <label>2. Paste your friend's reply code
+            <textarea id="hostAnswer" rows="3"></textarea>
+          </label>
+          <button id="btnConnect">Connect</button>
+        </div>
+
+        <div id="onlineJoin" class="hidden">
+          <label>1. Paste the host's code
+            <textarea id="joinOffer" rows="3"></textarea>
+          </label>
+          <button id="btnCreateAnswer">Create reply code</button>
+          <label>2. Send this reply code back to the host
+            <textarea id="joinAnswer" rows="3" readonly></textarea>
+          </label>
+          <button id="btnCopyAnswer" class="outline">Copy code</button>
+        </div>
+
+        <button id="btnLeave" class="hidden outline" data-variant="secondary">Cancel</button>
+      </section>
 
       <!-- Scoreboard -->
       <div class="scoreboard">
@@ -264,10 +298,17 @@
       var board = ['', '', '', '', '', '', '', '', ''];
       var currentPlayer = 'X';
       var gameOver = false;
-      var mode = 'bot';        // 'bot' or 'human'
+      var mode = 'bot';        // 'bot', 'human' or 'online'
       var difficulty = 'hard'; // 'easy' or 'hard'
       var scores = { X: 0, O: 0, draw: 0 };
       var botThinking = false;
+
+      /* Online state: host plays X, guest plays O */
+      var ICE_SERVERS = [{ urls: 'stun:stun.l.google.com:19302' }];
+      var peer = null;         // RTCPeerConnection
+      var channel = null;      // RTCDataChannel
+      var myMark = 'X';
+      var connected = false;
 
       /* ===========================
          DOM references
@@ -283,6 +324,16 @@
       var labelOEl = document.getElementById('labelO');
       var btnVsBot = document.getElementById('btnVsBot');
       var btnVsHuman = document.getElementById('btnVsHuman');
+      var btnOnline = document.getElementById('btnOnline');
+      var onlinePanel = document.getElementById('onlinePanel');
+      var onlineStart = document.getElementById('onlineStart');
+      var onlineHost = document.getElementById('onlineHost');
+      var onlineJoin = document.getElementById('onlineJoin');
+      var hostOfferEl = document.getElementById('hostOffer');
+      var hostAnswerEl = document.getElementById('hostAnswer');
+      var joinOfferEl = document.getElementById('joinOffer');
+      var joinAnswerEl = document.getElementById('joinAnswer');
+      var btnLeave = document.getElementById('btnLeave');
       var difficultySelector = document.getElementById('difficultySelector');
       var btnEasy = document.getElementById('btnEasy');
       var btnHard = document.getElementById('btnHard');
@@ -325,6 +376,9 @@
         if (mode === 'bot') {
           labelXEl.textContent = 'X (You)';
           labelOEl.textContent = 'O (Bot)';
+        } else if (mode === 'online' && connected) {
+          labelXEl.textContent = myMark === 'X' ? 'X (You)' : 'X (Friend)';
+          labelOEl.textContent = myMark === 'O' ? 'O (You)' : 'O (Friend)';
         } else {
           labelXEl.textContent = 'X';
           labelOEl.textContent = 'O';
@@ -332,19 +386,13 @@
       }
 
       function updateModeUI() {
-        if (mode === 'bot') {
-          btnVsBot.classList.add('active');
-          btnVsBot.classList.remove('outline');
-          btnVsHuman.classList.remove('active');
-          btnVsHuman.classList.add('outline');
-          difficultySelector.style.display = '';
-        } else {
-          btnVsHuman.classList.add('active');
-          btnVsHuman.classList.remove('outline');
-          btnVsBot.classList.remove('active');
-          btnVsBot.classList.add('outline');
-          difficultySelector.style.display = 'none';
-        }
+        var modeButtons = { bot: btnVsBot, human: btnVsHuman, online: btnOnline };
+        Object.keys(modeButtons).forEach(function(key) {
+          modeButtons[key].classList.toggle('active', key === mode);
+          modeButtons[key].classList.toggle('outline', key !== mode);
+        });
+        difficultySelector.style.display = mode === 'bot' ? '' : 'none';
+        onlinePanel.classList.toggle('hidden', mode !== 'online');
       }
 
       function updateDifficultyUI() {
@@ -369,6 +417,14 @@
             statusEl.textContent = 'Your turn (X)';
           } else {
             statusEl.textContent = 'Bot is thinking...';
+          }
+        } else if (mode === 'online') {
+          if (!connected) {
+            statusEl.textContent = 'Host or join a game';
+          } else if (currentPlayer === myMark) {
+            statusEl.textContent = 'Your turn (' + myMark + ')';
+          } else {
+            statusEl.textContent = "Friend's turn";
           }
         } else {
           statusEl.textContent = currentPlayer + "'s turn";
@@ -474,8 +530,10 @@
       function handleCellClick(index) {
         if (gameOver || board[index] || botThinking) return;
         if (mode === 'bot' && currentPlayer === 'O') return;
+        if (mode === 'online' && (!connected || currentPlayer !== myMark)) return;
 
         makeMove(index);
+        if (mode === 'online') sendMessage({ type: 'move', index: index });
       }
 
       function makeMove(index) {
@@ -529,6 +587,8 @@
         /* Update status */
         if (mode === 'bot') {
           statusEl.textContent = result.winner === 'X' ? 'You win!' : 'Bot wins!';
+        } else if (mode === 'online') {
+          statusEl.textContent = result.winner === myMark ? 'You win!' : 'Friend wins!';
         } else {
           statusEl.textContent = result.winner + ' wins!';
         }
@@ -647,6 +707,163 @@
       }
 
       /* ===========================
+         Online play (WebRTC)
+         =========================== */
+
+      /* Show one step of the online setup: 'idle', 'host', 'join' or 'connected' */
+      function showOnlineStep(step) {
+        onlineStart.classList.toggle('hidden', step !== 'idle');
+        onlineHost.classList.toggle('hidden', step !== 'host');
+        onlineJoin.classList.toggle('hidden', step !== 'join');
+        btnLeave.classList.toggle('hidden', step === 'idle');
+        btnLeave.textContent = step === 'connected' ? 'Disconnect' : 'Cancel';
+        if (step === 'idle') {
+          hostOfferEl.value = hostAnswerEl.value = joinOfferEl.value = joinAnswerEl.value = '';
+        }
+      }
+
+      /* Connection codes are base64-encoded session descriptions */
+      function encodeSignal(desc) {
+        return btoa(JSON.stringify({ type: desc.type, sdp: desc.sdp }));
+      }
+
+      function decodeSignal(code) {
+        return JSON.parse(atob(code.trim()));
+      }
+
+      /* Wait until all network candidates are collected, so one code is enough */
+      function waitForIce(pc) {
+        return new Promise(function(resolve) {
+          if (pc.iceGatheringState === 'complete') return resolve();
+          var timer = setTimeout(resolve, 4000);
+          pc.addEventListener('icegatheringstatechange', function() {
+            if (pc.iceGatheringState === 'complete') {
+              clearTimeout(timer);
+              resolve();
+            }
+          });
+        });
+      }
+
+      /* Close the connection without triggering the disconnect handler */
+      function closePeer() {
+        if (channel) {
+          channel.onclose = null;
+          channel.close();
+          channel = null;
+        }
+        if (peer) {
+          peer.onconnectionstatechange = null;
+          peer.close();
+          peer = null;
+        }
+        connected = false;
+      }
+
+      function createPeer() {
+        closePeer();
+        peer = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+        peer.onconnectionstatechange = function() {
+          if (peer && (peer.connectionState === 'failed' || peer.connectionState === 'disconnected')) {
+            onDisconnected();
+          }
+        };
+      }
+
+      /* Wire up the data channel that carries game messages */
+      function setupChannel(ch) {
+        channel = ch;
+        ch.onopen = function() {
+          connected = true;
+          showOnlineStep('connected');
+          updateScoreboard();
+          newGame();
+        };
+        ch.onclose = onDisconnected;
+        ch.onmessage = function(e) {
+          handleMessage(JSON.parse(e.data));
+        };
+      }
+
+      function sendMessage(msg) {
+        if (channel && channel.readyState === 'open') {
+          channel.send(JSON.stringify(msg));
+        }
+      }
+
+      /* Apply moves and restarts coming from the other player */
+      function handleMessage(msg) {
+        if (msg.type === 'move') {
+          var index = msg.index;
+          if (gameOver || currentPlayer === myMark || board[index] !== '') return;
+          makeMove(index);
+        } else if (msg.type === 'new') {
+          newGame();
+        }
+      }
+
+      function onDisconnected() {
+        closePeer();
+        showOnlineStep('idle');
+        updateScoreboard();
+        newGame();
+        if (mode === 'online') statusEl.textContent = 'Connection closed';
+      }
+
+      /* Host: create an offer code for the guest */
+      async function hostGame() {
+        myMark = 'X';
+        showOnlineStep('host');
+        hostOfferEl.value = 'Generating code...';
+        createPeer();
+        setupChannel(peer.createDataChannel('game'));
+        await peer.setLocalDescription(await peer.createOffer());
+        await waitForIce(peer);
+        hostOfferEl.value = encodeSignal(peer.localDescription);
+      }
+
+      /* Host: accept the guest's reply code */
+      async function connectToGuest() {
+        try {
+          await peer.setRemoteDescription(decodeSignal(hostAnswerEl.value));
+          statusEl.textContent = 'Connecting...';
+        } catch (e) {
+          statusEl.textContent = 'Invalid reply code';
+        }
+      }
+
+      /* Guest: wait for the host's data channel */
+      function joinGame() {
+        myMark = 'O';
+        showOnlineStep('join');
+        createPeer();
+        peer.ondatachannel = function(e) {
+          setupChannel(e.channel);
+        };
+      }
+
+      /* Guest: turn the host's code into a reply code */
+      async function createReply() {
+        try {
+          await peer.setRemoteDescription(decodeSignal(joinOfferEl.value));
+          joinAnswerEl.value = 'Generating code...';
+          await peer.setLocalDescription(await peer.createAnswer());
+          await waitForIce(peer);
+          joinAnswerEl.value = encodeSignal(peer.localDescription);
+        } catch (e) {
+          statusEl.textContent = 'Invalid host code';
+        }
+      }
+
+      /* Copy a code to the clipboard and confirm on the button */
+      function copyCode(textarea, button) {
+        navigator.clipboard.writeText(textarea.value).then(function() {
+          button.textContent = 'Copied!';
+          setTimeout(function() { button.textContent = 'Copy code'; }, 1500);
+        });
+      }
+
+      /* ===========================
          Event listeners
          =========================== */
 
@@ -660,21 +877,34 @@
       }
 
       /* Mode toggles */
-      btnVsBot.addEventListener('click', function() {
-        mode = 'bot';
+      function setMode(newMode) {
+        if (mode === 'online' && newMode !== 'online') {
+          closePeer();
+          showOnlineStep('idle');
+        }
+        mode = newMode;
         updateModeUI();
         updateScoreboard();
         saveState();
         newGame();
-      });
+      }
 
-      btnVsHuman.addEventListener('click', function() {
-        mode = 'human';
-        updateModeUI();
-        updateScoreboard();
-        saveState();
-        newGame();
+      btnVsBot.addEventListener('click', function() { setMode('bot'); });
+      btnVsHuman.addEventListener('click', function() { setMode('human'); });
+      btnOnline.addEventListener('click', function() { setMode('online'); });
+
+      /* Online setup */
+      document.getElementById('btnHost').addEventListener('click', hostGame);
+      document.getElementById('btnJoin').addEventListener('click', joinGame);
+      document.getElementById('btnConnect').addEventListener('click', connectToGuest);
+      document.getElementById('btnCreateAnswer').addEventListener('click', createReply);
+      document.getElementById('btnCopyOffer').addEventListener('click', function() {
+        copyCode(hostOfferEl, this);
       });
+      document.getElementById('btnCopyAnswer').addEventListener('click', function() {
+        copyCode(joinAnswerEl, this);
+      });
+      btnLeave.addEventListener('click', onDisconnected);
 
       /* Difficulty toggles */
       btnEasy.addEventListener('click', function() {
@@ -692,7 +922,13 @@
       });
 
       /* Action buttons */
-      btnNewGame.addEventListener('click', newGame);
+      btnNewGame.addEventListener('click', function() {
+        if (mode === 'online') {
+          if (!connected) return;
+          sendMessage({ type: 'new' });
+        }
+        newGame();
+      });
       btnResetScores.addEventListener('click', resetScores);
 
       /* ===========================
