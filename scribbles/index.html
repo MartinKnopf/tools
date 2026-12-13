@@ -12,8 +12,11 @@
     <link rel="stylesheet" href="../style.css" />
     <style>
       /* Game screen: the canvas fills the screen. List, canvas column and
-         buttons float on top of it. */
+         buttons float on top of it. The canvas is always white, so the game
+         view always uses oat's light colors (dark text on the canvas). */
       .game {
+        color-scheme: light;
+        color: var(--foreground);
         position: fixed;
         inset: 0;
         background: var(--background);
@@ -50,7 +53,7 @@
         list-style-position: inside;
       }
 
-      /* Narrow scrollable column of square canvases on the right */
+      /* Narrow column of square canvases on the right; scrolls only vertically */
       .thumbs {
         position: absolute;
         top: var(--space-2);
@@ -60,7 +63,10 @@
         flex-direction: column;
         gap: var(--space-1);
         width: 56px;
+        overflow-x: hidden;
         overflow-y: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
       }
 
       .thumbs .thumb {
