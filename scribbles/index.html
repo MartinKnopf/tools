@@ -11,13 +11,11 @@
     <script src="https://unpkg.com/@knadh/oat/oat.min.js" defer></script>
     <link rel="stylesheet" href="../style.css" />
     <style>
-      /* Game screen: panel with list and canvases, drawing stage fills the rest.
-         Portrait: panel on top (max 1/3 height). Landscape: panel on the left (max 1/3 width). */
+      /* Game screen: the canvas fills the screen. List, canvas column and
+         buttons float on top of it. */
       .game {
         position: fixed;
         inset: 0;
-        display: flex;
-        flex-direction: column;
         background: var(--background);
       }
 
@@ -25,74 +23,7 @@
         display: none;
       }
 
-      .panel {
-        display: flex;
-        gap: var(--space-2);
-        flex-shrink: 0;
-        max-height: 33.333dvh;
-        padding: var(--space-2);
-        border-bottom: 1px solid var(--border);
-      }
-
-      @media (orientation: landscape) {
-        .game {
-          flex-direction: row;
-        }
-
-        .panel {
-          max-height: none;
-          width: 33.333vw;
-          border-bottom: none;
-          border-right: 1px solid var(--border);
-        }
-      }
-
-      /* Object list: full words, compact lines, scrolls if it does not fit */
-      .mini-list {
-        flex: 1;
-        min-width: 0;
-        overflow-y: auto;
-        line-height: 1.25;
-      }
-
-      .mini-list ol {
-        margin: 0;
-        padding: 0;
-        list-style-position: inside;
-      }
-
-      /* Narrow scrollable column of canvases */
-      .thumbs {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-1);
-        width: 80px;
-        flex-shrink: 0;
-        overflow-y: auto;
-      }
-
-      /* Canvas thumbnails (panel and review grid) */
-      .thumb {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-1);
-        width: 100%;
-        flex-shrink: 0;
-      }
-
-      .thumb canvas {
-        display: block;
-        width: 100%;
-        aspect-ratio: 4 / 3;
-      }
-
-      .stage {
-        position: relative;
-        flex: 1;
-        min-width: 0;
-      }
-
-      .stage canvas {
+      .game > canvas {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -103,27 +34,79 @@
         -webkit-touch-callout: none;
       }
 
-      /* Floating controls on top of the drawing stage */
-      .stage-bar {
+      /* Object list: text only on the canvas, touches pass through to the canvas */
+      .mini-list {
+        position: absolute;
+        top: var(--space-2);
+        left: var(--space-2);
+        right: 72px;
+        line-height: 1.25;
+        pointer-events: none;
+      }
+
+      .mini-list ol {
+        margin: 0;
+        padding: 0;
+        list-style-position: inside;
+      }
+
+      /* Narrow scrollable column of square canvases on the right */
+      .thumbs {
         position: absolute;
         top: var(--space-2);
         right: var(--space-2);
+        bottom: 64px;
         display: flex;
-        align-items: center;
-        gap: var(--space-2);
+        flex-direction: column;
+        gap: var(--space-1);
+        width: 56px;
+        overflow-y: auto;
       }
 
-      /* Drawing tools at the bottom of the stage */
-      .stage-tools {
+      .thumbs .thumb {
+        flex-shrink: 0;
+        padding: 0;
+      }
+
+      .thumbs .thumb canvas {
+        aspect-ratio: 1;
+      }
+
+      /* Canvas thumbnails (canvas column and review grid) */
+      .thumb {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        width: 100%;
+      }
+
+      .thumb canvas {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+      }
+
+      /* Bottom bar: drawing tools on the left, Fertig/Übersicht on the right
+         (row-reverse keeps the right button on the right when the tools are hidden) */
+      .stage-bar {
         position: absolute;
-        bottom: var(--space-2);
         left: var(--space-2);
+        right: var(--space-2);
+        bottom: var(--space-2);
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        gap: var(--space-2);
+      }
+
+      .stage-tools {
         display: flex;
         gap: var(--space-2);
       }
 
-      /* Review mode shows the stage without the panel and the drawing tools */
-      .game.review .panel,
+      /* Review mode shows only the canvas and the Übersicht button */
+      .game.review .mini-list,
+      .game.review .thumbs,
       .game.review .stage-tools {
         display: none;
       }
@@ -163,23 +146,17 @@
       </div>
     </main>
 
-    <!-- Drawing and viewing: panel with list and canvases, plus the stage -->
+    <!-- Drawing and viewing: full-screen canvas with list, canvas column and buttons on top -->
     <div id="game-view" class="game view-hidden">
-      <aside class="panel">
-        <div class="mini-list">
-          <strong id="mini-timer">0:00</strong> · <strong id="mini-topic"></strong>
-          <small><ol id="mini-items"></ol></small>
-        </div>
-        <div id="thumbs" class="thumbs"></div>
-      </aside>
-
-      <div class="stage">
-        <canvas id="board"></canvas>
-        <div class="stage-bar">
-          <span id="board-label" class="badge">1</span>
-          <button id="done-btn" class="small">Fertig</button>
-          <button id="back-btn" class="small">Übersicht</button>
-        </div>
+      <canvas id="board"></canvas>
+      <div class="mini-list">
+        <strong id="mini-timer">0:00</strong> · <strong id="mini-topic"></strong>
+        <small><ol id="mini-items"></ol></small>
+      </div>
+      <div id="thumbs" class="thumbs"></div>
+      <div class="stage-bar">
+        <button id="done-btn" class="small">Fertig</button>
+        <button id="back-btn" class="small">Übersicht</button>
         <div class="stage-tools">
           <button id="pen-btn" class="small" title="Stift" aria-label="Stift">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/><path d="m15 5 4 4"/></svg>
@@ -402,7 +379,7 @@
         render(thumbCanvas, strokes, fitView(strokes, w, h, 6));
       }
 
-      // Redraw the stage once per animation frame
+      // Redraw the canvas once per animation frame
       let frameRequested = false;
       function requestRender() {
         if (frameRequested) return;
@@ -564,7 +541,7 @@
         $("redo-btn").disabled = !board || board.redo.length === 0;
       }
 
-      // Open a board on the stage
+      // Open a board on the canvas
       function selectBoard(index) {
         game.active = index;
         const board = game.boards[index];
@@ -572,7 +549,6 @@
         if (!board.view) {
           board.view = { a: { x: 1, y: 0 }, t: { x: canvas.clientWidth / 2, y: canvas.clientHeight / 2 } };
         }
-        $("board-label").textContent = index + 1;
         document.querySelectorAll("#thumbs .thumb").forEach((el, i) => {
           el.classList.toggle("outline", i !== index);
         });
@@ -585,11 +561,11 @@
         if (el) renderThumb(el, game.boards[index].strokes);
       }
 
-      // Build a thumbnail button with a label below the canvas
+      // Build a thumbnail button; the label below the canvas is optional
       function createThumb(label, onClick) {
         const btn = document.createElement("button");
         btn.className = "thumb outline";
-        btn.innerHTML = `<canvas></canvas><small>${label}</small>`;
+        btn.innerHTML = label ? `<canvas></canvas><small>${label}</small>` : "<canvas></canvas>";
         btn.addEventListener("click", onClick);
         return btn;
       }
@@ -612,12 +588,13 @@
         $("mini-topic").textContent = game.topic;
         $("mini-items").innerHTML = game.items.map((w) => `<li>${w}</li>`).join("");
 
-        // Canvases in the panel
+        // Canvas column on the right
         const thumbs = $("thumbs");
         thumbs.innerHTML = "";
         game.boards.forEach((_, i) => {
-          const btn = createThumb(i + 1, () => selectBoard(i));
+          const btn = createThumb(null, () => selectBoard(i));
           btn.classList.add("small");
+          btn.setAttribute("aria-label", `Zeichenfläche ${i + 1}`);
           thumbs.appendChild(btn);
         });
 
@@ -676,7 +653,6 @@
         const board = game.boards[boardIndex];
         board.view = fitView(board.strokes, canvas.clientWidth, canvas.clientHeight, 24);
         game.active = boardIndex;
-        $("board-label").textContent = `${game.topic} · ${n + 1}`;
         requestRender();
       }
 
