@@ -11,11 +11,13 @@
     <script src="https://unpkg.com/@knadh/oat/oat.min.js" defer></script>
     <link rel="stylesheet" href="../style.css" />
     <style>
-      /* Game screen: sidebar on the left, drawing stage fills the rest */
+      /* Game screen: panel with list and canvases, drawing stage fills the rest.
+         Portrait: panel on top (max 1/3 height). Landscape: panel on the left (max 1/3 width). */
       .game {
         position: fixed;
         inset: 0;
         display: flex;
+        flex-direction: column;
         background: var(--background);
       }
 
@@ -23,29 +25,35 @@
         display: none;
       }
 
-      .sidebar {
-        width: clamp(112px, 30vw, 200px);
-        flex-shrink: 0;
-        overflow-y: auto;
+      .panel {
         display: flex;
-        flex-direction: column;
         gap: var(--space-2);
+        flex-shrink: 0;
+        max-height: 33.333dvh;
         padding: var(--space-2);
-        border-right: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
       }
 
-      /* Minimized object list stays at the top of the sidebar */
-      .sidebar-top {
-        position: sticky;
-        top: calc(-1 * var(--space-2));
-        z-index: 1;
-        background: var(--background);
+      @media (orientation: landscape) {
+        .game {
+          flex-direction: row;
+        }
+
+        .panel {
+          max-height: none;
+          width: 33.333vw;
+          border-bottom: none;
+          border-right: 1px solid var(--border);
+        }
       }
 
+      /* Object list: full words, compact lines, scrolls if it does not fit */
       .mini-list {
-        display: block;
-        width: 100%;
-        text-align: left;
+        flex: 1;
+        min-width: 0;
+        overflow-y: auto;
+        line-height: 1.25;
+        cursor: pointer;
       }
 
       .mini-list ol {
@@ -54,29 +62,17 @@
         list-style-position: inside;
       }
 
-      /* On short screens (landscape phones): narrow sidebar, only timer and topic */
-      @media (max-height: 600px) {
-        .sidebar {
-          width: 96px;
-        }
-
-        .mini-list ol {
-          display: none;
-        }
+      /* Narrow scrollable column of canvases */
+      .thumbs {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        width: 80px;
+        flex-shrink: 0;
+        overflow-y: auto;
       }
 
-      .mini-topic {
-        display: block;
-        overflow-wrap: anywhere;
-      }
-
-      .mini-list li {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      /* Canvas thumbnails (sidebar and review grid) */
+      /* Canvas thumbnails (panel and review grid) */
       .thumb {
         display: flex;
         flex-direction: column;
@@ -118,8 +114,8 @@
         gap: var(--space-2);
       }
 
-      /* Review mode shows the stage without the sidebar */
-      .game.review .sidebar {
+      /* Review mode shows the stage without the panel */
+      .game.review .panel {
         display: none;
       }
 
@@ -161,23 +157,21 @@
 
       <h2>Stapel wählen</h2>
       <div class="flex flex-wrap gap-md">
-        <button data-level="leicht">Leicht</button>
-        <button data-level="mittel">Mittel</button>
-        <button data-level="schwer">Schwer</button>
+        <button data-level="leicht" disabled>Leicht</button>
+        <button data-level="mittel" disabled>Mittel</button>
+        <button data-level="schwer" disabled>Schwer</button>
       </div>
     </main>
 
-    <!-- Drawing and viewing: sidebar with list and canvases, plus the stage -->
+    <!-- Drawing and viewing: panel with list and canvases, plus the stage -->
     <div id="game-view" class="game view-hidden">
-      <aside class="sidebar">
-        <div class="sidebar-top">
-          <button id="mini-list" class="secondary small mini-list">
-            <strong id="mini-timer">0:00</strong>
-            <small id="mini-topic" class="mini-topic"></small>
-            <small><ol id="mini-items"></ol></small>
-          </button>
+      <aside class="panel">
+        <!-- Tap opens the full-screen list -->
+        <div id="mini-list" class="mini-list" role="button" tabindex="0">
+          <strong id="mini-timer">0:00</strong> · <strong id="mini-topic"></strong>
+          <small><ol id="mini-items"></ol></small>
         </div>
-        <div id="thumbs" class="flex flex-col gap-sm"></div>
+        <div id="thumbs" class="thumbs"></div>
       </aside>
 
       <div class="stage">
@@ -227,7 +221,6 @@
       </section>
     </dialog>
 
-    <script src="words.js"></script>
     <script>
       /* ========================================
          Constants and state
@@ -254,6 +247,9 @@
         timerId: 0,
       };
 
+      // Topic lists from new-words.json: { leicht: [{ thema, begriffe }], mittel: [...], schwer: [...] }
+      let LISTS = null;
+
       /* ========================================
          Object lists
       ======================================== */
@@ -275,8 +271,8 @@
         const index = free[Math.floor(Math.random() * free.length)];
         used.push(index);
         localStorage.setItem(STORAGE_USED + level, JSON.stringify(used));
-        const [topic, ...items] = LISTS[level][index];
-        return { topic, items };
+        const { thema, begriffe } = LISTS[level][index];
+        return { topic: thema, items: begriffe };
       }
 
       /* ========================================
@@ -566,7 +562,11 @@
         // Sidebar canvases
         const thumbs = $("thumbs");
         thumbs.innerHTML = "";
-        game.boards.forEach((_, i) => thumbs.appendChild(createThumb(i + 1, () => selectBoard(i))));
+        game.boards.forEach((_, i) => {
+          const btn = createThumb(i + 1, () => selectBoard(i));
+          btn.classList.add("small");
+          thumbs.appendChild(btn);
+        });
 
         $("game-view").classList.remove("review");
         $("done-btn").classList.remove("hidden");
@@ -656,6 +656,15 @@
       });
       // Escape must not skip the hand-over step
       $("timeup-dialog").addEventListener("cancel", (e) => e.preventDefault());
+
+      // Load the topic lists, then enable the stack buttons
+      fetch("new-words.json")
+        .then((res) => res.json())
+        .then((data) => {
+          LISTS = data;
+          document.querySelectorAll("[data-level]").forEach((btn) => (btn.disabled = false));
+        })
+        .catch(() => alert("Die Begriffe konnten nicht geladen werden."));
 
       // Restore the last timer setting
       const savedMinutes = localStorage.getItem(STORAGE_TIMER);

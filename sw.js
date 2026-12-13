@@ -1,5 +1,5 @@
 // Service Worker for Static Tools PWA
-const CACHE_NAME = 'static-tools-v31';
+const CACHE_NAME = 'static-tools-v32';
 
 // Files to cache on install
 const PRECACHE_URLS = [
@@ -67,7 +67,7 @@ const PRECACHE_URLS = [
   '/tools/backwards/index.html',
 
   '/tools/scribbles/index.html',
-  '/tools/scribbles/words.js',
+  '/tools/scribbles/new-words.json',
 ];
 
 // Install event - cache core assets
@@ -120,11 +120,12 @@ self.addEventListener('fetch', function(event) {
     return;
   }
 
-  // For HTML and JS: network first, fallback to cache
+  // For HTML, JS and JSON data: network first, fallback to cache
   // This ensures pull-to-refresh gets fresh content
   var isHTML = request.headers.get('Accept').includes('text/html');
   var isJS = request.url.endsWith('.js') && !request.url.endsWith('sw.js');
-  if (isHTML || isJS) {
+  var isJSON = request.url.endsWith('.json');
+  if (isHTML || isJS || isJSON) {
     event.respondWith(
       fetch(request)
         .then(function(response) {

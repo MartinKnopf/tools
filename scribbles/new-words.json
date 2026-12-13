@@ -1,0 +1,4508 @@
+{
+  "leicht": [
+    {
+      "thema": "Obst",
+      "begriffe": [
+        "Apfel",
+        "Banane",
+        "Birne",
+        "Kirsche",
+        "Erdbeere",
+        "Zitrone",
+        "Weintraube",
+        "Ananas",
+        "Wassermelone",
+        "Orange"
+      ]
+    },
+    {
+      "thema": "Gemüse",
+      "begriffe": [
+        "Karotte",
+        "Tomate",
+        "Gurke",
+        "Brokkoli",
+        "Zwiebel",
+        "Kartoffel",
+        "Paprika",
+        "Mais",
+        "Kürbis",
+        "Erbsen"
+      ]
+    },
+    {
+      "thema": "Bauernhoftiere",
+      "begriffe": [
+        "Kuh",
+        "Schwein",
+        "Huhn",
+        "Pferd",
+        "Schaf",
+        "Ziege",
+        "Ente",
+        "Gans",
+        "Esel",
+        "Hahn"
+      ]
+    },
+    {
+      "thema": "Zootiere",
+      "begriffe": [
+        "Löwe",
+        "Elefant",
+        "Giraffe",
+        "Zebra",
+        "Affe",
+        "Tiger",
+        "Nashorn",
+        "Krokodil",
+        "Pinguin",
+        "Känguru"
+      ]
+    },
+    {
+      "thema": "Haustiere",
+      "begriffe": [
+        "Hund",
+        "Katze",
+        "Hamster",
+        "Kaninchen",
+        "Wellensittich",
+        "Goldfisch",
+        "Schildkröte",
+        "Meerschweinchen",
+        "Papagei",
+        "Maus"
+      ]
+    },
+    {
+      "thema": "Meerestiere",
+      "begriffe": [
+        "Fisch",
+        "Hai",
+        "Wal",
+        "Delfin",
+        "Krake",
+        "Krabbe",
+        "Seestern",
+        "Qualle",
+        "Seepferdchen",
+        "Muschel"
+      ]
+    },
+    {
+      "thema": "Insekten und Krabbeltiere",
+      "begriffe": [
+        "Biene",
+        "Schmetterling",
+        "Ameise",
+        "Marienkäfer",
+        "Spinne",
+        "Fliege",
+        "Raupe",
+        "Libelle",
+        "Schnecke",
+        "Regenwurm"
+      ]
+    },
+    {
+      "thema": "Vögel",
+      "begriffe": [
+        "Eule",
+        "Storch",
+        "Schwan",
+        "Adler",
+        "Flamingo",
+        "Specht",
+        "Möwe",
+        "Taube",
+        "Pfau",
+        "Rabe"
+      ]
+    },
+    {
+      "thema": "Waldtiere",
+      "begriffe": [
+        "Fuchs",
+        "Reh",
+        "Hirsch",
+        "Wildschwein",
+        "Eichhörnchen",
+        "Igel",
+        "Dachs",
+        "Hase",
+        "Bär",
+        "Wolf"
+      ]
+    },
+    {
+      "thema": "Fahrzeuge",
+      "begriffe": [
+        "Auto",
+        "Bus",
+        "Fahrrad",
+        "Motorrad",
+        "Lastwagen",
+        "Traktor",
+        "Zug",
+        "Straßenbahn",
+        "Roller",
+        "Taxi"
+      ]
+    },
+    {
+      "thema": "In der Luft",
+      "begriffe": [
+        "Flugzeug",
+        "Hubschrauber",
+        "Heißluftballon",
+        "Rakete",
+        "Drachen",
+        "Zeppelin",
+        "Fallschirm",
+        "Papierflieger",
+        "Drohne",
+        "Luftballon"
+      ]
+    },
+    {
+      "thema": "Auf dem Wasser",
+      "begriffe": [
+        "Segelboot",
+        "Ruderboot",
+        "Kreuzfahrtschiff",
+        "U-Boot",
+        "Floß",
+        "Kanu",
+        "Surfbrett",
+        "Anker",
+        "Leuchtturm",
+        "Boje"
+      ]
+    },
+    {
+      "thema": "Kleidung",
+      "begriffe": [
+        "T-Shirt",
+        "Hose",
+        "Kleid",
+        "Rock",
+        "Jacke",
+        "Pullover",
+        "Socke",
+        "Hemd",
+        "Mantel",
+        "Schlafanzug"
+      ]
+    },
+    {
+      "thema": "Schuhe und Accessoires",
+      "begriffe": [
+        "Stiefel",
+        "Sandale",
+        "Turnschuh",
+        "Hut",
+        "Mütze",
+        "Schal",
+        "Handschuh",
+        "Gürtel",
+        "Krawatte",
+        "Sonnenbrille"
+      ]
+    },
+    {
+      "thema": "Körperteile",
+      "begriffe": [
+        "Hand",
+        "Fuß",
+        "Auge",
+        "Nase",
+        "Mund",
+        "Ohr",
+        "Bein",
+        "Arm",
+        "Finger",
+        "Zahn"
+      ]
+    },
+    {
+      "thema": "Wetter",
+      "begriffe": [
+        "Sonne",
+        "Regen",
+        "Schnee",
+        "Blitz",
+        "Regenbogen",
+        "Wolke",
+        "Wind",
+        "Nebel",
+        "Hagel",
+        "Tornado"
+      ]
+    },
+    {
+      "thema": "Im Wohnzimmer",
+      "begriffe": [
+        "Sofa",
+        "Fernseher",
+        "Sessel",
+        "Teppich",
+        "Bücherregal",
+        "Stehlampe",
+        "Kissen",
+        "Kamin",
+        "Vorhang",
+        "Couchtisch"
+      ]
+    },
+    {
+      "thema": "In der Küche",
+      "begriffe": [
+        "Topf",
+        "Pfanne",
+        "Herd",
+        "Kühlschrank",
+        "Toaster",
+        "Wasserkocher",
+        "Schneebesen",
+        "Kochlöffel",
+        "Mikrowelle",
+        "Spülbecken"
+      ]
+    },
+    {
+      "thema": "Im Badezimmer",
+      "begriffe": [
+        "Badewanne",
+        "Dusche",
+        "Toilette",
+        "Zahnbürste",
+        "Seife",
+        "Handtuch",
+        "Spiegel",
+        "Waschbecken",
+        "Föhn",
+        "Kamm"
+      ]
+    },
+    {
+      "thema": "Im Schlafzimmer",
+      "begriffe": [
+        "Bett",
+        "Kopfkissen",
+        "Bettdecke",
+        "Wecker",
+        "Kleiderschrank",
+        "Nachttisch",
+        "Kuscheltier",
+        "Hausschuhe",
+        "Kleiderbügel",
+        "Matratze"
+      ]
+    },
+    {
+      "thema": "Geschirr und Besteck",
+      "begriffe": [
+        "Teller",
+        "Tasse",
+        "Glas",
+        "Gabel",
+        "Messer",
+        "Löffel",
+        "Schüssel",
+        "Teekanne",
+        "Flasche",
+        "Krug"
+      ]
+    },
+    {
+      "thema": "Werkzeug",
+      "begriffe": [
+        "Hammer",
+        "Säge",
+        "Schraubenzieher",
+        "Zange",
+        "Bohrmaschine",
+        "Nagel",
+        "Schraube",
+        "Zollstock",
+        "Axt",
+        "Pinsel"
+      ]
+    },
+    {
+      "thema": "Schulsachen",
+      "begriffe": [
+        "Bleistift",
+        "Radiergummi",
+        "Lineal",
+        "Schere",
+        "Heft",
+        "Schulranzen",
+        "Anspitzer",
+        "Kleber",
+        "Füller",
+        "Zirkel"
+      ]
+    },
+    {
+      "thema": "Spielzeug",
+      "begriffe": [
+        "Ball",
+        "Puppe",
+        "Teddybär",
+        "Bauklötze",
+        "Kreisel",
+        "Jo-Jo",
+        "Schaukelpferd",
+        "Murmel",
+        "Spielzeugauto",
+        "Seifenblasen"
+      ]
+    },
+    {
+      "thema": "Musikinstrumente",
+      "begriffe": [
+        "Gitarre",
+        "Klavier",
+        "Trommel",
+        "Flöte",
+        "Geige",
+        "Trompete",
+        "Harfe",
+        "Triangel",
+        "Mundharmonika",
+        "Xylophon"
+      ]
+    },
+    {
+      "thema": "Ballsport",
+      "begriffe": [
+        "Fußball",
+        "Basketball",
+        "Tennis",
+        "Volleyball",
+        "Golf",
+        "Tischtennis",
+        "Handball",
+        "Bowling",
+        "Baseball",
+        "Rugby"
+      ]
+    },
+    {
+      "thema": "Formen",
+      "begriffe": [
+        "Kreis",
+        "Quadrat",
+        "Dreieck",
+        "Stern",
+        "Herz",
+        "Rechteck",
+        "Raute",
+        "Pfeil",
+        "Kreuz",
+        "Spirale"
+      ]
+    },
+    {
+      "thema": "Süßigkeiten",
+      "begriffe": [
+        "Lutscher",
+        "Schokolade",
+        "Gummibärchen",
+        "Bonbon",
+        "Zuckerwatte",
+        "Keks",
+        "Kaugummi",
+        "Lakritzschnecke",
+        "Praline",
+        "Marshmallow"
+      ]
+    },
+    {
+      "thema": "Frühstück",
+      "begriffe": [
+        "Brötchen",
+        "Spiegelei",
+        "Müsli",
+        "Croissant",
+        "Marmelade",
+        "Honig",
+        "Butter",
+        "Toast",
+        "Orangensaft",
+        "Kaffee"
+      ]
+    },
+    {
+      "thema": "Fast Food",
+      "begriffe": [
+        "Pizza",
+        "Hamburger",
+        "Pommes",
+        "Hotdog",
+        "Döner",
+        "Sandwich",
+        "Chicken Nuggets",
+        "Taco",
+        "Currywurst",
+        "Milchshake"
+      ]
+    },
+    {
+      "thema": "Getränke",
+      "begriffe": [
+        "Wasser",
+        "Milch",
+        "Tee",
+        "Limonade",
+        "Kakao",
+        "Cola",
+        "Apfelsaft",
+        "Bier",
+        "Wein",
+        "Smoothie"
+      ]
+    },
+    {
+      "thema": "Kuchen und Gebäck",
+      "begriffe": [
+        "Torte",
+        "Muffin",
+        "Donut",
+        "Brezel",
+        "Waffel",
+        "Pfannkuchen",
+        "Lebkuchen",
+        "Zimtschnecke",
+        "Apfelkuchen",
+        "Berliner"
+      ]
+    },
+    {
+      "thema": "Blumen",
+      "begriffe": [
+        "Rose",
+        "Tulpe",
+        "Sonnenblume",
+        "Gänseblümchen",
+        "Löwenzahn",
+        "Kaktus",
+        "Seerose",
+        "Schneeglöckchen",
+        "Lavendel",
+        "Mohnblume"
+      ]
+    },
+    {
+      "thema": "Bäume und Pflanzen",
+      "begriffe": [
+        "Tannenbaum",
+        "Palme",
+        "Apfelbaum",
+        "Eiche",
+        "Birke",
+        "Busch",
+        "Farn",
+        "Efeu",
+        "Kleeblatt",
+        "Baumstumpf"
+      ]
+    },
+    {
+      "thema": "Im Garten",
+      "begriffe": [
+        "Gießkanne",
+        "Rasenmäher",
+        "Schubkarre",
+        "Gartenzaun",
+        "Blumentopf",
+        "Spaten",
+        "Gartenschlauch",
+        "Vogelhaus",
+        "Hochbeet",
+        "Harke"
+      ]
+    },
+    {
+      "thema": "Am Strand",
+      "begriffe": [
+        "Sandburg",
+        "Sonnenschirm",
+        "Liegestuhl",
+        "Eimer",
+        "Schaufel",
+        "Strandtuch",
+        "Schwimmring",
+        "Flip-Flops",
+        "Sonnencreme",
+        "Wasserball"
+      ]
+    },
+    {
+      "thema": "Im Winter",
+      "begriffe": [
+        "Schneemann",
+        "Schlitten",
+        "Schneeflocke",
+        "Ski",
+        "Eiszapfen",
+        "Schlittschuh",
+        "Iglu",
+        "Schneeball",
+        "Wollmütze",
+        "Fäustling"
+      ]
+    },
+    {
+      "thema": "Weihnachten",
+      "begriffe": [
+        "Weihnachtsbaum",
+        "Geschenk",
+        "Weihnachtsmann",
+        "Rentier",
+        "Kerze",
+        "Christbaumkugel",
+        "Engel",
+        "Adventskranz",
+        "Zuckerstange",
+        "Nikolausstiefel"
+      ]
+    },
+    {
+      "thema": "Ostern",
+      "begriffe": [
+        "Osterhase",
+        "Osterei",
+        "Osternest",
+        "Küken",
+        "Weidenkorb",
+        "Lamm",
+        "Osterglocke",
+        "Schokohase",
+        "Eierbecher",
+        "Weidenkätzchen"
+      ]
+    },
+    {
+      "thema": "Geburtstag",
+      "begriffe": [
+        "Geburtstagstorte",
+        "Luftschlange",
+        "Partyhut",
+        "Konfetti",
+        "Geburtstagskerze",
+        "Girlande",
+        "Einladungskarte",
+        "Tröte",
+        "Piñata",
+        "Geschenkband"
+      ]
+    },
+    {
+      "thema": "Halloween",
+      "begriffe": [
+        "Kürbislaterne",
+        "Gespenst",
+        "Hexe",
+        "Fledermaus",
+        "Skelett",
+        "Spinnennetz",
+        "Vampir",
+        "Hexenbesen",
+        "Grabstein",
+        "Mumie"
+      ]
+    },
+    {
+      "thema": "Märchen",
+      "begriffe": [
+        "Prinzessin",
+        "Drache",
+        "Ritter",
+        "Schloss",
+        "Zauberer",
+        "Krone",
+        "Fee",
+        "Zwerg",
+        "Riese",
+        "Einhorn"
+      ]
+    },
+    {
+      "thema": "Zirkus",
+      "begriffe": [
+        "Clown",
+        "Zirkuszelt",
+        "Jongleur",
+        "Seiltänzer",
+        "Zauberhut",
+        "Einrad",
+        "Trapez",
+        "Dompteur",
+        "Popcorn",
+        "Kanone"
+      ]
+    },
+    {
+      "thema": "Spielplatz",
+      "begriffe": [
+        "Schaukel",
+        "Rutsche",
+        "Wippe",
+        "Sandkasten",
+        "Klettergerüst",
+        "Karussell",
+        "Trampolin",
+        "Seilbahn",
+        "Hüpfkästchen",
+        "Sprungseil"
+      ]
+    },
+    {
+      "thema": "Im Weltall",
+      "begriffe": [
+        "Mond",
+        "Planet",
+        "Astronaut",
+        "Sternschnuppe",
+        "Raumschiff",
+        "Außerirdischer",
+        "Satellit",
+        "Komet",
+        "Teleskop",
+        "Ufo"
+      ]
+    },
+    {
+      "thema": "Berufe",
+      "begriffe": [
+        "Arzt",
+        "Polizist",
+        "Feuerwehrmann",
+        "Koch",
+        "Bäcker",
+        "Lehrer",
+        "Pilot",
+        "Maler",
+        "Friseur",
+        "Gärtner"
+      ]
+    },
+    {
+      "thema": "Gebäude",
+      "begriffe": [
+        "Haus",
+        "Kirche",
+        "Hochhaus",
+        "Burg",
+        "Windmühle",
+        "Scheune",
+        "Zelt",
+        "Turm",
+        "Baumhaus",
+        "Fabrik"
+      ]
+    },
+    {
+      "thema": "In der Stadt",
+      "begriffe": [
+        "Ampel",
+        "Zebrastreifen",
+        "Straßenlaterne",
+        "Parkbank",
+        "Briefkasten",
+        "Bushaltestelle",
+        "Springbrunnen",
+        "Mülleimer",
+        "Brücke",
+        "Verkehrsschild"
+      ]
+    },
+    {
+      "thema": "Auf der Baustelle",
+      "begriffe": [
+        "Kran",
+        "Bagger",
+        "Betonmischer",
+        "Bauhelm",
+        "Ziegelstein",
+        "Leiter",
+        "Absperrband",
+        "Presslufthammer",
+        "Gerüst",
+        "Walze"
+      ]
+    },
+    {
+      "thema": "Feuerwehr",
+      "begriffe": [
+        "Feuerwehrauto",
+        "Feuerwehrschlauch",
+        "Hydrant",
+        "Feuerlöscher",
+        "Flamme",
+        "Rauchmelder",
+        "Drehleiter",
+        "Blaulicht",
+        "Sirene",
+        "Feuerwehrhelm"
+      ]
+    },
+    {
+      "thema": "Beim Arzt",
+      "begriffe": [
+        "Spritze",
+        "Pflaster",
+        "Stethoskop",
+        "Fieberthermometer",
+        "Tablette",
+        "Verband",
+        "Krankenwagen",
+        "Rollstuhl",
+        "Gipsarm",
+        "Krücke"
+      ]
+    },
+    {
+      "thema": "Elektrogeräte",
+      "begriffe": [
+        "Staubsauger",
+        "Waschmaschine",
+        "Bügeleisen",
+        "Ventilator",
+        "Mixer",
+        "Radio",
+        "Kaffeemaschine",
+        "Rasierer",
+        "Glühbirne",
+        "Steckdose"
+      ]
+    },
+    {
+      "thema": "Technik",
+      "begriffe": [
+        "Handy",
+        "Laptop",
+        "Kopfhörer",
+        "Tastatur",
+        "Computermaus",
+        "Kamera",
+        "Drucker",
+        "Tablet",
+        "Fernbedienung",
+        "Spielkonsole"
+      ]
+    },
+    {
+      "thema": "Schmuck",
+      "begriffe": [
+        "Ring",
+        "Halskette",
+        "Ohrring",
+        "Armband",
+        "Armbanduhr",
+        "Diamant",
+        "Perlenkette",
+        "Brosche",
+        "Diadem",
+        "Medaillon"
+      ]
+    },
+    {
+      "thema": "Camping",
+      "begriffe": [
+        "Lagerfeuer",
+        "Schlafsack",
+        "Taschenlampe",
+        "Rucksack",
+        "Kompass",
+        "Wohnwagen",
+        "Taschenmesser",
+        "Hängematte",
+        "Gaskocher",
+        "Luftmatratze"
+      ]
+    },
+    {
+      "thema": "Im Schwimmbad",
+      "begriffe": [
+        "Sprungbrett",
+        "Schwimmbrille",
+        "Badehose",
+        "Bikini",
+        "Schwimmflügel",
+        "Wasserrutsche",
+        "Bademeister",
+        "Taucherflossen",
+        "Schnorchel",
+        "Badekappe"
+      ]
+    },
+    {
+      "thema": "Dinosaurier und Urzeit",
+      "begriffe": [
+        "T-Rex",
+        "Mammut",
+        "Dinosaurierei",
+        "Fossil",
+        "Säbelzahntiger",
+        "Höhlenmensch",
+        "Flugsaurier",
+        "Vulkan",
+        "Knochen",
+        "Keule"
+      ]
+    },
+    {
+      "thema": "Piraten",
+      "begriffe": [
+        "Piratenschiff",
+        "Schatztruhe",
+        "Schatzkarte",
+        "Augenklappe",
+        "Holzbein",
+        "Säbel",
+        "Totenkopfflagge",
+        "Fernrohr",
+        "Hakenhand",
+        "Goldmünze"
+      ]
+    },
+    {
+      "thema": "Ritter und Burg",
+      "begriffe": [
+        "Schwert",
+        "Schild",
+        "Rüstung",
+        "Zugbrücke",
+        "Helm",
+        "Lanze",
+        "Katapult",
+        "Fahne",
+        "Thron",
+        "Burggraben"
+      ]
+    },
+    {
+      "thema": "Bauernhof",
+      "begriffe": [
+        "Heuballen",
+        "Mistgabel",
+        "Mähdrescher",
+        "Stall",
+        "Milchkanne",
+        "Vogelscheuche",
+        "Hufeisen",
+        "Silo",
+        "Weidezaun",
+        "Futtertrog"
+      ]
+    },
+    {
+      "thema": "Gesichter und Gefühle",
+      "begriffe": [
+        "Lachen",
+        "Weinen",
+        "Wut",
+        "Staunen",
+        "Müdigkeit",
+        "Angst",
+        "Verliebtheit",
+        "Zwinkern",
+        "Gähnen",
+        "Zunge rausstrecken"
+      ]
+    },
+    {
+      "thema": "Im Supermarkt",
+      "begriffe": [
+        "Einkaufswagen",
+        "Kasse",
+        "Einkaufstüte",
+        "Kassenzettel",
+        "Konservendose",
+        "Eierkarton",
+        "Regal",
+        "Einkaufskorb",
+        "Preisschild",
+        "Pfandflasche"
+      ]
+    },
+    {
+      "thema": "Milchprodukte und Eier",
+      "begriffe": [
+        "Käse",
+        "Joghurt",
+        "Sahne",
+        "Quark",
+        "Ei",
+        "Eis am Stiel",
+        "Milchtüte",
+        "Frischkäse",
+        "Rührei",
+        "Pudding"
+      ]
+    },
+    {
+      "thema": "Reptilien und Amphibien",
+      "begriffe": [
+        "Frosch",
+        "Schlange",
+        "Eidechse",
+        "Chamäleon",
+        "Kröte",
+        "Salamander",
+        "Leguan",
+        "Kaulquappe",
+        "Alligator",
+        "Gecko"
+      ]
+    },
+    {
+      "thema": "Tiere in Afrika",
+      "begriffe": [
+        "Nilpferd",
+        "Gepard",
+        "Gorilla",
+        "Strauß",
+        "Hyäne",
+        "Erdmännchen",
+        "Kamel",
+        "Antilope",
+        "Geier",
+        "Warzenschwein"
+      ]
+    },
+    {
+      "thema": "Tiere im Eis",
+      "begriffe": [
+        "Eisbär",
+        "Robbe",
+        "Walross",
+        "Schneeeule",
+        "Polarfuchs",
+        "Elch",
+        "Schlittenhund",
+        "Orca",
+        "Schneehase",
+        "Narwal"
+      ]
+    },
+    {
+      "thema": "Zahlen und Zeichen",
+      "begriffe": [
+        "Fragezeichen",
+        "Ausrufezeichen",
+        "Pluszeichen",
+        "Null",
+        "Acht",
+        "Prozentzeichen",
+        "Notenschlüssel",
+        "Unendlichzeichen",
+        "Klammeraffe",
+        "Hashtag"
+      ]
+    },
+    {
+      "thema": "Zeit",
+      "begriffe": [
+        "Sanduhr",
+        "Kalender",
+        "Wanduhr",
+        "Stoppuhr",
+        "Sonnenuhr",
+        "Kuckucksuhr",
+        "Taschenuhr",
+        "Pendel",
+        "Eieruhr",
+        "Stundenplan"
+      ]
+    },
+    {
+      "thema": "Büro",
+      "begriffe": [
+        "Schreibtisch",
+        "Bürostuhl",
+        "Büroklammer",
+        "Tacker",
+        "Ordner",
+        "Locher",
+        "Papierkorb",
+        "Notizzettel",
+        "Telefon",
+        "Stempel"
+      ]
+    },
+    {
+      "thema": "Post",
+      "begriffe": [
+        "Brief",
+        "Paket",
+        "Briefmarke",
+        "Postkarte",
+        "Briefträger",
+        "Postauto",
+        "Umschlag",
+        "Paketband",
+        "Brieftaube",
+        "Flaschenpost"
+      ]
+    },
+    {
+      "thema": "Geld",
+      "begriffe": [
+        "Münze",
+        "Geldschein",
+        "Sparschwein",
+        "Geldbeutel",
+        "Kreditkarte",
+        "Tresor",
+        "Geldautomat",
+        "Goldbarren",
+        "Geldsack",
+        "Registrierkasse"
+      ]
+    },
+    {
+      "thema": "Licht",
+      "begriffe": [
+        "Teelicht",
+        "Laterne",
+        "Scheinwerfer",
+        "Glühwürmchen",
+        "Fackel",
+        "Lichterkette",
+        "Discokugel",
+        "Kronleuchter",
+        "Nachttischlampe",
+        "Streichholz"
+      ]
+    },
+    {
+      "thema": "Behälter",
+      "begriffe": [
+        "Kiste",
+        "Fass",
+        "Dose",
+        "Koffer",
+        "Tonne",
+        "Sack",
+        "Vase",
+        "Schatulle",
+        "Kanister",
+        "Einmachglas"
+      ]
+    },
+    {
+      "thema": "Reisen",
+      "begriffe": [
+        "Reisepass",
+        "Flugticket",
+        "Landkarte",
+        "Globus",
+        "Reisetasche",
+        "Hotel",
+        "Souvenir",
+        "Fotoapparat",
+        "Wegweiser",
+        "Reiseführer"
+      ]
+    },
+    {
+      "thema": "Bahnhof",
+      "begriffe": [
+        "Lokomotive",
+        "Gleis",
+        "Schaffner",
+        "Fahrkarte",
+        "Bahnsteig",
+        "Waggon",
+        "Schranke",
+        "Tunnel",
+        "Signal",
+        "Fahrplan"
+      ]
+    },
+    {
+      "thema": "Flughafen",
+      "begriffe": [
+        "Kofferband",
+        "Tower",
+        "Landebahn",
+        "Gepäckwagen",
+        "Stewardess",
+        "Sicherheitskontrolle",
+        "Rolltreppe",
+        "Windsack",
+        "Flugzeugtreppe",
+        "Anzeigetafel"
+      ]
+    },
+    {
+      "thema": "Sportgeräte",
+      "begriffe": [
+        "Hantel",
+        "Tennisschläger",
+        "Skateboard",
+        "Federball",
+        "Boxhandschuh",
+        "Hula-Hoop-Reifen",
+        "Tor",
+        "Basketballkorb",
+        "Pfeife",
+        "Pokal"
+      ]
+    },
+    {
+      "thema": "Wintersport",
+      "begriffe": [
+        "Snowboard",
+        "Skilift",
+        "Eishockeyschläger",
+        "Skibrille",
+        "Bobschlitten",
+        "Skistock",
+        "Sprungschanze",
+        "Puck",
+        "Rodel",
+        "Skihütte"
+      ]
+    },
+    {
+      "thema": "Haare und Bart",
+      "begriffe": [
+        "Zopf",
+        "Locken",
+        "Glatze",
+        "Schnurrbart",
+        "Pferdeschwanz",
+        "Irokesenschnitt",
+        "Vollbart",
+        "Dutt",
+        "Pony",
+        "Perücke"
+      ]
+    },
+    {
+      "thema": "Putzen",
+      "begriffe": [
+        "Besen",
+        "Wischmopp",
+        "Putzeimer",
+        "Schwamm",
+        "Staubwedel",
+        "Kehrblech",
+        "Spülmittel",
+        "Gummihandschuh",
+        "Sprühflasche",
+        "Müllsack"
+      ]
+    },
+    {
+      "thema": "Wäsche",
+      "begriffe": [
+        "Wäscheleine",
+        "Wäscheklammer",
+        "Wäschekorb",
+        "Bügelbrett",
+        "Waschpulver",
+        "Wäscheständer",
+        "Fleck",
+        "Trockner",
+        "Sockenpaar",
+        "Kleiderhaken"
+      ]
+    },
+    {
+      "thema": "Baby",
+      "begriffe": [
+        "Schnuller",
+        "Babyflasche",
+        "Kinderwagen",
+        "Windel",
+        "Rassel",
+        "Lätzchen",
+        "Wiege",
+        "Strampler",
+        "Mobile",
+        "Hochstuhl"
+      ]
+    },
+    {
+      "thema": "Hochzeit",
+      "begriffe": [
+        "Brautkleid",
+        "Ehering",
+        "Brautstrauß",
+        "Hochzeitstorte",
+        "Schleier",
+        "Bräutigam",
+        "Kirchenglocke",
+        "Sektglas",
+        "Herzballon",
+        "Kutsche"
+      ]
+    },
+    {
+      "thema": "Berge",
+      "begriffe": [
+        "Gipfel",
+        "Gipfelkreuz",
+        "Gondel",
+        "Berghütte",
+        "Wanderschuh",
+        "Steinbock",
+        "Wasserfall",
+        "Gletscher",
+        "Höhle",
+        "Lawine"
+      ]
+    },
+    {
+      "thema": "Am See und Fluss",
+      "begriffe": [
+        "Steg",
+        "Angel",
+        "Tretboot",
+        "Schilf",
+        "Biber",
+        "Staudamm",
+        "Wassermühle",
+        "Fähre",
+        "Insel",
+        "Kieselstein"
+      ]
+    },
+    {
+      "thema": "Wüste",
+      "begriffe": [
+        "Oase",
+        "Düne",
+        "Pyramide",
+        "Skorpion",
+        "Karawane",
+        "Dromedar",
+        "Klapperschlange",
+        "Sphinx",
+        "Wüstenfuchs",
+        "Tierschädel"
+      ]
+    },
+    {
+      "thema": "Dschungel",
+      "begriffe": [
+        "Liane",
+        "Tukan",
+        "Faultier",
+        "Jaguar",
+        "Orang-Utan",
+        "Hängebrücke",
+        "Kolibri",
+        "Piranha",
+        "Baumfrosch",
+        "Machete"
+      ]
+    },
+    {
+      "thema": "Kopfbedeckungen",
+      "begriffe": [
+        "Zylinder",
+        "Cowboyhut",
+        "Kochmütze",
+        "Baseballkappe",
+        "Sombrero",
+        "Strohhut",
+        "Fahrradhelm",
+        "Kapuze",
+        "Turban",
+        "Stirnband"
+      ]
+    },
+    {
+      "thema": "Fantasiewesen",
+      "begriffe": [
+        "Meerjungfrau",
+        "Troll",
+        "Kobold",
+        "Zentaur",
+        "Phönix",
+        "Zyklop",
+        "Werwolf",
+        "Yeti",
+        "Elfe",
+        "Pegasus"
+      ]
+    },
+    {
+      "thema": "Roboter und Zukunft",
+      "begriffe": [
+        "Roboter",
+        "Laserschwert",
+        "Jetpack",
+        "Zeitmaschine",
+        "Hologramm",
+        "Fliegendes Auto",
+        "Raumstation",
+        "Cyborg",
+        "Laserpistole",
+        "Schwebebrett"
+      ]
+    },
+    {
+      "thema": "Kino",
+      "begriffe": [
+        "Kinoleinwand",
+        "Filmklappe",
+        "Kinokarte",
+        "3D-Brille",
+        "Filmrolle",
+        "Kinosessel",
+        "Projektor",
+        "Roter Teppich",
+        "Filmkamera",
+        "Nachos"
+      ]
+    },
+    {
+      "thema": "Malen und Basteln",
+      "begriffe": [
+        "Staffelei",
+        "Farbpalette",
+        "Wachsmalstift",
+        "Buntstift",
+        "Wasserfarbkasten",
+        "Filzstift",
+        "Knete",
+        "Farbeimer",
+        "Malkittel",
+        "Bilderrahmen"
+      ]
+    },
+    {
+      "thema": "Spiele",
+      "begriffe": [
+        "Würfel",
+        "Schachbrett",
+        "Spielkarte",
+        "Puzzle",
+        "Domino",
+        "Dartscheibe",
+        "Kicker",
+        "Memory",
+        "Spielfigur",
+        "Billardtisch"
+      ]
+    },
+    {
+      "thema": "Bücher und Lesen",
+      "begriffe": [
+        "Buch",
+        "Lesezeichen",
+        "Bibliothek",
+        "Zeitung",
+        "Comic",
+        "Brille",
+        "Leselampe",
+        "Märchenbuch",
+        "Bücherstapel",
+        "Lexikon"
+      ]
+    },
+    {
+      "thema": "Essen aus aller Welt",
+      "begriffe": [
+        "Sushi",
+        "Spaghetti",
+        "Baguette",
+        "Frühlingsrolle",
+        "Burrito",
+        "Lasagne",
+        "Bratwurst",
+        "Fondue",
+        "Reisschale",
+        "Essstäbchen"
+      ]
+    },
+    {
+      "thema": "Grillen und Picknick",
+      "begriffe": [
+        "Grill",
+        "Würstchen",
+        "Picknickkorb",
+        "Picknickdecke",
+        "Grillzange",
+        "Maiskolben",
+        "Ketchup",
+        "Senf",
+        "Schaschlikspieß",
+        "Kühlbox"
+      ]
+    },
+    {
+      "thema": "Beeren und Nüsse",
+      "begriffe": [
+        "Himbeere",
+        "Heidelbeere",
+        "Brombeere",
+        "Walnuss",
+        "Erdnuss",
+        "Haselnuss",
+        "Kokosnuss",
+        "Kastanie",
+        "Eichel",
+        "Johannisbeere"
+      ]
+    },
+    {
+      "thema": "Noch mehr Obst",
+      "begriffe": [
+        "Kiwi",
+        "Mango",
+        "Granatapfel",
+        "Avocado",
+        "Feige",
+        "Papaya",
+        "Drachenfrucht",
+        "Limette",
+        "Pfirsich",
+        "Pflaume"
+      ]
+    },
+    {
+      "thema": "Auf der Straße",
+      "begriffe": [
+        "Stoppschild",
+        "Kreisverkehr",
+        "Tankstelle",
+        "Parkuhr",
+        "Leitplanke",
+        "Pylone",
+        "Schlagloch",
+        "Autobahn",
+        "Blitzer",
+        "Kreuzung"
+      ]
+    },
+    {
+      "thema": "Polizei",
+      "begriffe": [
+        "Polizeiauto",
+        "Handschellen",
+        "Polizeimarke",
+        "Fingerabdruck",
+        "Lupe",
+        "Gefängnis",
+        "Räuber",
+        "Polizeikelle",
+        "Funkgerät",
+        "Spürhund"
+      ]
+    }
+  ],
+  "mittel": [
+    {
+      "thema": "Hobbys",
+      "begriffe": [
+        "Angeln",
+        "Stricken",
+        "Töpfern",
+        "Fotografieren",
+        "Gärtnern",
+        "Wandern",
+        "Briefmarkensammeln",
+        "Modellbau",
+        "Vogelbeobachtung",
+        "Schachspielen"
+      ]
+    },
+    {
+      "thema": "Sportarten",
+      "begriffe": [
+        "Fechten",
+        "Bogenschießen",
+        "Rudern",
+        "Hochsprung",
+        "Turmspringen",
+        "Gewichtheben",
+        "Wasserball",
+        "Hürdenlauf",
+        "Stabhochsprung",
+        "Curling"
+      ]
+    },
+    {
+      "thema": "Kampfsport",
+      "begriffe": [
+        "Judo",
+        "Boxen",
+        "Karate",
+        "Ringen",
+        "Sumo",
+        "Kickboxen",
+        "Taekwondo",
+        "Armdrücken",
+        "Schwarzer Gürtel",
+        "Boxring"
+      ]
+    },
+    {
+      "thema": "Extremsport",
+      "begriffe": [
+        "Bungeespringen",
+        "Fallschirmspringen",
+        "Wildwasser-Rafting",
+        "Freiklettern",
+        "Gleitschirmfliegen",
+        "Wellenreiten",
+        "Kitesurfen",
+        "Tiefseetauchen",
+        "Motocross",
+        "Parkour"
+      ]
+    },
+    {
+      "thema": "Tätigkeiten im Haushalt",
+      "begriffe": [
+        "Staubsaugen",
+        "Bügeln",
+        "Fensterputzen",
+        "Abwaschen",
+        "Wäsche aufhängen",
+        "Müll rausbringen",
+        "Bett beziehen",
+        "Rasenmähen",
+        "Kochen",
+        "Staubwischen"
+      ]
+    },
+    {
+      "thema": "Morgenroutine",
+      "begriffe": [
+        "Zähneputzen",
+        "Aufwachen",
+        "Duschen",
+        "Rasieren",
+        "Haare kämmen",
+        "Anziehen",
+        "Schminken",
+        "Kaffee kochen",
+        "Schuhe binden",
+        "Zeitung lesen"
+      ]
+    },
+    {
+      "thema": "Berufe im Handwerk",
+      "begriffe": [
+        "Schreiner",
+        "Klempner",
+        "Elektriker",
+        "Dachdecker",
+        "Schornsteinfeger",
+        "Maurer",
+        "Schmied",
+        "Schneider",
+        "Glaser",
+        "Fliesenleger"
+      ]
+    },
+    {
+      "thema": "Berufe mit Uniform",
+      "begriffe": [
+        "Soldat",
+        "Kapitän",
+        "Postbote",
+        "Krankenschwester",
+        "Richter",
+        "Zollbeamter",
+        "Förster",
+        "Rettungsschwimmer",
+        "Schiedsrichter",
+        "Hotelpage"
+      ]
+    },
+    {
+      "thema": "Kreative Berufe",
+      "begriffe": [
+        "Bildhauer",
+        "Schauspieler",
+        "Dirigent",
+        "Fotograf",
+        "Tätowierer",
+        "Modedesigner",
+        "Architekt",
+        "Schriftsteller",
+        "Zauberkünstler",
+        "Balletttänzerin"
+      ]
+    },
+    {
+      "thema": "Ungewöhnliche Berufe",
+      "begriffe": [
+        "Imker",
+        "Tierpfleger",
+        "Stuntman",
+        "Detektiv",
+        "Archäologe",
+        "Leuchtturmwärter",
+        "Tatortreiniger",
+        "Schäfer",
+        "Fensterputzer",
+        "Kammerjäger"
+      ]
+    },
+    {
+      "thema": "Märchenfiguren",
+      "begriffe": [
+        "Rotkäppchen",
+        "Schneewittchen",
+        "Rapunzel",
+        "Aschenputtel",
+        "Froschkönig",
+        "Hänsel und Gretel",
+        "Dornröschen",
+        "Der gestiefelte Kater",
+        "Rumpelstilzchen",
+        "Die Bremer Stadtmusikanten"
+      ]
+    },
+    {
+      "thema": "Sehenswürdigkeiten",
+      "begriffe": [
+        "Eiffelturm",
+        "Freiheitsstatue",
+        "Brandenburger Tor",
+        "Schiefer Turm von Pisa",
+        "Kolosseum",
+        "Chinesische Mauer",
+        "Big Ben",
+        "Taj Mahal",
+        "Pyramiden von Gizeh",
+        "Golden Gate Bridge"
+      ]
+    },
+    {
+      "thema": "Deutschland",
+      "begriffe": [
+        "Bierkrug",
+        "Lederhose",
+        "Dirndl",
+        "Schwarzwälder Kirschtorte",
+        "Gartenzwerg",
+        "Fachwerkhaus",
+        "Strandkorb",
+        "Schloss Neuschwanstein",
+        "Weißwurst",
+        "Maibaum"
+      ]
+    },
+    {
+      "thema": "Italien",
+      "begriffe": [
+        "Gondoliere",
+        "Vespa",
+        "Espressokanne",
+        "Gladiator",
+        "Tiramisu",
+        "Parmesan",
+        "Olivenbaum",
+        "Ravioli",
+        "Vesuv",
+        "Pizzabäcker"
+      ]
+    },
+    {
+      "thema": "Wilder Westen",
+      "begriffe": [
+        "Cowboy",
+        "Sheriffstern",
+        "Lasso",
+        "Saloon",
+        "Planwagen",
+        "Revolver",
+        "Tipi",
+        "Kaktus",
+        "Postkutsche",
+        "Steckbrief"
+      ]
+    },
+    {
+      "thema": "Altes Ägypten",
+      "begriffe": [
+        "Pharao",
+        "Sarkophag",
+        "Hieroglyphen",
+        "Mumie",
+        "Sphinx",
+        "Obelisk",
+        "Skarabäus",
+        "Papyrus",
+        "Nil",
+        "Kleopatra"
+      ]
+    },
+    {
+      "thema": "Antikes Griechenland und Rom",
+      "begriffe": [
+        "Streitwagen",
+        "Lorbeerkranz",
+        "Toga",
+        "Amphore",
+        "Trojanisches Pferd",
+        "Tempel",
+        "Aquädukt",
+        "Diskuswerfer",
+        "Zeus",
+        "Medusa"
+      ]
+    },
+    {
+      "thema": "Mittelalter",
+      "begriffe": [
+        "Hofnarr",
+        "Pranger",
+        "Ritterturnier",
+        "Minnesänger",
+        "Folterkammer",
+        "Alchemist",
+        "Burgfräulein",
+        "Armbrust",
+        "Kettenhemd",
+        "Henker"
+      ]
+    },
+    {
+      "thema": "Steinzeit",
+      "begriffe": [
+        "Höhlenmalerei",
+        "Faustkeil",
+        "Feuerstein",
+        "Speer",
+        "Fellkleidung",
+        "Mammutjagd",
+        "Lagerfeuer",
+        "Steinaxt",
+        "Knochenkette",
+        "Pfahlbau"
+      ]
+    },
+    {
+      "thema": "Wikinger",
+      "begriffe": [
+        "Langschiff",
+        "Hörnerhelm",
+        "Runenstein",
+        "Streitaxt",
+        "Trinkhorn",
+        "Rundschild",
+        "Met",
+        "Drachenkopf",
+        "Thor",
+        "Plünderung"
+      ]
+    },
+    {
+      "thema": "Arbeitsalltag",
+      "begriffe": [
+        "Videokonferenz",
+        "Kaffeepause",
+        "Präsentation",
+        "Überstunden",
+        "Bewerbungsgespräch",
+        "Großraumbüro",
+        "Feierabend",
+        "Dienstreise",
+        "Mittagspause",
+        "Kündigung"
+      ]
+    },
+    {
+      "thema": "Schule",
+      "begriffe": [
+        "Tafel",
+        "Klassenarbeit",
+        "Zeugnis",
+        "Pausenhof",
+        "Spickzettel",
+        "Nachsitzen",
+        "Schulglocke",
+        "Hausaufgaben",
+        "Klassenfahrt",
+        "Sportunterricht"
+      ]
+    },
+    {
+      "thema": "Wissenschaft und Labor",
+      "begriffe": [
+        "Mikroskop",
+        "Reagenzglas",
+        "Bunsenbrenner",
+        "Erlenmeyerkolben",
+        "Petrischale",
+        "Schutzbrille",
+        "Magnet",
+        "Atommodell",
+        "DNA-Strang",
+        "Laborkittel"
+      ]
+    },
+    {
+      "thema": "Krankenhaus",
+      "begriffe": [
+        "Operationssaal",
+        "Röntgenbild",
+        "Infusion",
+        "Wartezimmer",
+        "Defibrillator",
+        "Krankenbett",
+        "Mundschutz",
+        "Skalpell",
+        "Blutdruckmessgerät",
+        "Rettungshubschrauber"
+      ]
+    },
+    {
+      "thema": "Beim Zahnarzt",
+      "begriffe": [
+        "Zahnspange",
+        "Bohrer",
+        "Karies",
+        "Zahnseide",
+        "Weisheitszahn",
+        "Zahnarztstuhl",
+        "Gebiss",
+        "Mundspülung",
+        "Goldzahn",
+        "Zahnfee"
+      ]
+    },
+    {
+      "thema": "Krankheiten und Wehwehchen",
+      "begriffe": [
+        "Schnupfen",
+        "Kopfschmerzen",
+        "Sonnenbrand",
+        "Beinbruch",
+        "Fieber",
+        "Bauchschmerzen",
+        "Mückenstich",
+        "Blaues Auge",
+        "Husten",
+        "Schluckauf"
+      ]
+    },
+    {
+      "thema": "Im Restaurant",
+      "begriffe": [
+        "Kellner",
+        "Speisekarte",
+        "Trinkgeld",
+        "Reservierung",
+        "Besteck",
+        "Buffet",
+        "Rechnung",
+        "Kerzenlicht-Dinner",
+        "Serviette",
+        "Nachspeise"
+      ]
+    },
+    {
+      "thema": "Kochen",
+      "begriffe": [
+        "Schneiden",
+        "Braten",
+        "Backen",
+        "Rühren",
+        "Schälen",
+        "Würzen",
+        "Abschmecken",
+        "Teig kneten",
+        "Reiben",
+        "Flambieren"
+      ]
+    },
+    {
+      "thema": "Küchenhelfer",
+      "begriffe": [
+        "Nudelholz",
+        "Käsereibe",
+        "Korkenzieher",
+        "Dosenöffner",
+        "Sieb",
+        "Schneidebrett",
+        "Pfeffermühle",
+        "Knoblauchpresse",
+        "Küchenwaage",
+        "Kochschürze"
+      ]
+    },
+    {
+      "thema": "Gewürze und Kräuter",
+      "begriffe": [
+        "Petersilie",
+        "Chili",
+        "Knoblauch",
+        "Zimtstange",
+        "Basilikum",
+        "Salzstreuer",
+        "Ingwer",
+        "Vanilleschote",
+        "Schnittlauch",
+        "Sternanis"
+      ]
+    },
+    {
+      "thema": "Cocktails und Bar",
+      "begriffe": [
+        "Cocktailglas",
+        "Strohhalm",
+        "Barkeeper",
+        "Shaker",
+        "Eiswürfel",
+        "Zitronenscheibe",
+        "Barhocker",
+        "Cocktailschirmchen",
+        "Sektkorken",
+        "Bierfass"
+      ]
+    },
+    {
+      "thema": "Kaffee und Tee",
+      "begriffe": [
+        "Espressomaschine",
+        "Teebeutel",
+        "Kaffeebohne",
+        "Milchschaum",
+        "Thermoskanne",
+        "Kaffeemühle",
+        "Zuckerwürfel",
+        "Teesieb",
+        "Latte Macchiato",
+        "Samowar"
+      ]
+    },
+    {
+      "thema": "Festival und Konzert",
+      "begriffe": [
+        "Bühne",
+        "Mikrofon",
+        "Verstärker",
+        "Schlagzeug",
+        "Festivalbändchen",
+        "Menschenmenge",
+        "Mobiltoilette",
+        "Gummistiefel",
+        "Lautsprecherbox",
+        "Feuerzeug"
+      ]
+    },
+    {
+      "thema": "Musikrichtungen",
+      "begriffe": [
+        "Rock",
+        "Jazz",
+        "Oper",
+        "Hip-Hop",
+        "Techno",
+        "Country",
+        "Volksmusik",
+        "Heavy Metal",
+        "Reggae",
+        "Klassik"
+      ]
+    },
+    {
+      "thema": "Orchester",
+      "begriffe": [
+        "Cello",
+        "Kontrabass",
+        "Posaune",
+        "Pauke",
+        "Taktstock",
+        "Notenständer",
+        "Klarinette",
+        "Tuba",
+        "Querflöte",
+        "Becken"
+      ]
+    },
+    {
+      "thema": "Tanzen",
+      "begriffe": [
+        "Ballett",
+        "Walzer",
+        "Breakdance",
+        "Tango",
+        "Limbo",
+        "Polonaise",
+        "Stepptanz",
+        "Bauchtanz",
+        "Polka",
+        "Discofox"
+      ]
+    },
+    {
+      "thema": "Theater",
+      "begriffe": [
+        "Vorhang",
+        "Souffleur",
+        "Rampenlicht",
+        "Maske",
+        "Kostüm",
+        "Kulisse",
+        "Applaus",
+        "Loge",
+        "Marionette",
+        "Requisite"
+      ]
+    },
+    {
+      "thema": "Film-Genres",
+      "begriffe": [
+        "Western",
+        "Horrorfilm",
+        "Liebesfilm",
+        "Science-Fiction",
+        "Krimi",
+        "Zeichentrickfilm",
+        "Stummfilm",
+        "Katastrophenfilm",
+        "Musical",
+        "Dokumentarfilm"
+      ]
+    },
+    {
+      "thema": "Fernsehen",
+      "begriffe": [
+        "Nachrichtensprecher",
+        "Wettervorhersage",
+        "Quizshow",
+        "Werbepause",
+        "Kochsendung",
+        "Talkshow",
+        "Fernsehturm",
+        "Satellitenschüssel",
+        "Castingshow",
+        "Livestream"
+      ]
+    },
+    {
+      "thema": "Internet und Social Media",
+      "begriffe": [
+        "WLAN",
+        "Selfie",
+        "Like",
+        "Passwort",
+        "Suchmaschine",
+        "Emoji",
+        "Influencer",
+        "Download",
+        "Videoanruf",
+        "Spam"
+      ]
+    },
+    {
+      "thema": "Computer",
+      "begriffe": [
+        "Festplatte",
+        "USB-Stick",
+        "Webcam",
+        "Virus",
+        "Ladekabel",
+        "Bildschirmschoner",
+        "Papierkorb",
+        "Absturz",
+        "Mauszeiger",
+        "Akku"
+      ]
+    },
+    {
+      "thema": "Videospiele",
+      "begriffe": [
+        "Controller",
+        "Highscore",
+        "Endgegner",
+        "Extraleben",
+        "Joystick",
+        "Level",
+        "Spielhalle",
+        "VR-Brille",
+        "Game Over",
+        "Pixel"
+      ]
+    },
+    {
+      "thema": "Brettspiele und Kartenspiele",
+      "begriffe": [
+        "Schachmatt",
+        "Joker",
+        "Würfelbecher",
+        "Spielgeld",
+        "Sanduhr",
+        "Mensch ärgere dich nicht",
+        "Pokerchips",
+        "Mikado",
+        "Ereigniskarte",
+        "Mühle"
+      ]
+    },
+    {
+      "thema": "Jahrmarkt",
+      "begriffe": [
+        "Riesenrad",
+        "Achterbahn",
+        "Geisterbahn",
+        "Autoscooter",
+        "Losbude",
+        "Kettenkarussell",
+        "Schießbude",
+        "Gebrannte Mandeln",
+        "Hau den Lukas",
+        "Lebkuchenherz"
+      ]
+    },
+    {
+      "thema": "Karneval",
+      "begriffe": [
+        "Verkleidung",
+        "Konfettikanone",
+        "Umzugswagen",
+        "Narrenkappe",
+        "Kamelle",
+        "Pappnase",
+        "Funkenmariechen",
+        "Luftschlangen",
+        "Büttenrede",
+        "Prinzenpaar"
+      ]
+    },
+    {
+      "thema": "Silvester",
+      "begriffe": [
+        "Feuerwerk",
+        "Sektflasche",
+        "Wunderkerze",
+        "Bleigießen",
+        "Countdown",
+        "Mitternacht",
+        "Glücksschwein",
+        "Raclette",
+        "Böller",
+        "Neujahrsvorsatz"
+      ]
+    },
+    {
+      "thema": "Hochzeit",
+      "begriffe": [
+        "Heiratsantrag",
+        "Brautwalzer",
+        "Trauzeuge",
+        "Hochzeitsreise",
+        "Reiswerfen",
+        "Junggesellenabschied",
+        "Standesamt",
+        "Brautjungfer",
+        "Eheversprechen",
+        "Polterabend"
+      ]
+    },
+    {
+      "thema": "Urlaub am Meer",
+      "begriffe": [
+        "Schnorcheln",
+        "Sonnenbaden",
+        "Strandbar",
+        "Bananenboot",
+        "Sandburgenbauen",
+        "Kreuzfahrt",
+        "Wattwanderung",
+        "Strandmuschel",
+        "Jetski",
+        "Rettungsturm"
+      ]
+    },
+    {
+      "thema": "Urlaub in den Bergen",
+      "begriffe": [
+        "Bergsteiger",
+        "Almhütte",
+        "Kuhglocke",
+        "Klettersteig",
+        "Alphorn",
+        "Gipfelbuch",
+        "Murmeltier",
+        "Edelweiß",
+        "Sessellift",
+        "Jodeln"
+      ]
+    },
+    {
+      "thema": "Camping",
+      "begriffe": [
+        "Zeltaufbau",
+        "Stockbrot",
+        "Isomatte",
+        "Mückenspray",
+        "Campingstuhl",
+        "Wohnmobil",
+        "Sternenhimmel",
+        "Waschhaus",
+        "Hering",
+        "Stirnlampe"
+      ]
+    },
+    {
+      "thema": "Fliegen",
+      "begriffe": [
+        "Turbulenzen",
+        "Bordkarte",
+        "Sicherheitsgurt",
+        "Fensterplatz",
+        "Handgepäck",
+        "Notausgang",
+        "Cockpit",
+        "Tomatensaft",
+        "Jetlag",
+        "Schwimmweste"
+      ]
+    },
+    {
+      "thema": "Autofahren",
+      "begriffe": [
+        "Stau",
+        "Einparken",
+        "Reifenpanne",
+        "Tanken",
+        "Führerschein",
+        "Anschnallen",
+        "Waschanlage",
+        "Navigationsgerät",
+        "Rückspiegel",
+        "Abschleppwagen"
+      ]
+    },
+    {
+      "thema": "Autoteile",
+      "begriffe": [
+        "Lenkrad",
+        "Scheibenwischer",
+        "Auspuff",
+        "Kofferraum",
+        "Motorhaube",
+        "Handbremse",
+        "Tacho",
+        "Airbag",
+        "Stoßstange",
+        "Kindersitz"
+      ]
+    },
+    {
+      "thema": "Fahrrad",
+      "begriffe": [
+        "Fahrradklingel",
+        "Fahrradkette",
+        "Luftpumpe",
+        "Sattel",
+        "Stützräder",
+        "Tandem",
+        "Fahrradschloss",
+        "Speiche",
+        "Gepäckträger",
+        "Lastenrad"
+      ]
+    },
+    {
+      "thema": "Besondere Fahrzeuge",
+      "begriffe": [
+        "Müllwagen",
+        "Schneepflug",
+        "Gabelstapler",
+        "Limousine",
+        "Rikscha",
+        "Seifenkiste",
+        "Panzer",
+        "Kutsche",
+        "Gokart",
+        "Mondfahrzeug"
+      ]
+    },
+    {
+      "thema": "Schifffahrt",
+      "begriffe": [
+        "Steuerrad",
+        "Bullauge",
+        "Rettungsring",
+        "Matrose",
+        "Mast",
+        "Kajüte",
+        "Eisberg",
+        "Meuterei",
+        "Seekrank",
+        "Hafen"
+      ]
+    },
+    {
+      "thema": "Raumfahrt",
+      "begriffe": [
+        "Raketenstart",
+        "Raumanzug",
+        "Mondlandung",
+        "Schwerelosigkeit",
+        "Raumstation",
+        "Marsrover",
+        "Landekapsel",
+        "Kontrollzentrum",
+        "Weltraumspaziergang",
+        "Mondkrater"
+      ]
+    },
+    {
+      "thema": "Sonnensystem",
+      "begriffe": [
+        "Saturnring",
+        "Sonnenfinsternis",
+        "Milchstraße",
+        "Schwarzes Loch",
+        "Asteroid",
+        "Halbmond",
+        "Sternbild",
+        "Polarstern",
+        "Galaxie",
+        "Meteoriteneinschlag"
+      ]
+    },
+    {
+      "thema": "Naturkatastrophen",
+      "begriffe": [
+        "Erdbeben",
+        "Vulkanausbruch",
+        "Tsunami",
+        "Waldbrand",
+        "Überschwemmung",
+        "Wirbelsturm",
+        "Lawine",
+        "Dürre",
+        "Erdrutsch",
+        "Sandsturm"
+      ]
+    },
+    {
+      "thema": "Wetterphänomene",
+      "begriffe": [
+        "Gewitter",
+        "Polarlicht",
+        "Glatteis",
+        "Hitzewelle",
+        "Morgentau",
+        "Sonnenuntergang",
+        "Schneesturm",
+        "Windhose",
+        "Raureif",
+        "Nieselregen"
+      ]
+    },
+    {
+      "thema": "Landschaften",
+      "begriffe": [
+        "Savanne",
+        "Regenwald",
+        "Fjord",
+        "Moor",
+        "Vulkaninsel",
+        "Schlucht",
+        "Steilküste",
+        "Korallenriff",
+        "Tundra",
+        "Flussdelta"
+      ]
+    },
+    {
+      "thema": "Im Wald",
+      "begriffe": [
+        "Hochsitz",
+        "Ameisenhaufen",
+        "Fliegenpilz",
+        "Jahresringe",
+        "Tannenzapfen",
+        "Moos",
+        "Holzstapel",
+        "Spechtloch",
+        "Waldlichtung",
+        "Fuchsbau"
+      ]
+    },
+    {
+      "thema": "Tierbehausungen",
+      "begriffe": [
+        "Vogelnest",
+        "Bienenstock",
+        "Spinnennetz",
+        "Hundehütte",
+        "Biberburg",
+        "Maulwurfshügel",
+        "Aquarium",
+        "Schneckenhaus",
+        "Kaninchenstall",
+        "Termitenhügel"
+      ]
+    },
+    {
+      "thema": "Tierisches Verhalten",
+      "begriffe": [
+        "Winterschlaf",
+        "Vogelzug",
+        "Häutung",
+        "Brüten",
+        "Netz spinnen",
+        "Honig sammeln",
+        "Revier markieren",
+        "Totstellen",
+        "Balz",
+        "Schwarm"
+      ]
+    },
+    {
+      "thema": "Hunderassen",
+      "begriffe": [
+        "Dackel",
+        "Pudel",
+        "Schäferhund",
+        "Mops",
+        "Dalmatiner",
+        "Bernhardiner",
+        "Husky",
+        "Windhund",
+        "Bulldogge",
+        "Chihuahua"
+      ]
+    },
+    {
+      "thema": "Tiere der Meere",
+      "begriffe": [
+        "Anglerfisch",
+        "Rochen",
+        "Schwertfisch",
+        "Hummer",
+        "Tintenfisch",
+        "Seeigel",
+        "Clownfisch",
+        "Muräne",
+        "Kugelfisch",
+        "Pottwal"
+      ]
+    },
+    {
+      "thema": "Exotische Tiere",
+      "begriffe": [
+        "Ameisenbär",
+        "Gürteltier",
+        "Koala",
+        "Schnabeltier",
+        "Tapir",
+        "Lama",
+        "Panda",
+        "Stachelschwein",
+        "Lemur",
+        "Wombat"
+      ]
+    },
+    {
+      "thema": "Urzeittiere und Ausgestorbene",
+      "begriffe": [
+        "Triceratops",
+        "Stegosaurus",
+        "Dodo",
+        "Brontosaurus",
+        "Velociraptor",
+        "Urvogel",
+        "Riesenfaultier",
+        "Trilobit",
+        "Ammonit",
+        "Wollnashorn"
+      ]
+    },
+    {
+      "thema": "Besondere Vögel",
+      "begriffe": [
+        "Kranich",
+        "Eisvogel",
+        "Kuckuck",
+        "Pelikan",
+        "Wiedehopf",
+        "Albatros",
+        "Kiwi-Vogel",
+        "Rotkehlchen",
+        "Uhu",
+        "Nachtigall"
+      ]
+    },
+    {
+      "thema": "Besondere Insekten",
+      "begriffe": [
+        "Gottesanbeterin",
+        "Hirschkäfer",
+        "Wespe",
+        "Heuschrecke",
+        "Glühwürmchen",
+        "Mistkäfer",
+        "Hornisse",
+        "Zecke",
+        "Floh",
+        "Kakerlake"
+      ]
+    },
+    {
+      "thema": "Gartenarbeit",
+      "begriffe": [
+        "Kompost",
+        "Gewächshaus",
+        "Heckenschere",
+        "Maulwurf",
+        "Unkraut",
+        "Blumenzwiebel",
+        "Rankgitter",
+        "Regentonne",
+        "Gartenteich",
+        "Vogeltränke"
+      ]
+    },
+    {
+      "thema": "Heimwerken",
+      "begriffe": [
+        "Tapezieren",
+        "Wasserwaage",
+        "Dübel",
+        "Schleifpapier",
+        "Werkbank",
+        "Farbrolle",
+        "Akkuschrauber",
+        "Lötkolben",
+        "Schraubstock",
+        "Silikonpistole"
+      ]
+    },
+    {
+      "thema": "Hausbau",
+      "begriffe": [
+        "Bauplan",
+        "Richtfest",
+        "Abrissbirne",
+        "Fundament",
+        "Dachstuhl",
+        "Baugrube",
+        "Planierraupe",
+        "Mörtelkelle",
+        "Schweißer",
+        "Rohbau"
+      ]
+    },
+    {
+      "thema": "Architektur",
+      "begriffe": [
+        "Wendeltreppe",
+        "Balkon",
+        "Kuppel",
+        "Säule",
+        "Erker",
+        "Dachgaube",
+        "Torbogen",
+        "Wolkenkratzer",
+        "Glasfassade",
+        "Kirchturm"
+      ]
+    },
+    {
+      "thema": "Wohnformen",
+      "begriffe": [
+        "Reihenhaus",
+        "Hausboot",
+        "Blockhütte",
+        "Wohngemeinschaft",
+        "Dachgeschosswohnung",
+        "Plattenbau",
+        "Villa",
+        "Bauernhof",
+        "Tiny House",
+        "Pfahlhaus"
+      ]
+    },
+    {
+      "thema": "Möbel",
+      "begriffe": [
+        "Schaukelstuhl",
+        "Hochbett",
+        "Kommode",
+        "Klappstuhl",
+        "Garderobe",
+        "Vitrine",
+        "Hocker",
+        "Schuhregal",
+        "Sitzsack",
+        "Himmelbett"
+      ]
+    },
+    {
+      "thema": "Keller und Dachboden",
+      "begriffe": [
+        "Spinnweben",
+        "Heizkessel",
+        "Weinregal",
+        "Umzugskarton",
+        "Sicherungskasten",
+        "Alte Truhe",
+        "Waschküche",
+        "Dachluke",
+        "Kellertreppe",
+        "Mausefalle"
+      ]
+    },
+    {
+      "thema": "Mode",
+      "begriffe": [
+        "Laufsteg",
+        "Schaufensterpuppe",
+        "Schneiderpuppe",
+        "Nähmaschine",
+        "Stöckelschuh",
+        "Fliege",
+        "Hosenträger",
+        "Reißverschluss",
+        "Maßband",
+        "Umkleidekabine"
+      ]
+    },
+    {
+      "thema": "Kosmetik und Pflege",
+      "begriffe": [
+        "Lippenstift",
+        "Nagellack",
+        "Wimperntusche",
+        "Parfüm",
+        "Lockenwickler",
+        "Gesichtsmaske",
+        "Pinzette",
+        "Rasierschaum",
+        "Wattestäbchen",
+        "Glätteisen"
+      ]
+    },
+    {
+      "thema": "Wellness",
+      "begriffe": [
+        "Sauna",
+        "Massage",
+        "Whirlpool",
+        "Yoga",
+        "Meditation",
+        "Fußbad",
+        "Schlammbad",
+        "Bademantel",
+        "Duftkerze",
+        "Gurkenmaske"
+      ]
+    },
+    {
+      "thema": "Fitnessstudio",
+      "begriffe": [
+        "Laufband",
+        "Liegestütze",
+        "Klimmzug",
+        "Muskelkater",
+        "Proteinshake",
+        "Hantelbank",
+        "Spinning",
+        "Sixpack",
+        "Personal Trainer",
+        "Seilspringen"
+      ]
+    },
+    {
+      "thema": "Fußball",
+      "begriffe": [
+        "Elfmeter",
+        "Abseits",
+        "Rote Karte",
+        "Eckfahne",
+        "Torwart",
+        "Fallrückzieher",
+        "Fankurve",
+        "La-Ola-Welle",
+        "Trikottausch",
+        "Pokalübergabe"
+      ]
+    },
+    {
+      "thema": "Olympia",
+      "begriffe": [
+        "Olympische Ringe",
+        "Fackellauf",
+        "Siegerpodest",
+        "Goldmedaille",
+        "Marathon",
+        "Speerwurf",
+        "Staffellauf",
+        "Synchronschwimmen",
+        "Kugelstoßen",
+        "Nationalhymne"
+      ]
+    },
+    {
+      "thema": "Wintersportarten",
+      "begriffe": [
+        "Biathlon",
+        "Skispringen",
+        "Eiskunstlauf",
+        "Rodeln",
+        "Langlauf",
+        "Eishockey",
+        "Schneeschuhwandern",
+        "Après-Ski",
+        "Eisstockschießen",
+        "Buckelpiste"
+      ]
+    },
+    {
+      "thema": "Wassersport",
+      "begriffe": [
+        "Wasserski",
+        "Stand-up-Paddling",
+        "Kajak",
+        "Segeln",
+        "Windsurfen",
+        "Kopfsprung",
+        "Arschbombe",
+        "Brustschwimmen",
+        "Tauchgang",
+        "Regatta"
+      ]
+    },
+    {
+      "thema": "Einkaufen",
+      "begriffe": [
+        "Schnäppchen",
+        "Schlussverkauf",
+        "Rabatt",
+        "Warteschlange",
+        "Umtausch",
+        "Flohmarkt",
+        "Onlineshopping",
+        "Gutschein",
+        "Barzahlung",
+        "Kaufrausch"
+      ]
+    },
+    {
+      "thema": "Bank und Finanzen",
+      "begriffe": [
+        "Banküberfall",
+        "Aktienkurs",
+        "Kredit",
+        "Zinsen",
+        "Taschengeld",
+        "Steuererklärung",
+        "Lottogewinn",
+        "Pleite",
+        "Sparbuch",
+        "Erbschaft"
+      ]
+    },
+    {
+      "thema": "Krimi",
+      "begriffe": [
+        "Tatort",
+        "Alibi",
+        "Verhör",
+        "Fluchtwagen",
+        "Phantombild",
+        "Einbrecher",
+        "Lösegeld",
+        "Kreideumriss",
+        "Zeuge",
+        "Verfolgungsjagd"
+      ]
+    },
+    {
+      "thema": "Gericht und Gesetz",
+      "begriffe": [
+        "Richterhammer",
+        "Waage der Gerechtigkeit",
+        "Anwalt",
+        "Gefängniszelle",
+        "Angeklagter",
+        "Freispruch",
+        "Strafzettel",
+        "Fußfessel",
+        "Geschworene",
+        "Ausbruch"
+      ]
+    },
+    {
+      "thema": "Magie und Zauberei",
+      "begriffe": [
+        "Zauberstab",
+        "Kristallkugel",
+        "Zaubertrank",
+        "Hexenkessel",
+        "Fliegender Teppich",
+        "Kaninchen aus dem Hut",
+        "Zauberbuch",
+        "Flaschengeist",
+        "Fluch",
+        "Tarnumhang"
+      ]
+    },
+    {
+      "thema": "Horror",
+      "begriffe": [
+        "Zombie",
+        "Spukhaus",
+        "Friedhof",
+        "Sarg",
+        "Vollmond",
+        "Voodoo-Puppe",
+        "Kettensäge",
+        "Sensenmann",
+        "Geisterstunde",
+        "Albtraum"
+      ]
+    },
+    {
+      "thema": "Sagen und Mythen",
+      "begriffe": [
+        "Minotaurus",
+        "Atlantis",
+        "Excalibur",
+        "Loch Ness",
+        "Bigfoot",
+        "Heiliger Gral",
+        "Kraken",
+        "Büchse der Pandora",
+        "Robin Hood",
+        "Sirene"
+      ]
+    },
+    {
+      "thema": "Superkräfte",
+      "begriffe": [
+        "Unsichtbarkeit",
+        "Fliegen",
+        "Röntgenblick",
+        "Superstärke",
+        "Gedankenlesen",
+        "Teleportation",
+        "Gestaltwandeln",
+        "Zeitreise",
+        "Laserblick",
+        "Unverwundbarkeit"
+      ]
+    },
+    {
+      "thema": "Religion und Glaube",
+      "begriffe": [
+        "Kreuz",
+        "Moschee",
+        "Buddha",
+        "Synagoge",
+        "Heiligenschein",
+        "Gebet",
+        "Arche Noah",
+        "Beichtstuhl",
+        "Pilger",
+        "Tempelglocke"
+      ]
+    },
+    {
+      "thema": "Familie",
+      "begriffe": [
+        "Zwillinge",
+        "Großeltern",
+        "Stammbaum",
+        "Familienfoto",
+        "Schwiegermutter",
+        "Einzelkind",
+        "Geschwisterstreit",
+        "Patenonkel",
+        "Adoption",
+        "Familienfeier"
+      ]
+    },
+    {
+      "thema": "Gefühle",
+      "begriffe": [
+        "Eifersucht",
+        "Heimweh",
+        "Langeweile",
+        "Schadenfreude",
+        "Lampenfieber",
+        "Liebeskummer",
+        "Stolz",
+        "Neid",
+        "Vorfreude",
+        "Scham"
+      ]
+    },
+    {
+      "thema": "Kindheit",
+      "begriffe": [
+        "Milchzahn",
+        "Versteckspiel",
+        "Gutenachtgeschichte",
+        "Baumhaus",
+        "Laternenumzug",
+        "Schultüte",
+        "Kindergeburtstag",
+        "Freundebuch",
+        "Daumenlutschen",
+        "Topfschlagen"
+      ]
+    },
+    {
+      "thema": "Kommunikation",
+      "begriffe": [
+        "Rauchzeichen",
+        "Morsecode",
+        "Gebärdensprache",
+        "Megafon",
+        "Walkie-Talkie",
+        "Dosentelefon",
+        "Telegramm",
+        "Flüsterpost",
+        "Telefonzelle",
+        "Anrufbeantworter"
+      ]
+    },
+    {
+      "thema": "Erfindungen",
+      "begriffe": [
+        "Rad",
+        "Buchdruck",
+        "Dampfmaschine",
+        "Glühbirne",
+        "Telefon",
+        "Kompass",
+        "Schießpulver",
+        "Penicillin",
+        "Fernrohr",
+        "Brille"
+      ]
+    },
+    {
+      "thema": "Energie und Umwelt",
+      "begriffe": [
+        "Windrad",
+        "Solaranlage",
+        "Atomkraftwerk",
+        "Mülltrennung",
+        "Elektroauto",
+        "Staudamm",
+        "Ölbohrinsel",
+        "Smog",
+        "Recycling",
+        "Klimawandel"
+      ]
+    }
+  ],
+  "schwer": [
+    {
+      "thema": "Redewendungen I",
+      "begriffe": [
+        "Tomaten auf den Augen haben",
+        "Den Nagel auf den Kopf treffen",
+        "Schwein gehabt",
+        "Die Katze im Sack kaufen",
+        "Ins Fettnäpfchen treten",
+        "Auf dem Holzweg sein",
+        "Jemandem einen Bären aufbinden",
+        "Zwei Fliegen mit einer Klappe schlagen",
+        "Den Löffel abgeben",
+        "Eulen nach Athen tragen"
+      ]
+    },
+    {
+      "thema": "Redewendungen II",
+      "begriffe": [
+        "Aus allen Wolken fallen",
+        "Das fünfte Rad am Wagen",
+        "Mit dem Kopf durch die Wand",
+        "Die Kirche im Dorf lassen",
+        "Um den heißen Brei herumreden",
+        "Jemandem auf der Nase herumtanzen",
+        "Den Wald vor lauter Bäumen nicht sehen",
+        "Perlen vor die Säue werfen",
+        "Auf Wolke sieben schweben",
+        "Einen Frosch im Hals haben"
+      ]
+    },
+    {
+      "thema": "Redewendungen III",
+      "begriffe": [
+        "Die Flinte ins Korn werfen",
+        "Öl ins Feuer gießen",
+        "Jemandem einen Korb geben",
+        "Den Teufel an die Wand malen",
+        "Mit Kanonen auf Spatzen schießen",
+        "Das Haar in der Suppe suchen",
+        "Auf großem Fuß leben",
+        "Die Nadel im Heuhaufen suchen",
+        "Kalte Füße bekommen",
+        "Jemanden auf die Palme bringen"
+      ]
+    },
+    {
+      "thema": "Redewendungen IV",
+      "begriffe": [
+        "Hals über Kopf",
+        "Den Faden verlieren",
+        "Jemandem die Daumen drücken",
+        "Ein Brett vor dem Kopf haben",
+        "Aus einer Mücke einen Elefanten machen",
+        "Den Kopf in den Sand stecken",
+        "Krokodilstränen weinen",
+        "Schmetterlinge im Bauch haben",
+        "Jemandem das Herz brechen",
+        "Die Hosen anhaben"
+      ]
+    },
+    {
+      "thema": "Stimmungen",
+      "begriffe": [
+        "Frühlingsgefühle",
+        "Winterblues",
+        "Aufbruchstimmung",
+        "Katerstimmung",
+        "Feierlaune",
+        "Weltuntergangsstimmung",
+        "Gelassenheit",
+        "Nervosität",
+        "Übermut",
+        "Wehmut"
+      ]
+    },
+    {
+      "thema": "Wortbilder I",
+      "begriffe": [
+        "Ohrwurm",
+        "Angsthase",
+        "Pechvogel",
+        "Glückspilz",
+        "Bücherwurm",
+        "Naschkatze",
+        "Spaßvogel",
+        "Hasenfuß",
+        "Nachteule",
+        "Schluckspecht"
+      ]
+    },
+    {
+      "thema": "Wortbilder II",
+      "begriffe": [
+        "Drahtesel",
+        "Kopfkino",
+        "Fernweh",
+        "Zeitlupe",
+        "Luftschloss",
+        "Eselsbrücke",
+        "Katzensprung",
+        "Wolkenkuckucksheim",
+        "Kaffeeklatsch",
+        "Fingerspitzengefühl"
+      ]
+    },
+    {
+      "thema": "Wortbilder III",
+      "begriffe": [
+        "Zungenbrecher",
+        "Löwenanteil",
+        "Rabeneltern",
+        "Wasserratte",
+        "Schnapsidee",
+        "Bärenhunger",
+        "Hüftgold",
+        "Kummerspeck",
+        "Sitzfleisch",
+        "Frühjahrsmüdigkeit"
+      ]
+    },
+    {
+      "thema": "Gefühle und Zustände",
+      "begriffe": [
+        "Nostalgie",
+        "Verzweiflung",
+        "Erleichterung",
+        "Sehnsucht",
+        "Reue",
+        "Zufriedenheit",
+        "Misstrauen",
+        "Euphorie",
+        "Einsamkeit",
+        "Gleichgültigkeit"
+      ]
+    },
+    {
+      "thema": "Charaktereigenschaften",
+      "begriffe": [
+        "Geiz",
+        "Großzügigkeit",
+        "Sturheit",
+        "Faulheit",
+        "Ehrgeiz",
+        "Bescheidenheit",
+        "Arroganz",
+        "Schüchternheit",
+        "Neugier",
+        "Geduld"
+      ]
+    },
+    {
+      "thema": "Tugenden",
+      "begriffe": [
+        "Mut",
+        "Ehrlichkeit",
+        "Treue",
+        "Gerechtigkeit",
+        "Hilfsbereitschaft",
+        "Demut",
+        "Weisheit",
+        "Fleiß",
+        "Toleranz",
+        "Respekt"
+      ]
+    },
+    {
+      "thema": "Laster und Sünden",
+      "begriffe": [
+        "Hochmut",
+        "Habgier",
+        "Wollust",
+        "Zorn",
+        "Völlerei",
+        "Trägheit",
+        "Verrat",
+        "Lüge",
+        "Rache",
+        "Versuchung"
+      ]
+    },
+    {
+      "thema": "Philosophie",
+      "begriffe": [
+        "Freiheit",
+        "Wahrheit",
+        "Schicksal",
+        "Zufall",
+        "Unendlichkeit",
+        "Bewusstsein",
+        "Moral",
+        "Sinn des Lebens",
+        "Freier Wille",
+        "Nichts"
+      ]
+    },
+    {
+      "thema": "Zeitbegriffe",
+      "begriffe": [
+        "Vergangenheit",
+        "Zukunft",
+        "Ewigkeit",
+        "Augenblick",
+        "Verspätung",
+        "Déjà-vu",
+        "Schaltjahr",
+        "Zeitdruck",
+        "Jahrhundert",
+        "Generation"
+      ]
+    },
+    {
+      "thema": "Politik",
+      "begriffe": [
+        "Demokratie",
+        "Wahlkampf",
+        "Diktatur",
+        "Koalition",
+        "Opposition",
+        "Korruption",
+        "Volksabstimmung",
+        "Lobbyismus",
+        "Staatsbesuch",
+        "Misstrauensvotum"
+      ]
+    },
+    {
+      "thema": "Wirtschaft",
+      "begriffe": [
+        "Inflation",
+        "Monopol",
+        "Börsencrash",
+        "Angebot und Nachfrage",
+        "Globalisierung",
+        "Insolvenz",
+        "Schwarzmarkt",
+        "Konjunktur",
+        "Subvention",
+        "Fusion"
+      ]
+    },
+    {
+      "thema": "Recht",
+      "begriffe": [
+        "Unschuldsvermutung",
+        "Meineid",
+        "Notwehr",
+        "Urheberrecht",
+        "Verjährung",
+        "Testament",
+        "Bewährung",
+        "Berufung",
+        "Schmerzensgeld",
+        "Datenschutz"
+      ]
+    },
+    {
+      "thema": "Bürokratie",
+      "begriffe": [
+        "Antrag",
+        "Wartenummer",
+        "Beglaubigung",
+        "Zuständigkeit",
+        "Dienstweg",
+        "Aktenberg",
+        "Formular",
+        "Frist",
+        "Vollmacht",
+        "Behördengang"
+      ]
+    },
+    {
+      "thema": "Arbeitswelt",
+      "begriffe": [
+        "Burnout",
+        "Beförderung",
+        "Homeoffice",
+        "Fachkräftemangel",
+        "Gehaltsverhandlung",
+        "Betriebsrat",
+        "Probezeit",
+        "Elternzeit",
+        "Streik",
+        "Vetternwirtschaft"
+      ]
+    },
+    {
+      "thema": "Psychologie",
+      "begriffe": [
+        "Unterbewusstsein",
+        "Verdrängung",
+        "Placebo-Effekt",
+        "Gruppenzwang",
+        "Phobie",
+        "Hypnose",
+        "Trauma",
+        "Selbstzweifel",
+        "Größenwahn",
+        "Gedächtnislücke"
+      ]
+    },
+    {
+      "thema": "Ängste",
+      "begriffe": [
+        "Höhenangst",
+        "Platzangst",
+        "Spinnenangst",
+        "Flugangst",
+        "Prüfungsangst",
+        "Angst vor der Dunkelheit",
+        "Angst vor Clowns",
+        "Zahnarztangst",
+        "Lampenfieber",
+        "Angst vor Nadeln"
+      ]
+    },
+    {
+      "thema": "Träume",
+      "begriffe": [
+        "Fallen im Traum",
+        "Schlafwandeln",
+        "Tagtraum",
+        "Albtraum",
+        "Wunschtraum",
+        "Traumdeutung",
+        "Klartraum",
+        "Verfolgungstraum",
+        "Traumfänger",
+        "Schlaflosigkeit"
+      ]
+    },
+    {
+      "thema": "Sinne und Wahrnehmung",
+      "begriffe": [
+        "Geruch",
+        "Geschmack",
+        "Gleichgewicht",
+        "Gänsehaut",
+        "Juckreiz",
+        "Optische Täuschung",
+        "Echo",
+        "Stille",
+        "Schwindel",
+        "Farbenblindheit"
+      ]
+    },
+    {
+      "thema": "Physik",
+      "begriffe": [
+        "Schwerkraft",
+        "Magnetismus",
+        "Lichtgeschwindigkeit",
+        "Reibung",
+        "Fliehkraft",
+        "Kettenreaktion",
+        "Vakuum",
+        "Relativitätstheorie",
+        "Auftrieb",
+        "Radioaktivität"
+      ]
+    },
+    {
+      "thema": "Chemie",
+      "begriffe": [
+        "Periodensystem",
+        "Molekül",
+        "Säure",
+        "Rost",
+        "Verdampfen",
+        "Katalysator",
+        "Legierung",
+        "Kristallisation",
+        "Explosion",
+        "Destillation"
+      ]
+    },
+    {
+      "thema": "Biologie",
+      "begriffe": [
+        "Fotosynthese",
+        "Evolution",
+        "Zellteilung",
+        "Nahrungskette",
+        "Symbiose",
+        "Mutation",
+        "Immunsystem",
+        "Stoffwechsel",
+        "Vererbung",
+        "Artensterben"
+      ]
+    },
+    {
+      "thema": "Mathematik",
+      "begriffe": [
+        "Bruchrechnen",
+        "Primzahl",
+        "Wurzel",
+        "Wahrscheinlichkeit",
+        "Parallele",
+        "Pi",
+        "Gleichung",
+        "Durchschnitt",
+        "Symmetrie",
+        "Koordinatensystem"
+      ]
+    },
+    {
+      "thema": "Astronomie",
+      "begriffe": [
+        "Urknall",
+        "Lichtjahr",
+        "Supernova",
+        "Dunkle Materie",
+        "Umlaufbahn",
+        "Wurmloch",
+        "Sonnenwind",
+        "Roter Riese",
+        "Gezeitenkraft",
+        "Exoplanet"
+      ]
+    },
+    {
+      "thema": "Medizin",
+      "begriffe": [
+        "Narkose",
+        "Organspende",
+        "Impfung",
+        "Allergie",
+        "Blutgruppe",
+        "Diagnose",
+        "Nebenwirkung",
+        "Ansteckung",
+        "Zweitmeinung",
+        "Reha"
+      ]
+    },
+    {
+      "thema": "Der menschliche Körper",
+      "begriffe": [
+        "Blutkreislauf",
+        "Verdauung",
+        "Reflex",
+        "Nervensystem",
+        "Wirbelsäule",
+        "Sehnerv",
+        "Lachmuskel",
+        "Zwerchfell",
+        "Trommelfell",
+        "Blinddarm"
+      ]
+    },
+    {
+      "thema": "Geografie",
+      "begriffe": [
+        "Äquator",
+        "Zeitzone",
+        "Kontinentalverschiebung",
+        "Golfstrom",
+        "Nordpol",
+        "Wendekreis",
+        "Landesgrenze",
+        "Ebbe und Flut",
+        "Höhenmeter",
+        "Hauptstadt"
+      ]
+    },
+    {
+      "thema": "Klima und Umwelt",
+      "begriffe": [
+        "Treibhauseffekt",
+        "Ozonloch",
+        "Meeresspiegelanstieg",
+        "CO2-Fußabdruck",
+        "Nachhaltigkeit",
+        "Artenvielfalt",
+        "Lichtverschmutzung",
+        "Mikroplastik",
+        "Überfischung",
+        "Gletscherschmelze"
+      ]
+    },
+    {
+      "thema": "Geschichte",
+      "begriffe": [
+        "Französische Revolution",
+        "Mauerfall",
+        "Industrialisierung",
+        "Völkerwanderung",
+        "Kalter Krieg",
+        "Entdeckung Amerikas",
+        "Kreuzzug",
+        "Reformation",
+        "Goldrausch",
+        "Mondlandung"
+      ]
+    },
+    {
+      "thema": "Epochen und Stile",
+      "begriffe": [
+        "Barock",
+        "Renaissance",
+        "Romantik",
+        "Jugendstil",
+        "Gotik",
+        "Bauhaus",
+        "Kubismus",
+        "Expressionismus",
+        "Pop-Art",
+        "Surrealismus"
+      ]
+    },
+    {
+      "thema": "Literaturgattungen",
+      "begriffe": [
+        "Tragödie",
+        "Komödie",
+        "Fabel",
+        "Ballade",
+        "Satire",
+        "Tagebuch",
+        "Autobiografie",
+        "Kurzgeschichte",
+        "Science-Fiction-Roman",
+        "Sage"
+      ]
+    },
+    {
+      "thema": "Sprache und Grammatik",
+      "begriffe": [
+        "Konjunktiv",
+        "Fremdwort",
+        "Dialekt",
+        "Reim",
+        "Ironie",
+        "Palindrom",
+        "Metapher",
+        "Übersetzung",
+        "Rechtschreibfehler",
+        "Mehrzahl"
+      ]
+    },
+    {
+      "thema": "Musiktheorie",
+      "begriffe": [
+        "Dreivierteltakt",
+        "Tonleiter",
+        "Akkord",
+        "Crescendo",
+        "Kanon",
+        "Refrain",
+        "Dissonanz",
+        "Oktave",
+        "Pause",
+        "Improvisation"
+      ]
+    },
+    {
+      "thema": "Film und Regie",
+      "begriffe": [
+        "Rückblende",
+        "Cliffhanger",
+        "Nahaufnahme",
+        "Drehbuch",
+        "Spezialeffekt",
+        "Synchronisation",
+        "Abspann",
+        "Happy End",
+        "Fortsetzung",
+        "Nebenrolle"
+      ]
+    },
+    {
+      "thema": "Digitale Welt",
+      "begriffe": [
+        "Künstliche Intelligenz",
+        "Algorithmus",
+        "Cloud",
+        "Blockchain",
+        "Hackerangriff",
+        "Datenleck",
+        "Verschlüsselung",
+        "Shitstorm",
+        "Filterblase",
+        "Deepfake"
+      ]
+    },
+    {
+      "thema": "Programmieren",
+      "begriffe": [
+        "Endlosschleife",
+        "Bug",
+        "Quellcode",
+        "Update",
+        "Firewall",
+        "Datenbank",
+        "Backup",
+        "Open Source",
+        "Betaversion",
+        "Binärcode"
+      ]
+    },
+    {
+      "thema": "Zukunftsvisionen",
+      "begriffe": [
+        "Zeitreise",
+        "Unsterblichkeit",
+        "Marskolonie",
+        "Gedankenübertragung",
+        "Klonen",
+        "Roboteraufstand",
+        "Weltraumlift",
+        "Kryoschlaf",
+        "Paralleluniversum",
+        "Terraforming"
+      ]
+    },
+    {
+      "thema": "Sportbegriffe",
+      "begriffe": [
+        "Fairplay",
+        "Doping",
+        "Heimvorteil",
+        "Verlängerung",
+        "Fehlstart",
+        "Fotofinish",
+        "Weltrekord",
+        "Eigentor",
+        "Auswechslung",
+        "Unentschieden"
+      ]
+    },
+    {
+      "thema": "Spiel und Glück",
+      "begriffe": [
+        "Anfängerglück",
+        "Pokerface",
+        "Bluff",
+        "Pechsträhne",
+        "Hauptgewinn",
+        "Schummeln",
+        "Patt",
+        "Revanche",
+        "Spielsucht",
+        "Zwickmühle"
+      ]
+    },
+    {
+      "thema": "Beziehungen",
+      "begriffe": [
+        "Fernbeziehung",
+        "Liebe auf den ersten Blick",
+        "Blind Date",
+        "Seitensprung",
+        "Trennung",
+        "Wiedersehen",
+        "Versöhnung",
+        "Eifersuchtsdrama",
+        "Zweckgemeinschaft",
+        "Seelenverwandte"
+      ]
+    },
+    {
+      "thema": "Gesellschaft",
+      "begriffe": [
+        "Vorurteil",
+        "Gleichberechtigung",
+        "Integration",
+        "Generationenkonflikt",
+        "Zivilcourage",
+        "Ehrenamt",
+        "Armut",
+        "Wohlstand",
+        "Zensur",
+        "Solidarität"
+      ]
+    },
+    {
+      "thema": "Miteinander reden",
+      "begriffe": [
+        "Missverständnis",
+        "Gerücht",
+        "Kompliment",
+        "Notlüge",
+        "Smalltalk",
+        "Anspielung",
+        "Sarkasmus",
+        "Körpersprache",
+        "Zwischenruf",
+        "Geheimnis"
+      ]
+    },
+    {
+      "thema": "Verbrechen",
+      "begriffe": [
+        "Erpressung",
+        "Geldwäsche",
+        "Bestechung",
+        "Identitätsdiebstahl",
+        "Schmuggel",
+        "Urkundenfälschung",
+        "Spionage",
+        "Steuerhinterziehung",
+        "Kunstraub",
+        "Hochstapler"
+      ]
+    },
+    {
+      "thema": "Medien",
+      "begriffe": [
+        "Schlagzeile",
+        "Fake News",
+        "Pressefreiheit",
+        "Einschaltquote",
+        "Leserbrief",
+        "Sommerloch",
+        "Exklusivinterview",
+        "Paparazzi",
+        "Zeitungsente",
+        "Liveübertragung"
+      ]
+    },
+    {
+      "thema": "Werbung und Marketing",
+      "begriffe": [
+        "Slogan",
+        "Zielgruppe",
+        "Produktplatzierung",
+        "Mogelpackung",
+        "Markentreue",
+        "Werbegeschenk",
+        "Kundenbindung",
+        "Schleichwerbung",
+        "Trendsetter",
+        "Ladenhüter"
+      ]
+    },
+    {
+      "thema": "Reisen",
+      "begriffe": [
+        "Kulturschock",
+        "Massentourismus",
+        "Geheimtipp",
+        "Sprachbarriere",
+        "Überbuchung",
+        "Reisefieber",
+        "Zwischenlandung",
+        "Zollkontrolle",
+        "Nebensaison",
+        "Heimreise"
+      ]
+    },
+    {
+      "thema": "Verkehr",
+      "begriffe": [
+        "Rechts vor links",
+        "Sekundenschlaf",
+        "Geisterfahrer",
+        "Rettungsgasse",
+        "Toter Winkel",
+        "Reißverschlussverfahren",
+        "Vorfahrt",
+        "Tempolimit",
+        "Umleitung",
+        "Fahrerflucht"
+      ]
+    },
+    {
+      "thema": "Essen und Trinken",
+      "begriffe": [
+        "Heißhunger",
+        "Fasten",
+        "Vegetarier",
+        "Lebensmittelvergiftung",
+        "Geschmacksverstärker",
+        "Haltbarkeitsdatum",
+        "Resteessen",
+        "Sodbrennen",
+        "Katerfrühstück",
+        "Feinschmecker"
+      ]
+    },
+    {
+      "thema": "Wohnen",
+      "begriffe": [
+        "Mieterhöhung",
+        "Nachbarschaftsstreit",
+        "Zwischenmiete",
+        "Eigenbedarf",
+        "Schimmel",
+        "Einweihungsparty",
+        "Wohnungsnot",
+        "Hausordnung",
+        "Ruhestörung",
+        "Renovierungsstau"
+      ]
+    },
+    {
+      "thema": "Schule und Lernen",
+      "begriffe": [
+        "Prüfungsstress",
+        "Sitzenbleiben",
+        "Blackout",
+        "Abschreiben",
+        "Klassenclown",
+        "Streber",
+        "Mobbing",
+        "Notendurchschnitt",
+        "Schulschwänzen",
+        "Nachhilfe"
+      ]
+    },
+    {
+      "thema": "Lebensphasen",
+      "begriffe": [
+        "Pubertät",
+        "Midlife-Crisis",
+        "Ruhestand",
+        "Volljährigkeit",
+        "Erste Liebe",
+        "Einschulung",
+        "Auszug von zu Hause",
+        "Wechseljahre",
+        "Jugendsünde",
+        "Lebensabend"
+      ]
+    },
+    {
+      "thema": "Wetter-Redensarten",
+      "begriffe": [
+        "Es regnet in Strömen",
+        "Schnee von gestern",
+        "Wie vom Blitz getroffen",
+        "Sturm im Wasserglas",
+        "Im Regen stehen lassen",
+        "Dicke Luft",
+        "Ein Sturm der Entrüstung",
+        "Gegen den Strom schwimmen",
+        "Die Ruhe vor dem Sturm",
+        "Vom Regen in die Traufe"
+      ]
+    },
+    {
+      "thema": "Tierische Redensarten",
+      "begriffe": [
+        "Da steppt der Bär",
+        "Die Sau rauslassen",
+        "Einen Kater haben",
+        "Wie ein Elefant im Porzellanladen",
+        "Mein Name ist Hase",
+        "Da liegt der Hund begraben",
+        "Den Bock zum Gärtner machen",
+        "Einen Vogel haben",
+        "Die Katze aus dem Sack lassen",
+        "Wo sich Fuchs und Hase gute Nacht sagen"
+      ]
+    },
+    {
+      "thema": "Körper-Redensarten",
+      "begriffe": [
+        "Jemandem den Kopf waschen",
+        "Auf den Zahn fühlen",
+        "Ein Auge zudrücken",
+        "Die Nase voll haben",
+        "Hand und Fuß haben",
+        "Sich ein Bein ausreißen",
+        "Ganz Ohr sein",
+        "Jemandem unter die Arme greifen",
+        "Kein Blatt vor den Mund nehmen",
+        "Etwas auf die leichte Schulter nehmen"
+      ]
+    },
+    {
+      "thema": "Essens-Redensarten",
+      "begriffe": [
+        "Das ist nicht mein Bier",
+        "Seinen Senf dazugeben",
+        "Die beleidigte Leberwurst spielen",
+        "Alles in Butter",
+        "Abwarten und Tee trinken",
+        "Jemandem die Suppe versalzen",
+        "Es geht um die Wurst",
+        "Mit jemandem ist nicht gut Kirschen essen",
+        "Rosinen im Kopf haben",
+        "In den sauren Apfel beißen"
+      ]
+    },
+    {
+      "thema": "Farben-Redensarten",
+      "begriffe": [
+        "Blau machen",
+        "Rot sehen",
+        "Grün vor Neid",
+        "Schwarzfahren",
+        "Eine weiße Weste haben",
+        "Auf keinen grünen Zweig kommen",
+        "Das Gelbe vom Ei",
+        "Durch die rosarote Brille sehen",
+        "Schwarzmalen",
+        "Ins Blaue fahren"
+      ]
+    },
+    {
+      "thema": "Fremdwörter im Alltag",
+      "begriffe": [
+        "Dilemma",
+        "Paradox",
+        "Klischee",
+        "Tabu",
+        "Chaos",
+        "Kompromiss",
+        "Utopie",
+        "Routine",
+        "Prestige",
+        "Fiasko"
+      ]
+    },
+    {
+      "thema": "Typisch deutsche Wörter",
+      "begriffe": [
+        "Gemütlichkeit",
+        "Weltschmerz",
+        "Torschlusspanik",
+        "Schadenfreude",
+        "Zeitgeist",
+        "Wanderlust",
+        "Feierabend",
+        "Doppelgänger",
+        "Vorfreude",
+        "Fremdschämen"
+      ]
+    },
+    {
+      "thema": "Kopfberufe",
+      "begriffe": [
+        "Unternehmensberater",
+        "Notar",
+        "Diplomat",
+        "Lobbyist",
+        "Steuerprüfer",
+        "Übersetzer",
+        "Souffleur",
+        "Sommelier",
+        "Gutachter",
+        "Headhunter"
+      ]
+    },
+    {
+      "thema": "Titel und Rollen",
+      "begriffe": [
+        "Bundeskanzler",
+        "Papst",
+        "Vorstandsvorsitzender",
+        "Botschafter",
+        "Thronfolger",
+        "Ehrenbürger",
+        "Schirmherr",
+        "Klassensprecher",
+        "Whistleblower",
+        "Strohmann"
+      ]
+    },
+    {
+      "thema": "Geheimes",
+      "begriffe": [
+        "Geheimbund",
+        "Doppelagent",
+        "Tarnidentität",
+        "Vertuschung",
+        "Abhöraktion",
+        "Geheimcode",
+        "Maulwurf",
+        "Toter Briefkasten",
+        "Schattenregierung",
+        "Gehirnwäsche"
+      ]
+    },
+    {
+      "thema": "Krieg und Frieden",
+      "begriffe": [
+        "Waffenstillstand",
+        "Friedensvertrag",
+        "Kapitulation",
+        "Belagerung",
+        "Deserteur",
+        "Neutralität",
+        "Wettrüsten",
+        "Abrüstung",
+        "Exil",
+        "Widerstand"
+      ]
+    },
+    {
+      "thema": "Glaube und Jenseits",
+      "begriffe": [
+        "Wiedergeburt",
+        "Karma",
+        "Erleuchtung",
+        "Fegefeuer",
+        "Apokalypse",
+        "Sündenfall",
+        "Prophezeiung",
+        "Nirwana",
+        "Wunder",
+        "Ketzerei"
+      ]
+    },
+    {
+      "thema": "Aberglaube",
+      "begriffe": [
+        "Freitag der Dreizehnte",
+        "Schwarze Katze von links",
+        "Scherben bringen Glück",
+        "Auf Holz klopfen",
+        "Unter einer Leiter durchgehen",
+        "Vierblättriges Kleeblatt",
+        "Zerbrochener Spiegel",
+        "Sternschnuppenwunsch",
+        "Böser Blick",
+        "Horoskop"
+      ]
+    },
+    {
+      "thema": "Märchenmotive",
+      "begriffe": [
+        "Verwunschener Prinz",
+        "Böse Stiefmutter",
+        "Drei Wünsche",
+        "Hundertjähriger Schlaf",
+        "Vergifteter Apfel",
+        "Gläserner Schuh",
+        "Sprechender Spiegel",
+        "Lebkuchenhaus",
+        "Goldene Gans",
+        "Sieben auf einen Streich"
+      ]
+    },
+    {
+      "thema": "Paradoxes und Unmögliches",
+      "begriffe": [
+        "Perpetuum mobile",
+        "Quadratur des Kreises",
+        "Henne oder Ei",
+        "Teufelskreis",
+        "Endlose Treppe",
+        "Schrödingers Katze",
+        "Trockenes Wasser",
+        "Lautlose Explosion",
+        "Sich selbst begegnen",
+        "Lebender Toter"
+      ]
+    },
+    {
+      "thema": "Gegensätze",
+      "begriffe": [
+        "Arm und Reich",
+        "Himmel und Hölle",
+        "Tag und Nacht",
+        "Feuer und Wasser",
+        "Gut und Böse",
+        "Jung und Alt",
+        "Ordnung und Chaos",
+        "Anfang und Ende",
+        "Schein und Sein",
+        "Zuckerbrot und Peitsche"
+      ]
+    },
+    {
+      "thema": "Begriffspaare",
+      "begriffe": [
+        "Ursache und Wirkung",
+        "Theorie und Praxis",
+        "Rechte und Pflichten",
+        "Angriff und Verteidigung",
+        "Frage und Antwort",
+        "Kosten und Nutzen",
+        "Versuch und Irrtum",
+        "Fluch und Segen",
+        "Geben und Nehmen",
+        "Kommen und Gehen"
+      ]
+    },
+    {
+      "thema": "Gangarten",
+      "begriffe": [
+        "Schlendern",
+        "Humpeln",
+        "Schleichen",
+        "Torkeln",
+        "Stolpern",
+        "Hüpfen",
+        "Watscheln",
+        "Marschieren",
+        "Taumeln",
+        "Kriechen"
+      ]
+    },
+    {
+      "thema": "Geräusche",
+      "begriffe": [
+        "Knistern",
+        "Quietschen",
+        "Schnarchen",
+        "Donnern",
+        "Flüstern",
+        "Brummen",
+        "Zischen",
+        "Klirren",
+        "Rascheln",
+        "Knurren"
+      ]
+    },
+    {
+      "thema": "Denken",
+      "begriffe": [
+        "Grübeln",
+        "Zweifeln",
+        "Vergessen",
+        "Erinnern",
+        "Planen",
+        "Raten",
+        "Träumen",
+        "Entscheiden",
+        "Verstehen",
+        "Erfinden"
+      ]
+    },
+    {
+      "thema": "Soziale Handlungen",
+      "begriffe": [
+        "Verzeihen",
+        "Betrügen",
+        "Trösten",
+        "Angeben",
+        "Lästern",
+        "Schmeicheln",
+        "Verhandeln",
+        "Überreden",
+        "Ignorieren",
+        "Versprechen"
+      ]
+    },
+    {
+      "thema": "Veränderung",
+      "begriffe": [
+        "Schmelzen",
+        "Gefrieren",
+        "Verrotten",
+        "Wachsen",
+        "Schrumpfen",
+        "Verdunsten",
+        "Verblassen",
+        "Altern",
+        "Keimen",
+        "Zerfallen"
+      ]
+    },
+    {
+      "thema": "Unsichtbares",
+      "begriffe": [
+        "Luft",
+        "Gedanke",
+        "WLAN-Signal",
+        "Duft",
+        "Schall",
+        "Zeit",
+        "Wärme",
+        "Strom",
+        "Seele",
+        "Radiowelle"
+      ]
+    },
+    {
+      "thema": "Maße und Einheiten",
+      "begriffe": [
+        "Kilometer",
+        "Seemeile",
+        "Kalorie",
+        "Dezibel",
+        "Promille",
+        "Karat",
+        "Pferdestärke",
+        "Volt",
+        "Hektar",
+        "Messerspitze"
+      ]
+    },
+    {
+      "thema": "Geld",
+      "begriffe": [
+        "Schulden",
+        "Zinseszins",
+        "Mindestlohn",
+        "Trinkgeld",
+        "Schwarzgeld",
+        "Abfindung",
+        "Bürgschaft",
+        "Rendite",
+        "Falschgeld",
+        "Mahnung"
+      ]
+    },
+    {
+      "thema": "Versicherung und Risiko",
+      "begriffe": [
+        "Hausratversicherung",
+        "Totalschaden",
+        "Selbstbeteiligung",
+        "Haftpflicht",
+        "Restrisiko",
+        "Wasserschaden",
+        "Versicherungsbetrug",
+        "Kleingedrucktes",
+        "Notfallplan",
+        "Worst Case"
+      ]
+    },
+    {
+      "thema": "Start-up und Business",
+      "begriffe": [
+        "Geschäftsidee",
+        "Investor",
+        "Marktlücke",
+        "Pitch",
+        "Wachstum",
+        "Übernahme",
+        "Alleinstellungsmerkmal",
+        "Netzwerken",
+        "Risikokapital",
+        "Scheitern"
+      ]
+    },
+    {
+      "thema": "Forschung",
+      "begriffe": [
+        "Hypothese",
+        "Experiment",
+        "Kontrollgruppe",
+        "Beweis",
+        "Plagiat",
+        "Peer-Review",
+        "Zufallsfund",
+        "Messfehler",
+        "Nobelpreis",
+        "Durchbruch"
+      ]
+    },
+    {
+      "thema": "Logik",
+      "begriffe": [
+        "Zirkelschluss",
+        "Widerspruch",
+        "Schlussfolgerung",
+        "Denkfehler",
+        "Geistesblitz",
+        "Bauchgefühl",
+        "Vorahnung",
+        "Gedankenexperiment",
+        "Faustregel",
+        "Ausnahme"
+      ]
+    },
+    {
+      "thema": "Kunstbegriffe",
+      "begriffe": [
+        "Perspektive",
+        "Stillleben",
+        "Selbstporträt",
+        "Fälschung",
+        "Abstrakte Kunst",
+        "Meisterwerk",
+        "Vernissage",
+        "Muse",
+        "Kontrast",
+        "Goldener Schnitt"
+      ]
+    },
+    {
+      "thema": "Stadtleben",
+      "begriffe": [
+        "Gentrifizierung",
+        "Denkmalschutz",
+        "Bausünde",
+        "Fußgängerzone",
+        "Schlafstadt",
+        "Leerstand",
+        "Zersiedelung",
+        "Verkehrsberuhigung",
+        "Stadtflucht",
+        "Skyline"
+      ]
+    },
+    {
+      "thema": "Naturprozesse",
+      "begriffe": [
+        "Ökosystem",
+        "Jahreszeitenwechsel",
+        "Wasserkreislauf",
+        "Erosion",
+        "Grundwasser",
+        "Permafrost",
+        "Waldsterben",
+        "Bestäubung",
+        "Tarnung",
+        "Zugroute"
+      ]
+    },
+    {
+      "thema": "Tierwelt",
+      "begriffe": [
+        "Rudelführer",
+        "Hackordnung",
+        "Schwarmintelligenz",
+        "Brutpflege",
+        "Echoortung",
+        "Mimikry",
+        "Winterstarre",
+        "Nestflüchter",
+        "Revierkampf",
+        "Parasit"
+      ]
+    },
+    {
+      "thema": "Internet-Kultur",
+      "begriffe": [
+        "Meme",
+        "Clickbait",
+        "Troll",
+        "Viraler Hit",
+        "Ghosting",
+        "Doomscrolling",
+        "Cancel Culture",
+        "Spoiler",
+        "Follower-Kauf",
+        "Digital Detox"
+      ]
+    },
+    {
+      "thema": "Moderne Probleme",
+      "begriffe": [
+        "Reizüberflutung",
+        "Handysucht",
+        "Entscheidungsmüdigkeit",
+        "Freizeitstress",
+        "Prokrastination",
+        "Selbstoptimierung",
+        "Vergleichsdruck",
+        "Dauererreichbarkeit",
+        "Wegwerfgesellschaft",
+        "Informationsflut"
+      ]
+    },
+    {
+      "thema": "Feiern und Rituale",
+      "begriffe": [
+        "Trinkspruch",
+        "Jubiläum",
+        "Taufe",
+        "Richtfest",
+        "Abschiedsfeier",
+        "Schweigeminute",
+        "Standing Ovations",
+        "Ehrenrunde",
+        "Zapfenstreich",
+        "Feuertaufe"
+      ]
+    },
+    {
+      "thema": "Glück und Pech",
+      "begriffe": [
+        "Glückssträhne",
+        "Murphys Gesetz",
+        "Zufallstreffer",
+        "Schutzengel",
+        "Unglücksrabe",
+        "Sechser im Lotto",
+        "Verpasste Chance",
+        "Glück im Unglück",
+        "Fettnäpfchen",
+        "Jackpot"
+      ]
+    },
+    {
+      "thema": "Kinderfantasie",
+      "begriffe": [
+        "Imaginärer Freund",
+        "Monster unter dem Bett",
+        "Zahnfee",
+        "Lügennase",
+        "Schlaraffenland",
+        "Geheimsprache",
+        "Mutprobe",
+        "Bandenversteck",
+        "Fingerschwur",
+        "Ehrenwort"
+      ]
+    },
+    {
+      "thema": "Heldenreise",
+      "begriffe": [
+        "Auserwählter",
+        "Mentor",
+        "Prüfung",
+        "Verbündeter",
+        "Erzfeind",
+        "Opfer bringen",
+        "Wendepunkt",
+        "Rückkehr",
+        "Verwandlung",
+        "Vorsehung"
+      ]
+    },
+    {
+      "thema": "Erzählmotive",
+      "begriffe": [
+        "Verbotene Liebe",
+        "Verlorener Sohn",
+        "Vom Tellerwäscher zum Millionär",
+        "David gegen Goliath",
+        "Rache ist süß",
+        "Verwechslung",
+        "Pakt mit dem Teufel",
+        "Wettlauf gegen die Zeit",
+        "Doppelleben",
+        "Gedächtnisverlust"
+      ]
+    },
+    {
+      "thema": "Körperliche Zustände",
+      "begriffe": [
+        "Muskelkater",
+        "Ohnmacht",
+        "Jetlag",
+        "Heiserkeit",
+        "Seitenstechen",
+        "Eingeschlafener Fuß",
+        "Heuschnupfen",
+        "Hexenschuss",
+        "Kater",
+        "Wachstumsschmerzen"
+      ]
+    },
+    {
+      "thema": "Schlaf",
+      "begriffe": [
+        "Tiefschlaf",
+        "Powernap",
+        "Einschlafen",
+        "Verschlafen",
+        "Schlafmangel",
+        "Schäfchen zählen",
+        "Mittagsschlaf",
+        "Schnarchkonzert",
+        "Durchmachen",
+        "Morgenmuffel"
+      ]
+    },
+    {
+      "thema": "Wettbewerb",
+      "begriffe": [
+        "Konkurrenz",
+        "Außenseiter",
+        "Favorit",
+        "Kopf-an-Kopf-Rennen",
+        "Titelverteidiger",
+        "Disqualifikation",
+        "Trostpreis",
+        "Siegesserie",
+        "Schiebung",
+        "Comeback"
+      ]
+    },
+    {
+      "thema": "Rhetorik",
+      "begriffe": [
+        "Übertreibung",
+        "Ausrede",
+        "Wortspiel",
+        "Rhetorische Frage",
+        "Totschlagargument",
+        "Versprecher",
+        "Monolog",
+        "Schlagfertigkeit",
+        "Floskel",
+        "Zwischen den Zeilen lesen"
+      ]
+    },
+    {
+      "thema": "Große Begriffe",
+      "begriffe": [
+        "Hoffnung",
+        "Macht",
+        "Vertrauen",
+        "Verantwortung",
+        "Erfolg",
+        "Risiko",
+        "Tradition",
+        "Fortschritt",
+        "Identität",
+        "Heimat"
+      ]
+    }
+  ]
+}
