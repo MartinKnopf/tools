@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Scribbles</title>
+    <link rel="stylesheet" href="https://unpkg.com/@knadh/oat/oat.min.css" />
+    <script src="https://unpkg.com/@knadh/oat/oat.min.js" defer></script>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      /* Game screen: sidebar on the left, drawing stage fills the rest */
+      .game {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        background: var(--background);
+      }
+
+      .game.view-hidden {
+        display: none;
+      }
+
+      .sidebar {
+        width: clamp(112px, 30vw, 200px);
+        flex-shrink: 0;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        padding: var(--space-2);
+        border-right: 1px solid var(--border);
+      }
+
+      /* Minimized object list stays at the top of the sidebar */
+      .sidebar-top {
+        position: sticky;
+        top: calc(-1 * var(--space-2));
+        z-index: 1;
+        background: var(--background);
+      }
+
+      .mini-list {
+        display: block;
+        width: 100%;
+        text-align: left;
+      }
+
+      .mini-list ol {
+        margin: 0;
+        padding: 0;
+        list-style-position: inside;
+      }
+
+      /* On short screens (landscape phones): narrow sidebar, only timer and topic */
+      @media (max-height: 600px) {
+        .sidebar {
+          width: 96px;
+        }
+
+        .mini-list ol {
+          display: none;
+        }
+      }
+
+      .mini-topic {
+        display: block;
+        overflow-wrap: anywhere;
+      }
+
+      .mini-list li {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* Canvas thumbnails (sidebar and review grid) */
+      .thumb {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        width: 100%;
+        flex-shrink: 0;
+      }
+
+      .thumb canvas {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+      }
+
+      .stage {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+
+      /* Floating controls on top of the drawing stage */
+      .stage-bar {
+        position: absolute;
+        top: var(--space-2);
+        right: var(--space-2);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+
+      /* Review mode shows the stage without the sidebar */
+      .game.review .sidebar {
+        display: none;
+      }
+
+      /* Full-screen object list */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        overflow-y: auto;
+        background: var(--background);
+      }
+
+      .review-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: var(--space-3);
+      }
+    </style>
+  </head>
+  <body data-theme="dark">
+    <!-- Setup: timer and stack selection -->
+    <main id="setup-view" class="container">
+      <h1>Scribbles</h1>
+      <p class="text-light">
+        Stelle die Zeit ein und wähle einen Stapel. Du bekommst ein Thema mit 10 Begriffen. Zeichne sie, bis die Zeit
+        um ist. Dann gibst du das Handy weiter und der nächste Spieler rät.
+      </p>
+
+      <label for="timer-select">Zeit zum Zeichnen</label>
+      <select id="timer-select">
+        <option value="1">1 Minute</option>
+        <option value="2">2 Minuten</option>
+        <option value="3">3 Minuten</option>
+        <option value="5">5 Minuten</option>
+        <option value="7">7 Minuten</option>
+        <option value="10">10 Minuten</option>
+        <option value="15">15 Minuten</option>
+      </select>
+
+      <h2>Stapel wählen</h2>
+      <div class="flex flex-wrap gap-md">
+        <button data-level="leicht">Leicht</button>
+        <button data-level="mittel">Mittel</button>
+        <button data-level="schwer">Schwer</button>
+      </div>
+    </main>
+
+    <!-- Drawing and viewing: sidebar with list and canvases, plus the stage -->
+    <div id="game-view" class="game view-hidden">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <button id="mini-list" class="secondary small mini-list">
+            <strong id="mini-timer">0:00</strong>
+            <small id="mini-topic" class="mini-topic"></small>
+            <small><ol id="mini-items"></ol></small>
+          </button>
+        </div>
+        <div id="thumbs" class="flex flex-col gap-sm"></div>
+      </aside>
+
+      <div class="stage">
+        <canvas id="board"></canvas>
+        <div class="stage-bar">
+          <span id="board-label" class="badge">1</span>
+          <button id="done-btn" class="small">Fertig</button>
+          <button id="back-btn" class="small">Übersicht</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-screen object list -->
+    <section id="list-overlay" class="overlay view-hidden">
+      <div class="container">
+        <div class="header-row">
+          <h2 id="list-topic"></h2>
+          <strong id="list-timer">0:00</strong>
+        </div>
+        <ol id="list-items"></ol>
+        <button id="minimize-btn">Minimieren</button>
+      </div>
+    </section>
+
+    <!-- Review: preview of all drawn canvases for the guessing player -->
+    <main id="review-view" class="container view-hidden">
+      <div class="header-row">
+        <h1>Was ist das?</h1>
+        <button id="restart-btn" class="outline small">Neues Spiel</button>
+      </div>
+      <p>Thema: <strong id="review-topic"></strong></p>
+      <p class="text-light">Tippe auf eine Zeichnung, um sie zu öffnen.</p>
+      <div id="review-grid" class="review-grid"></div>
+      <p id="review-empty" class="empty-state view-hidden">Es wurde nichts gezeichnet.</p>
+    </main>
+
+    <!-- Shown when the time is up -->
+    <dialog id="timeup-dialog">
+      <header>
+        <h3>Zeit ist um!</h3>
+      </header>
+      <section>
+        <p>Gib das Handy an den nächsten Spieler weiter.</p>
+        <div class="dialog-actions">
+          <button id="timeup-ok">Weiter</button>
+        </div>
+      </section>
+    </dialog>
+
+    <script src="words.js"></script>
+    <script>
+      /* ========================================
+         Constants and state
+      ======================================== */
+      const BOARD_COUNT = 10;
+      const PEN_PX = 4; // pen width in screen pixels at the time of drawing
+      const MIN_SCALE = 0.05;
+      const MAX_SCALE = 40;
+      const STORAGE_TIMER = "scribbles.timerMinutes";
+      const STORAGE_USED = "scribbles.used."; // + level
+
+      const $ = (id) => document.getElementById(id);
+      const canvas = $("board");
+      const ctx = canvas.getContext("2d");
+
+      // Game state. phase: "setup" | "draw" | "review"
+      const game = {
+        phase: "setup",
+        topic: "",
+        items: [],
+        boards: [], // { strokes: [{ w, pts: [{x, y}] }], view: { a, t } | null }
+        active: 0,
+        endsAt: 0,
+        timerId: 0,
+      };
+
+      /* ========================================
+         Object lists
+      ======================================== */
+
+      // Pick a random topic list that was not played yet on this device.
+      // Returns { topic, items }.
+      function pickList(level) {
+        const listCount = LISTS[level].length;
+        let used = [];
+        try {
+          used = JSON.parse(localStorage.getItem(STORAGE_USED + level)) || [];
+        } catch (e) {}
+        const all = [...Array(listCount).keys()];
+        let free = all.filter((i) => !used.includes(i));
+        if (free.length === 0) {
+          used = [];
+          free = all;
+        }
+        const index = free[Math.floor(Math.random() * free.length)];
+        used.push(index);
+        localStorage.setItem(STORAGE_USED + level, JSON.stringify(used));
+        const [topic, ...items] = LISTS[level][index];
+        return { topic, items };
+      }
+
+      /* ========================================
+         Complex-number math for the view transform
+         A view maps world to screen: screen = a * world + t,
+         where a holds scale and rotation as a complex number.
+      ======================================== */
+      const add = (p, q) => ({ x: p.x + q.x, y: p.y + q.y });
+      const sub = (p, q) => ({ x: p.x - q.x, y: p.y - q.y });
+      const mul = (p, q) => ({ x: p.x * q.x - p.y * q.y, y: p.x * q.y + p.y * q.x });
+      const abs = (p) => Math.hypot(p.x, p.y);
+      function div(p, q) {
+        const d = q.x * q.x + q.y * q.y;
+        return { x: (p.x * q.x + p.y * q.y) / d, y: (p.y * q.x - p.x * q.y) / d };
+      }
+
+      const toWorld = (view, s) => div(sub(s, view.t), view.a);
+
+      // Apply a screen-space similarity z -> b * z + c to the view
+      function applyToView(view, b, c) {
+        const a = mul(b, view.a);
+        const scale = abs(a);
+        if (scale < MIN_SCALE || scale > MAX_SCALE) return;
+        view.a = a;
+        view.t = add(mul(b, view.t), c);
+      }
+
+      // View that fits all strokes into a w x h area, without rotation
+      function fitView(strokes, w, h, pad) {
+        const box = boundingBox(strokes);
+        if (!box) return { a: { x: 1, y: 0 }, t: { x: w / 2, y: h / 2 } };
+        const bw = Math.max(box.maxX - box.minX, 1);
+        const bh = Math.max(box.maxY - box.minY, 1);
+        const scale = Math.min((w - 2 * pad) / bw, (h - 2 * pad) / bh, 4);
+        const cx = (box.minX + box.maxX) / 2;
+        const cy = (box.minY + box.maxY) / 2;
+        return { a: { x: scale, y: 0 }, t: { x: w / 2 - scale * cx, y: h / 2 - scale * cy } };
+      }
+
+      function boundingBox(strokes) {
+        let box = null;
+        for (const s of strokes) {
+          for (const p of s.pts) {
+            if (!box) box = { minX: p.x, minY: p.y, maxX: p.x, maxY: p.y };
+            box.minX = Math.min(box.minX, p.x - s.w);
+            box.minY = Math.min(box.minY, p.y - s.w);
+            box.maxX = Math.max(box.maxX, p.x + s.w);
+            box.maxY = Math.max(box.maxY, p.y + s.w);
+          }
+        }
+        return box;
+      }
+
+      /* ========================================
+         Rendering
+      ======================================== */
+
+      // Draw strokes onto a canvas with a white background
+      function render(target, strokes, view) {
+        const c = target.getContext("2d");
+        const dpr = target.width / target.clientWidth || 1;
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        c.fillStyle = "#fff";
+        c.fillRect(0, 0, target.clientWidth, target.clientHeight);
+
+        const { a, t } = view;
+        c.setTransform(dpr * a.x, dpr * a.y, -dpr * a.y, dpr * a.x, dpr * t.x, dpr * t.y);
+        c.strokeStyle = "#000";
+        c.fillStyle = "#000";
+        c.lineCap = "round";
+        c.lineJoin = "round";
+        for (const s of strokes) drawStroke(c, s);
+      }
+
+      // Smooth stroke through the midpoints of its points; a single point is a dot
+      function drawStroke(c, s) {
+        const pts = s.pts;
+        if (pts.length === 1) {
+          c.beginPath();
+          c.arc(pts[0].x, pts[0].y, s.w / 2, 0, Math.PI * 2);
+          c.fill();
+          return;
+        }
+        c.lineWidth = s.w;
+        c.beginPath();
+        c.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const mx = (pts[i].x + pts[i + 1].x) / 2;
+          const my = (pts[i].y + pts[i + 1].y) / 2;
+          c.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+        }
+        const last = pts[pts.length - 1];
+        c.lineTo(last.x, last.y);
+        c.stroke();
+      }
+
+      // Match the canvas buffer to its CSS size and device pixel ratio
+      function fitCanvasSize(target) {
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.round(target.clientWidth * dpr);
+        const h = Math.round(target.clientHeight * dpr);
+        if (target.width !== w || target.height !== h) {
+          target.width = w;
+          target.height = h;
+        }
+      }
+
+      function renderThumb(thumbCanvas, strokes) {
+        fitCanvasSize(thumbCanvas);
+        const w = thumbCanvas.clientWidth;
+        const h = thumbCanvas.clientHeight;
+        render(thumbCanvas, strokes, fitView(strokes, w, h, 6));
+      }
+
+      // Redraw the stage once per animation frame
+      let frameRequested = false;
+      function requestRender() {
+        if (frameRequested) return;
+        frameRequested = true;
+        requestAnimationFrame(() => {
+          frameRequested = false;
+          const board = game.boards[game.active];
+          if (board && board.view) render(canvas, board.strokes, board.view);
+        });
+      }
+
+      new ResizeObserver(() => {
+        fitCanvasSize(canvas);
+        requestRender();
+      }).observe(canvas);
+
+      /* ========================================
+         Input: one finger draws, two fingers pan, zoom and rotate
+      ======================================== */
+      const pointers = new Map(); // pointerId -> screen position
+      let stroke = null; // stroke in progress
+      let gesture = false; // true from the second finger until all fingers are up
+
+      function screenPos(e) {
+        const r = canvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, screenPos(e));
+        const board = game.boards[game.active];
+
+        if (pointers.size === 1 && game.phase === "draw") {
+          // Start a new stroke
+          const p = toWorld(board.view, screenPos(e));
+          stroke = { w: PEN_PX / abs(board.view.a), pts: [p] };
+          board.strokes.push(stroke);
+          requestRender();
+        } else if (pointers.size === 2) {
+          // Second finger: this is a gesture, drop the stroke the first finger started
+          gesture = true;
+          if (stroke) {
+            board.strokes.splice(board.strokes.indexOf(stroke), 1);
+            stroke = null;
+            requestRender();
+          }
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        const board = game.boards[game.active];
+        const ids = [...pointers.keys()];
+
+        if (pointers.size >= 2 && ids.indexOf(e.pointerId) < 2) {
+          // Map the old finger positions onto the new ones
+          const p1 = pointers.get(ids[0]);
+          const p2 = pointers.get(ids[1]);
+          pointers.set(e.pointerId, screenPos(e));
+          const q1 = pointers.get(ids[0]);
+          const q2 = pointers.get(ids[1]);
+          const d = sub(p2, p1);
+          if (abs(d) < 1) return;
+          const b = div(sub(q2, q1), d);
+          applyToView(board.view, b, sub(q1, mul(b, p1)));
+          requestRender();
+        } else {
+          pointers.set(e.pointerId, screenPos(e));
+          if (stroke && !gesture) {
+            stroke.pts.push(toWorld(board.view, screenPos(e)));
+            requestRender();
+          }
+        }
+      });
+
+      function endPointer(e) {
+        if (!pointers.delete(e.pointerId)) return;
+        if (pointers.size === 0) {
+          if (stroke) updateThumb(game.active);
+          stroke = null;
+          gesture = false;
+        }
+      }
+      canvas.addEventListener("pointerup", endPointer);
+      canvas.addEventListener("pointercancel", endPointer);
+
+      // Desktop: ctrl + wheel (or trackpad pinch) zooms, wheel pans
+      canvas.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          const board = game.boards[game.active];
+          if (e.ctrlKey) {
+            const b = { x: Math.exp(-e.deltaY * 0.01), y: 0 };
+            const s = screenPos(e);
+            applyToView(board.view, b, sub(s, mul(b, s)));
+          } else {
+            board.view.t = sub(board.view.t, { x: e.deltaX, y: e.deltaY });
+          }
+          requestRender();
+        },
+        { passive: false },
+      );
+
+      // Stop Safari page zoom gestures
+      document.addEventListener("gesturestart", (e) => e.preventDefault());
+
+      /* ========================================
+         Views
+      ======================================== */
+      function showView(id) {
+        for (const v of ["setup-view", "game-view", "review-view"]) {
+          $(v).classList.toggle("view-hidden", v !== id);
+        }
+      }
+
+      function showList(visible) {
+        $("list-overlay").classList.toggle("view-hidden", !visible);
+      }
+
+      // Open a board on the stage
+      function selectBoard(index) {
+        game.active = index;
+        const board = game.boards[index];
+        fitCanvasSize(canvas);
+        if (!board.view) {
+          board.view = { a: { x: 1, y: 0 }, t: { x: canvas.clientWidth / 2, y: canvas.clientHeight / 2 } };
+        }
+        $("board-label").textContent = index + 1;
+        document.querySelectorAll("#thumbs .thumb").forEach((el, i) => {
+          el.classList.toggle("outline", i !== index);
+        });
+        requestRender();
+      }
+
+      function updateThumb(index) {
+        const el = document.querySelectorAll("#thumbs canvas")[index];
+        if (el) renderThumb(el, game.boards[index].strokes);
+      }
+
+      // Build a thumbnail button with a label below the canvas
+      function createThumb(label, onClick) {
+        const btn = document.createElement("button");
+        btn.className = "thumb outline";
+        btn.innerHTML = `<canvas></canvas><small>${label}</small>`;
+        btn.addEventListener("click", onClick);
+        return btn;
+      }
+
+      /* ========================================
+         Game flow
+      ======================================== */
+
+      // Start a game with a list from the chosen level
+      function startGame(level) {
+        const minutes = Number($("timer-select").value);
+        localStorage.setItem(STORAGE_TIMER, minutes);
+
+        game.phase = "draw";
+        Object.assign(game, pickList(level));
+        game.boards = Array.from({ length: BOARD_COUNT }, () => ({ strokes: [], view: null }));
+        game.endsAt = Date.now() + minutes * 60 * 1000;
+
+        // Fill the full and the minimized list
+        $("list-topic").textContent = game.topic;
+        $("mini-topic").textContent = game.topic;
+        const html = game.items.map((w) => `<li>${w}</li>`).join("");
+        $("list-items").innerHTML = html;
+        $("mini-items").innerHTML = html;
+
+        // Sidebar canvases
+        const thumbs = $("thumbs");
+        thumbs.innerHTML = "";
+        game.boards.forEach((_, i) => thumbs.appendChild(createThumb(i + 1, () => selectBoard(i))));
+
+        $("game-view").classList.remove("review");
+        $("done-btn").classList.remove("hidden");
+        $("back-btn").classList.add("hidden");
+        showView("game-view");
+        selectBoard(0);
+        game.boards.forEach((_, i) => updateThumb(i));
+        showList(true);
+
+        tick();
+        game.timerId = setInterval(tick, 250);
+      }
+
+      // Update the timer and end the drawing phase at zero
+      function tick() {
+        const left = Math.max(0, Math.ceil((game.endsAt - Date.now()) / 1000));
+        const text = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+        $("mini-timer").textContent = text;
+        $("list-timer").textContent = text;
+        if (left === 0) endDrawing();
+      }
+
+      // Stop drawing, hide the list and ask to pass the phone on
+      function endDrawing() {
+        clearInterval(game.timerId);
+        if (game.phase !== "draw") return;
+        game.phase = "review";
+        stroke = null;
+        showList(false);
+        $("timeup-dialog").showModal();
+      }
+
+      // Show the preview of all non-empty canvases
+      function showReview() {
+        const grid = $("review-grid");
+        grid.innerHTML = "";
+        const drawn = game.boards.map((b, i) => i).filter((i) => game.boards[i].strokes.length > 0);
+        $("review-empty").classList.toggle("view-hidden", drawn.length > 0);
+        $("review-topic").textContent = game.topic;
+        showView("review-view");
+
+        drawn.forEach((boardIndex, n) => {
+          const btn = createThumb(`Zeichnung ${n + 1}`, () => openForGuessing(boardIndex, n));
+          grid.appendChild(btn);
+          renderThumb(btn.querySelector("canvas"), game.boards[boardIndex].strokes);
+        });
+      }
+
+      // Open a canvas full screen for the guessing player (no drawing)
+      function openForGuessing(boardIndex, n) {
+        $("game-view").classList.add("review");
+        $("done-btn").classList.add("hidden");
+        $("back-btn").classList.remove("hidden");
+        showView("game-view");
+        fitCanvasSize(canvas);
+        const board = game.boards[boardIndex];
+        board.view = fitView(board.strokes, canvas.clientWidth, canvas.clientHeight, 24);
+        game.active = boardIndex;
+        $("board-label").textContent = `${game.topic} · ${n + 1}`;
+        requestRender();
+      }
+
+      function restart() {
+        if (!confirm("Neues Spiel starten? Die Zeichnungen werden gelöscht.")) return;
+        clearInterval(game.timerId);
+        game.phase = "setup";
+        game.boards = [];
+        showView("setup-view");
+      }
+
+      /* ========================================
+         Event wiring
+      ======================================== */
+      document.querySelectorAll("[data-level]").forEach((btn) => {
+        btn.addEventListener("click", () => startGame(btn.dataset.level));
+      });
+      $("mini-list").addEventListener("click", () => showList(true));
+      $("minimize-btn").addEventListener("click", () => showList(false));
+      $("done-btn").addEventListener("click", () => {
+        if (confirm("Zeichnen jetzt beenden?")) endDrawing();
+      });
+      $("back-btn").addEventListener("click", showReview);
+      $("restart-btn").addEventListener("click", restart);
+      $("timeup-ok").addEventListener("click", () => {
+        $("timeup-dialog").close();
+        showReview();
+      });
+      // Escape must not skip the hand-over step
+      $("timeup-dialog").addEventListener("cancel", (e) => e.preventDefault());
+
+      // Restore the last timer setting
+      const savedMinutes = localStorage.getItem(STORAGE_TIMER);
+      $("timer-select").value = savedMinutes || "5";
+    </script>
+  </body>
+</html>

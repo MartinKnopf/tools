@@ -1,5 +1,5 @@
 // Service Worker for Static Tools PWA
-const CACHE_NAME = 'static-tools-v30';
+const CACHE_NAME = 'static-tools-v31';
 
 // Files to cache on install
 const PRECACHE_URLS = [
@@ -65,6 +65,9 @@ const PRECACHE_URLS = [
   '/tools/fridrich/index.html',
 
   '/tools/backwards/index.html',
+
+  '/tools/scribbles/index.html',
+  '/tools/scribbles/words.js',
 ];
 
 // Install event - cache core assets
