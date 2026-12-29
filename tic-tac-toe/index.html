@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="theme-color" content="#574747" />
+    <meta name="theme-color" content="#f0c9a4" />
     <title>Tic Tac Toe</title>
     <link rel="manifest" href="../manifest.json" />
     <link rel="apple-touch-icon" href="../icons/icon-192.png" />
@@ -15,182 +15,176 @@
     />
     <script src="https://unpkg.com/@knadh/oat/oat.min.js" defer></script>
     <link rel="stylesheet" href="../style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.162.0/build/three.module.min.js",
+          "three/addons/": "https://unpkg.com/three@0.162.0/examples/jsm/"
+        }
+      }
+    </script>
     <style>
-      .mode-selector button.active {
-        opacity: 1;
+      /* Clay look for the whole page: oat's variables in the colors of the scene */
+      body {
+        --background: #f0c9a4;
+        --foreground: #4a3028;
+        --card: #f6ead6;
+        --primary: #a94a37;
+        --primary-foreground: #fff6ea;
+        --secondary: #f6ead6;
+        --secondary-foreground: #4a3028;
+        --muted-foreground: #6b4c3f;
+        --accent: #fff6ea;
+        --border: #c9a27f;
+        --input: #c9a27f;
+        --ring: #4a3028;
+        --clay-x: #a03f2c;
+        --clay-o: #285d80;
+        --clay-win: #f0b63f;
+        --radius-medium: 0.9rem;
+        --font-sans: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Nunito, system-ui, sans-serif;
+        --font-medium: 700;
       }
 
-      .mode-selector button:not(.active) {
-        opacity: 0.5;
+      /* Buttons look pressed from clay: light on top, a solid lip below that collapses on press */
+      main button:not(.cell) {
+        --lip: color-mix(in srgb, var(--primary), black 30%);
+        border-color: transparent;
+        box-shadow:
+          inset 0 2px 3px rgb(255 255 255 / 0.35),
+          inset 0 -2px 4px rgb(0 0 0 / 0.12),
+          0 4px 0 var(--lip),
+          0 7px 9px rgb(74 48 40 / 0.25);
+      }
+
+      main button.outline:not(.cell) {
+        --lip: var(--border);
+        background-color: var(--card);
+      }
+
+      main button:not(.cell):active {
+        transform: translateY(4px);
+        box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.2), 0 0 0 var(--lip);
+      }
+
+      /* Title image */
+      h1 {
+        margin: 0 0 var(--space-2);
+      }
+
+      h1 img {
+        width: min(20rem, 80%);
+        height: auto;
       }
 
       /* Status display */
       .status {
         min-height: 1.8em;
+        font-weight: var(--font-bold);
       }
 
-      /* Game board */
+      /* Board: the clay scene with nine see-through buttons on top of it */
       .board {
+        position: relative;
+        width: min(100%, 75svh);
+        margin-inline: auto;
+        aspect-ratio: 4 / 3;
+      }
+
+      .board canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        /* Fade the edges of the scene into the page */
+        mask-image:
+          linear-gradient(to right, transparent, black 6%, black 94%, transparent),
+          linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+        mask-composite: intersect;
+      }
+
+      .board .note {
+        position: absolute;
+        inset: 0;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-        max-width: 320px;
-        margin: 0 auto;
-        aspect-ratio: 1;
+        place-items: center;
+        pointer-events: none;
       }
 
       .cell {
-        background: var(--card);
-        border: 2px solid var(--border);
-        border-radius: var(--radius-medium);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        user-select: none;
-        -webkit-tap-highlight-color: transparent;
-        transition: background 0.15s ease, transform 0.1s ease;
-        aspect-ratio: 1;
-        position: relative;
-      }
-
-      .cell:hover:not(.taken):not(.game-over) {
-        background: color-mix(in srgb, var(--primary) 15%, transparent);
-      }
-
-      .cell:active:not(.taken):not(.game-over) {
-        transform: scale(0.95);
-      }
-
-      .cell.taken {
-        cursor: default;
-      }
-
-      .cell.game-over {
-        cursor: default;
-      }
-
-      /* X and O markers */
-      .cell .marker {
-        line-height: 1;
-      }
-
-      .cell .marker.x {
-        color: #e74c3c;
-      }
-
-      .cell .marker.o {
-        color: #3498db;
-      }
-
-      /* Placement animation */
-      @keyframes popPlace {
-        0% { transform: scale(0); opacity: 0; }
-        60% { transform: scale(1.2); }
-        100% { transform: scale(1); opacity: 1; }
-      }
-
-      .cell .marker.animate {
-        animation: popPlace 0.3s ease-out;
-      }
-
-      /* Win line overlay */
-      .board-wrapper {
-        position: relative;
-        display: inline-block;
-        max-width: 320px;
-        width: 100%;
-      }
-
-      .win-line {
         position: absolute;
-        background: rgba(46, 204, 113, 0.85);
-        border-radius: 6px;
-        z-index: 10;
-        pointer-events: none;
-        opacity: 0;
+        padding: 0;
+        touch-action: manipulation;
       }
 
-      /* Win line animation */
-      @keyframes drawLine {
-        0% { opacity: 0; }
-        20% { opacity: 1; }
-        100% { opacity: 1; }
+      .board .cell,
+      .board .cell:hover,
+      .board .cell:active {
+        background: transparent;
+        transform: none;
       }
 
-      @keyframes lineGrow {
-        0% { transform: var(--line-start); }
-        100% { transform: var(--line-end); }
+      .cell .marker {
+        display: none;
       }
 
-      .win-line.visible {
-        animation: drawLine 0.5s ease-out forwards;
+      /* Phones: a taller scene, so the board fills the width */
+      @media (max-width: 600px) {
+        .board {
+          aspect-ratio: 5 / 6;
+          width: min(100%, 70svh);
+        }
       }
 
-      /* Winning cell pulse */
-      @keyframes winPulse {
-        0% { transform: scale(1); }
-        50% { transform: scale(1.08); }
-        100% { transform: scale(1); }
+      /* Flat board, used when the 3D scene can't be loaded */
+      .board.flat {
+        display: grid;
+        grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+        gap: var(--space-2);
+        max-width: 320px;
+        aspect-ratio: 1;
       }
 
-      .cell.win-cell {
-        animation: winPulse 0.6s ease-in-out 0.3s 2;
-        border-color: #2ecc71;
-        background: rgba(46, 204, 113, 0.15);
+      .board.flat canvas {
+        display: none;
       }
 
-      /* Draw animation */
-      @keyframes shake {
-        0%, 100% { transform: translateX(0); }
-        20% { transform: translateX(-4px); }
-        40% { transform: translateX(4px); }
-        60% { transform: translateX(-4px); }
-        80% { transform: translateX(4px); }
+      .board.flat .cell {
+        position: static;
+        background: var(--card);
       }
 
-      .board.draw-anim .cell {
-        animation: shake 0.5s ease-in-out;
+      .board.flat .cell.win-cell {
+        background: var(--clay-win);
+      }
+
+      .board.flat .marker {
+        display: inline;
+        font-size: var(--text-1);
       }
 
       /* Scoreboard */
       .scoreboard {
         display: flex;
         justify-content: center;
-        gap: 1.5rem;
-      }
-
-      .score-item {
-        text-align: center;
+        gap: var(--space-6);
       }
 
       .score-label {
         color: var(--muted-foreground);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
       }
 
-      .score-value.x { color: #e74c3c; }
-      .score-value.o { color: #3498db; }
-      .score-value.draw { color: var(--muted-foreground); }
-
-      .mode-selector button,
-      .difficulty-selector button {
-        width: auto;
+      .score-value {
+        font-size: var(--text-3);
+        font-weight: var(--font-bold);
       }
 
-      .difficulty-selector button.active {
-        opacity: 1;
-      }
-
-      .difficulty-selector button:not(.active) {
-        opacity: 0.5;
-      }
+      .x { color: var(--clay-x); }
+      .o { color: var(--clay-o); }
     </style>
   </head>
-  <body data-theme="dark">
-    <main class="container text-center">
-      <h1>Tic Tac Toe</h1>
+  <body data-theme="light">
+    <main class="container align-center">
+      <h1><img src="title.webp" width="800" height="96" alt="Tic Tac Toe" /></h1>
 
       <!-- Mode selector -->
       <div class="flex flex-wrap gap-md justify-center mb-4">
@@ -217,7 +211,7 @@
           <label>1. Send this code to your friend
             <textarea id="hostOffer" rows="3" readonly></textarea>
           </label>
-          <button id="btnCopyOffer" class="outline">Copy code</button>
+          <button id="btnCopyOffer" class="outline mb-4">Copy code</button>
           <label>2. Paste your friend's reply code
             <textarea id="hostAnswer" rows="3"></textarea>
           </label>
@@ -228,14 +222,14 @@
           <label>1. Paste the host's code
             <textarea id="joinOffer" rows="3"></textarea>
           </label>
-          <button id="btnCreateAnswer">Create reply code</button>
+          <button id="btnCreateAnswer" class="mb-4">Create reply code</button>
           <label>2. Send this reply code back to the host
             <textarea id="joinAnswer" rows="3" readonly></textarea>
           </label>
           <button id="btnCopyAnswer" class="outline">Copy code</button>
         </div>
 
-        <button id="btnLeave" class="hidden outline" data-variant="secondary">Cancel</button>
+        <button id="btnLeave" class="hidden outline mt-4" data-variant="secondary">Cancel</button>
       </section>
 
       <!-- Scoreboard -->
@@ -255,22 +249,21 @@
       </div>
 
       <!-- Status -->
-      <div class="status" id="status">Your turn (X)</div>
+      <div class="status" id="status" role="status">Your turn (X)</div>
 
-      <!-- Board -->
-      <div class="board-wrapper">
-        <div class="board" id="board">
-          <div class="cell" data-index="0"></div>
-          <div class="cell" data-index="1"></div>
-          <div class="cell" data-index="2"></div>
-          <div class="cell" data-index="3"></div>
-          <div class="cell" data-index="4"></div>
-          <div class="cell" data-index="5"></div>
-          <div class="cell" data-index="6"></div>
-          <div class="cell" data-index="7"></div>
-          <div class="cell" data-index="8"></div>
-        </div>
-        <div class="win-line" id="winLine"></div>
+      <!-- Board: the canvas shows the clay, the buttons take the input -->
+      <div class="board mb-4" id="board">
+        <canvas id="clayCanvas" aria-hidden="true"></canvas>
+        <button class="cell ghost" data-index="0" aria-label="Cell 1, empty"></button>
+        <button class="cell ghost" data-index="1" aria-label="Cell 2, empty"></button>
+        <button class="cell ghost" data-index="2" aria-label="Cell 3, empty"></button>
+        <button class="cell ghost" data-index="3" aria-label="Cell 4, empty"></button>
+        <button class="cell ghost" data-index="4" aria-label="Cell 5, empty"></button>
+        <button class="cell ghost" data-index="5" aria-label="Cell 6, empty"></button>
+        <button class="cell ghost" data-index="6" aria-label="Cell 7, empty"></button>
+        <button class="cell ghost" data-index="7" aria-label="Cell 8, empty"></button>
+        <button class="cell ghost" data-index="8" aria-label="Cell 9, empty"></button>
+        <div class="note" id="clayNote">Rolling the clay...</div>
       </div>
 
       <!-- Actions -->
@@ -310,13 +303,16 @@
       var myMark = 'X';
       var connected = false;
 
+      /* Clay scene, set by attachClay() once it has loaded */
+      var clay = null;
+      var pointedCell = -1;    // cell under the mouse or with keyboard focus
+
       /* ===========================
          DOM references
          =========================== */
       var boardEl = document.getElementById('board');
       var cells = boardEl.querySelectorAll('.cell');
       var statusEl = document.getElementById('status');
-      var winLineEl = document.getElementById('winLine');
       var scoreXEl = document.getElementById('scoreX');
       var scoreOEl = document.getElementById('scoreO');
       var scoreDrawEl = document.getElementById('scoreDraw');
@@ -411,6 +407,7 @@
 
       function updateStatus() {
         if (gameOver) return;
+        updateTurn();
 
         if (mode === 'bot') {
           if (currentPlayer === 'X') {
@@ -434,36 +431,50 @@
       /* ===========================
          Board rendering
          =========================== */
-      function renderBoard() {
-        for (var i = 0; i < 9; i++) {
-          var cell = cells[i];
-          cell.innerHTML = '';
-          cell.classList.remove('taken', 'game-over', 'win-cell');
 
-          if (board[i]) {
-            var marker = document.createElement('span');
-            marker.className = 'marker ' + board[i].toLowerCase();
-            marker.textContent = board[i];
-            cell.appendChild(marker);
-            cell.classList.add('taken');
-          }
-        }
-
-        // Hide win line
-        winLineEl.classList.remove('visible');
-        winLineEl.style.cssText = '';
-        boardEl.classList.remove('draw-anim');
-      }
-
-      /* Place a marker with animation */
-      function placeMarker(index) {
+      /* Update the button of one cell: its label for screen readers and its mark for the flat board */
+      function renderCell(index) {
         var cell = cells[index];
         cell.innerHTML = '';
-        var marker = document.createElement('span');
-        marker.className = 'marker ' + currentPlayer.toLowerCase() + ' animate';
-        marker.textContent = currentPlayer;
-        cell.appendChild(marker);
-        cell.classList.add('taken');
+        cell.classList.remove('win-cell');
+        cell.setAttribute('aria-label', 'Cell ' + (index + 1) + ', ' + (board[index] || 'empty'));
+
+        if (board[index]) {
+          var marker = document.createElement('span');
+          marker.className = 'marker ' + board[index].toLowerCase();
+          marker.textContent = board[index];
+          cell.appendChild(marker);
+        }
+      }
+
+      function renderBoard() {
+        for (var i = 0; i < 9; i++) renderCell(i);
+        if (clay) clay.clear();
+      }
+
+      function placeMarker(index) {
+        renderCell(index);
+        if (clay) clay.place(index, currentPlayer);
+      }
+
+      /* Tell the clay players whose turn it is and which free cell is pointed at */
+      function updateTurn() {
+        if (!clay) return;
+        var active = !gameOver && (mode !== 'online' || connected);
+        clay.setTurn(active ? currentPlayer : null);
+        clay.hover(canPlay(pointedCell) ? pointedCell : -1);
+      }
+
+      /* Hand the running game over to the clay scene */
+      function attachClay(view) {
+        clay = view;
+        for (var i = 0; i < 9; i++) {
+          if (board[i]) clay.place(i, board[i], true);
+        }
+        updateTurn();
+        var result = checkWin(board);
+        if (result) clay.win(result.combo, result.winner);
+        else if (gameOver) clay.draw();
       }
 
       /* ===========================
@@ -473,7 +484,7 @@
         for (var i = 0; i < WIN_COMBOS.length; i++) {
           var combo = WIN_COMBOS[i];
           if (b[combo[0]] && b[combo[0]] === b[combo[1]] && b[combo[1]] === b[combo[2]]) {
-            return { winner: b[combo[0]], combo: combo, index: i };
+            return { winner: b[combo[0]], combo: combo };
           }
         }
         return null;
@@ -484,53 +495,17 @@
       }
 
       /* ===========================
-         Win line animation
-         =========================== */
-      function showWinLine(comboIndex) {
-        var boardRect = boardEl.getBoundingClientRect();
-        var wrapperRect = boardEl.parentElement.getBoundingClientRect();
-
-        /* Calculate cell centers based on the combo index */
-        var combo = WIN_COMBOS[comboIndex];
-        var startCell = cells[combo[0]].getBoundingClientRect();
-        var endCell = cells[combo[2]].getBoundingClientRect();
-
-        var startX = startCell.left + startCell.width / 2 - wrapperRect.left;
-        var startY = startCell.top + startCell.height / 2 - wrapperRect.top;
-        var endX = endCell.left + endCell.width / 2 - wrapperRect.left;
-        var endY = endCell.top + endCell.height / 2 - wrapperRect.top;
-
-        var dx = endX - startX;
-        var dy = endY - startY;
-        var length = Math.sqrt(dx * dx + dy * dy);
-        var angle = Math.atan2(dy, dx) * (180 / Math.PI);
-
-        var lineThickness = 6;
-
-        winLineEl.style.width = length + 'px';
-        winLineEl.style.height = lineThickness + 'px';
-        winLineEl.style.left = startX + 'px';
-        winLineEl.style.top = (startY - lineThickness / 2) + 'px';
-        winLineEl.style.transformOrigin = '0 50%';
-        winLineEl.style.transform = 'rotate(' + angle + 'deg) scaleX(0)';
-        winLineEl.style.transition = 'transform 0.4s ease-out';
-        winLineEl.classList.add('visible');
-
-        /* Trigger the grow animation */
-        requestAnimationFrame(function() {
-          requestAnimationFrame(function() {
-            winLineEl.style.transform = 'rotate(' + angle + 'deg) scaleX(1)';
-          });
-        });
-      }
-
-      /* ===========================
          Game flow
          =========================== */
+      function canPlay(index) {
+        if (index < 0 || gameOver || board[index] || botThinking) return false;
+        if (mode === 'bot' && currentPlayer === 'O') return false;
+        if (mode === 'online' && (!connected || currentPlayer !== myMark)) return false;
+        return true;
+      }
+
       function handleCellClick(index) {
-        if (gameOver || board[index] || botThinking) return;
-        if (mode === 'bot' && currentPlayer === 'O') return;
-        if (mode === 'online' && (!connected || currentPlayer !== myMark)) return;
+        if (!canPlay(index)) return;
 
         makeMove(index);
         if (mode === 'online') sendMessage({ type: 'move', index: index });
@@ -561,7 +536,7 @@
           botThinking = true;
           setTimeout(function() {
             botMove();
-          }, 400);
+          }, 700);
         }
       }
 
@@ -571,18 +546,12 @@
         updateScoreboard();
         saveState();
 
-        /* Mark cells as game-over */
-        for (var i = 0; i < 9; i++) {
-          cells[i].classList.add('game-over');
-        }
-
         /* Highlight winning cells */
         for (var j = 0; j < result.combo.length; j++) {
           cells[result.combo[j]].classList.add('win-cell');
         }
 
-        /* Draw win line */
-        showWinLine(result.index);
+        if (clay) clay.win(result.combo, result.winner);
 
         /* Update status */
         if (mode === 'bot') {
@@ -600,11 +569,7 @@
         updateScoreboard();
         saveState();
 
-        for (var i = 0; i < 9; i++) {
-          cells[i].classList.add('game-over');
-        }
-
-        boardEl.classList.add('draw-anim');
+        if (clay) clay.draw();
         statusEl.textContent = "It's a draw!";
       }
 
@@ -867,14 +832,23 @@
          Event listeners
          =========================== */
 
-      /* Cell clicks */
-      for (var i = 0; i < cells.length; i++) {
-        (function(index) {
-          cells[index].addEventListener('click', function() {
-            handleCellClick(index);
-          });
-        })(i);
+      /* Cell clicks, and pointing at a cell with the mouse or the keyboard */
+      function pointAt(index) {
+        pointedCell = index;
+        updateTurn();
       }
+
+      cells.forEach(function(cell, index) {
+        cell.addEventListener('click', function() { handleCellClick(index); });
+        cell.addEventListener('pointerenter', function(e) {
+          if (e.pointerType === 'mouse') pointAt(index);
+        });
+        cell.addEventListener('pointerleave', function() { pointAt(-1); });
+        cell.addEventListener('focus', function() {
+          if (cell.matches(':focus-visible')) pointAt(index);
+        });
+        cell.addEventListener('blur', function() { pointAt(-1); });
+      });
 
       /* Mode toggles */
       function setMode(newMode) {
@@ -939,6 +913,66 @@
       updateDifficultyUI();
       updateScoreboard();
       updateStatus();
+    </script>
+
+    <!-- Clay scene, drawn with three.js and the claymation kit in clay/ -->
+    <script type="module">
+      const canvas = document.getElementById('clayCanvas');
+      const note = document.getElementById('clayNote');
+
+      try {
+        const { mountStage } = await import('./clay/stage/stage.js');
+        const stage = await mountStage({
+          scene: './scene.js',
+          canvas,
+          overrides: { lens: { vignette: 0 } },
+        });
+
+        /* Continue the page in the color of the scene's backdrop */
+        document.body.style.setProperty('--background', stage.sample(0.5, 0.03));
+
+        /* Keep the cell buttons on top of the clay cells */
+        const placeButtons = () => {
+          stage.live.cellRects().forEach((rect, i) => {
+            for (const side of ['left', 'top', 'width', 'height']) {
+              cells[i].style[side] = rect[side] * 100 + '%';
+            }
+          });
+        };
+        new ResizeObserver(placeButtons).observe(canvas);
+        placeButtons();
+
+        /* Animate only while the board can be seen. With reduced motion, animate
+           only the first seconds after something happened. */
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        let visible = true;
+        let calmTimer = 0;
+        const updatePlaying = () => {
+          clearTimeout(calmTimer);
+          if (!visible) return stage.pause();
+          stage.play();
+          if (calm.matches) calmTimer = setTimeout(stage.pause, 3500);
+        };
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          updatePlaying();
+        }).observe(canvas);
+
+        /* Every call from the game wakes the scene */
+        const view = {};
+        for (const name of ['place', 'clear', 'setTurn', 'win', 'draw', 'hover']) {
+          view[name] = (...args) => {
+            stage.live[name](...args);
+            updatePlaying();
+          };
+        }
+        attachClay(view);
+      } catch (error) {
+        /* No WebGL or no network: play on the flat board */
+        console.warn('Clay scene not available, using the flat board', error);
+        boardEl.classList.add('flat');
+      }
+      note.remove();
     </script>
   </body>
 </html>
