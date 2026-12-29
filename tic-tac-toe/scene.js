@@ -1,4 +1,4 @@
-// "A cream clay board on a tabletop with a rolled # grid. Red X and blue O pieces drop onto it, while a red and a
+// "A cream clay board on a tabletop with a rolled # grid. Red X and blue O pieces are rolled and bent into shape on it, while a red and a
 // blue clay player sit behind the board, watch every move and hop when they win."
 //
 // This file is only the clay view. The rules live in index.html, which drives the view through the functions that
@@ -33,6 +33,7 @@ const MARKS = { scale: 3.2, detail: 1.8, prints: 0.9, grip: 0.45 };
 const PITCH = 1.1;     // distance between two cell centers
 const TOP = 0.28;      // height of the board surface
 const BEAT = 1 / 12;   // one stop-motion frame
+const BUILD = 10 * BEAT; // time it takes to model a marker
 
 const cellX = (i) => ((i % 3) - 1) * PITCH;
 const cellZ = (i) => (Math.floor(i / 3) - 1) * PITCH;
@@ -40,14 +41,14 @@ const cellZ = (i) => (Math.floor(i / 3) - 1) * PITCH;
 /* Moves shown by the headless renderer, which has no game attached: [time, action] */
 const DEMO = [
   [0.0, (v) => v.setTurn('X')],
-  [0.5, (v) => { v.place(4, 'X'); v.setTurn('O'); }],
-  [1.0, (v) => { v.place(1, 'O'); v.setTurn('X'); }],
-  [1.5, (v) => { v.place(0, 'X'); v.setTurn('O'); }],
-  [2.0, (v) => { v.place(8, 'O'); v.setTurn('X'); }],
-  [2.5, (v) => { v.place(6, 'X'); v.setTurn('O'); }],
-  [3.0, (v) => { v.place(2, 'O'); v.setTurn('X'); }],
-  [3.5, (v) => { v.place(3, 'X'); v.win([0, 3, 6], 'X'); }],
-  [6.0, (v) => { v.clear(); v.setTurn('X'); }],
+  [1.0, (v) => { v.place(4, 'X'); v.setTurn('O'); }],
+  [2.0, (v) => { v.place(1, 'O'); v.setTurn('X'); }],
+  [3.0, (v) => { v.place(0, 'X'); v.setTurn('O'); }],
+  [4.0, (v) => { v.place(8, 'O'); v.setTurn('X'); }],
+  [5.0, (v) => { v.place(6, 'X'); v.setTurn('O'); }],
+  [6.0, (v) => { v.place(2, 'O'); v.setTurn('X'); }],
+  [7.0, (v) => { v.place(3, 'X'); v.win([0, 3, 6], 'X'); }],
+  [12.0, (v) => { v.clear(); v.setTurn('X'); }],
 ];
 
 export function build({ THREE, kit, scene, camera, aspect, headless }) {
@@ -113,6 +114,39 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
     O: piece(shapeO, box, COLORS.O, { seed: 12, detail: 64, dents: 4, lumps: 1.4, material: MARKS }),
   };
 
+  /* Every marker is modelled on the board: a stop-motion replacement series, one sculpt per frame.
+     The clay gets thinner as it gets longer, so its volume stays about the same. */
+  const lerp = (a, b, q) => a + (b - a) * q;
+
+  /* X: a ball is rolled out into the first coil, then a second one is rolled out across it */
+  const coil1 = (q) => sd.coil([-1, 0, 1].map((e) => [e * 0.27 * q, lerp(0.19, 0.105, q), e * 0.27 * q]), lerp(0.19, 0.11, q));
+  const coil2 = (q) => sd.coil([-1, 0, 1].map((e) => [-e * 0.27 * q, lerp(0.3, e ? 0.1 : 0.15, q), e * 0.27 * q]), lerp(0.17, 0.11, q));
+  const stagesX = [
+    coil1(0), coil1(0.35), coil1(0.7), coil1(1),
+    op.blend(0.02, coil1(1), coil2(0)), op.blend(0.02, coil1(1), coil2(0.35)), op.blend(0.03, coil1(1), coil2(0.7)),
+  ];
+
+  /* O: a ball is rolled out into a snake, then the snake is bent round until its ends meet */
+  const snake = (length, bend, radius) => {
+    const R = length / bend;
+    const shift = R * (1 - bend / (Math.PI * 2));
+    const points = [];
+    for (let i = 0; i <= 20; i++) {
+      const a = (i / 20 - 0.5) * bend;
+      points.push([Math.sin(a) * R, radius, Math.cos(a) * R - shift]);
+    }
+    return sd.coil(points, radius);
+  };
+  const stagesO = [
+    sd.sphere(0, 0.23, 0, 0.23), snake(0.3, 0.1, 0.19), snake(0.62, 0.2, 0.15),
+    snake(0.95, 1.2, 0.13), snake(1.2, 2.7, 0.12), snake(1.4, 4, 0.112), snake(1.55, 5.2, 0.108),
+  ];
+
+  const stageBox = [-0.56, 0, -0.56, 0.56, 0.56, 0.56];
+  const sculptStages = (shapes, player, seed) => shapes.map((shape) =>
+    piece(shape, stageBox, COLORS[player], { seed, detail: 50, dents: 2, lumps: 1.2, material: MARKS }).geometry);
+  const stages = { X: sculptStages(stagesX, 'X', 11), O: sculptStages(stagesO, 'O', 12) };
+
   /* One piece per cell and player. They wait hidden until they are placed. */
   const makePiece = (player, i) => {
     const group = new THREE.Group();
@@ -122,7 +156,7 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
     group.position.set(cellX(i) + Math.sin(i * 5.1) * 0.02, TOP, cellZ(i) + Math.cos(i * 3.7) * 0.02);
     group.visible = false;
     scene.add(group);
-    return { group, cell: i, placedAt: null, clearedAt: null };
+    return { group, mesh, cell: i, placedAt: null, clearedAt: null };
   };
   const pieces = { X: [], O: [] };
   for (let i = 0; i < 9; i++) for (const p of ['X', 'O']) pieces[p].push(makePiece(p, i));
@@ -244,7 +278,7 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
   const next = () => now + BEAT;
 
   const view = {
-    /* Drop a piece onto the board. With instant it is simply there. */
+    /* Model a piece on the board. With instant it is simply there. */
     place(cell, player, instant) {
       const p = pieces[player][cell];
       p.placedAt = instant ? -10 : next();
@@ -258,15 +292,15 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
       lastCell = 4;
     },
     setTurn(player) {
-      if (turn !== player) turnAt = next() + 0.5;
+      if (turn !== player) turnAt = next() + BUILD;
       turn = player;
     },
     win(combo, winner) {
-      result = { winner, combo, at: next() + 0.4 };
+      result = { winner, combo, at: next() + BUILD };
       turn = null;
     },
     draw() {
-      result = { winner: null, combo: [], at: next() + 0.4 };
+      result = { winner: null, combo: [], at: next() + BUILD };
       turn = null;
     },
     hover(cell) { hovered = cell; },
@@ -291,8 +325,8 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
      Poses
      =========================== */
 
-  /* Falling in, squashing on contact, then settling: height and squash per frame */
-  const DROP = [[1.3, 1.2], [0.75, 1.25], [0.2, 1.2], [0, 0.55], [0, 0.72], [0.05, 1.14], [0, 0.93], [0, 1.03]];
+  /* Once a marker has its final shape it is pressed onto the board: squash per frame */
+  const PRESS = [0.72, 0.85, 1.08];
 
   function posePiece(p, player, t) {
     const age = p.placedAt === null ? -1 : t - p.placedAt;
@@ -314,7 +348,15 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
     }
 
     const step = Math.round(age / BEAT);
-    let [y, s] = step < DROP.length ? DROP[step] : [0, 1];
+    const series = stages[player];
+    let y = 0;
+    let s = PRESS[step - series.length] || 1;
+
+    /* Show the clay of this frame. It pops up small and wiggles back and forth while it is rolled. */
+    const modelling = step < series.length;
+    p.mesh.geometry = modelling ? series[step] : master[player].geometry;
+    p.mesh.position.x = modelling && step > 0 ? (step % 2 ? 0.035 : -0.035) : 0;
+    if (step === 0) s = 0.8;
 
     /* After a win the three winners hop in turn, the others sag. A draw flattens everybody a little. */
     if (result && p.clearedAt === null && t >= result.at) {
