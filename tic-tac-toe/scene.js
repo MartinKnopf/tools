@@ -2,15 +2,16 @@
 // blue clay player sit behind the board, watch every move and hop when they win."
 //
 // This file is only the clay view. The rules live in index.html, which drives the view through the functions that
-// build() returns. All motion happens in update(t), 12 poses a second.
+// build() returns. All motion happens in update(t). stage.js shows it on the page.
 
 export const meta = {
   size: [1280, 960],
+  fps: 30,
   loop: false,
   still: 0,
   light: 'studio',
   set: { backdrop: 0xeccdac, size: 7, back: 5.5, shadowSize: 4.2 },
-  lens: { focus: 0.52, band: 0.42, blur: 1.6, vignette: 0.12, grain: 0.015 },
+  lens: false,
 };
 
 /* ===========================
@@ -32,7 +33,8 @@ const MARKS = { scale: 3.2, detail: 1.8, prints: 0.9, grip: 0.45 };
 
 const PITCH = 1.1;     // distance between two cell centers
 const TOP = 0.28;      // height of the board surface
-const BEAT = 1 / 12;   // one stop-motion frame
+const BEAT = 1 / 12;   // length of one stop-motion pose
+const STAGE = 1 / 20;  // time each modelling stage of a marker is shown
 const BUILD = 10 * BEAT; // time it takes to model a marker
 
 const cellX = (i) => ((i % 3) - 1) * PITCH;
@@ -67,7 +69,7 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
      Board
      =========================== */
   const slab = piece(sd.box(0, 0.14, 0, 1.72, 0.14, 1.72, 0.12), [-1.9, 0, -1.9, 1.9, 0.42, 1.9], COLORS.board,
-    { seed: 2, detail: 24, dents: 9, flats: 14, lumps: 1.3, material: { scale: 2.4, detail: 1.7, prints: 0.9, grip: 0.45 } });
+    { seed: 2, detail: 20, dents: 9, flats: 14, lumps: 1.3, material: { scale: 2.4, detail: 1.7, prints: 0.9, grip: 0.45 } });
   scene.add(slab);
 
   /* Four rolled coils, two of them laid across the other two */
@@ -90,7 +92,7 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
     roll([half, 0.31, -1.5], [half, 0.31, 1.54], 2.1),
     roll([-1.53, 0.35, -half], [1.5, 0.35, -half], 1.2),
     roll([-1.5, 0.35, half], [1.53, 0.35, half], 3.3)),
-  [-1.75, 0.18, -1.75, 1.75, 0.52, 1.75], COLORS.grid, { seed: 5, detail: 44, lumps: 1.2, dents: 3, floor: null, material: MARKS });
+  [-1.75, 0.18, -1.75, 1.75, 0.52, 1.75], COLORS.grid, { seed: 5, detail: 36, lumps: 1.2, dents: 3, floor: null, material: MARKS });
   scene.add(grid);
 
   /* ===========================
@@ -110,20 +112,22 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
 
   const box = [-0.48, 0, -0.48, 0.48, 0.34, 0.48];
   const master = {
-    X: piece(shapeX, box, COLORS.X, { seed: 11, detail: 64, dents: 3, lumps: 1.4, material: MARKS }),
-    O: piece(shapeO, box, COLORS.O, { seed: 12, detail: 64, dents: 4, lumps: 1.4, material: MARKS }),
+    X: piece(shapeX, box, COLORS.X, { seed: 11, detail: 46, dents: 3, lumps: 1.4, material: MARKS }),
+    O: piece(shapeO, box, COLORS.O, { seed: 12, detail: 46, dents: 4, lumps: 1.4, material: MARKS }),
   };
 
-  /* Every marker is modelled on the board: a stop-motion replacement series, one sculpt per frame.
+  /* Every marker is modelled on the board: a stop-motion replacement series, one sculpt per pose.
      The clay gets thinner as it gets longer, so its volume stays about the same. */
   const lerp = (a, b, q) => a + (b - a) * q;
 
   /* X: a ball is rolled out into the first coil, then a second one is rolled out across it */
   const coil1 = (q) => sd.coil([-1, 0, 1].map((e) => [e * 0.27 * q, lerp(0.19, 0.105, q), e * 0.27 * q]), lerp(0.19, 0.11, q));
   const coil2 = (q) => sd.coil([-1, 0, 1].map((e) => [-e * 0.27 * q, lerp(0.3, e ? 0.1 : 0.15, q), e * 0.27 * q]), lerp(0.17, 0.11, q));
+  const steps = [0, 0.17, 0.35, 0.52, 0.7, 0.85];
   const stagesX = [
-    coil1(0), coil1(0.35), coil1(0.7), coil1(1),
-    op.blend(0.02, coil1(1), coil2(0)), op.blend(0.02, coil1(1), coil2(0.35)), op.blend(0.03, coil1(1), coil2(0.7)),
+    ...steps.map(coil1),
+    coil1(1),
+    ...steps.map((q) => op.blend(0.02, coil1(1), coil2(q))),
   ];
 
   /* O: a ball is rolled out into a snake, then the snake is bent round until its ends meet */
@@ -137,14 +141,16 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
     }
     return sd.coil(points, radius);
   };
-  const stagesO = [
-    sd.sphere(0, 0.23, 0, 0.23), snake(0.3, 0.1, 0.19), snake(0.62, 0.2, 0.15),
-    snake(0.95, 1.2, 0.13), snake(1.2, 2.7, 0.12), snake(1.4, 4, 0.112), snake(1.55, 5.2, 0.108),
-  ];
+  /* Length, bend and radius of the snake at its key poses, with one pose in between each pair */
+  const keys = [[0.05, 0.1, 0.22], [0.3, 0.1, 0.19], [0.62, 0.2, 0.15], [0.95, 1.2, 0.13], [1.2, 2.7, 0.12], [1.4, 4, 0.112], [1.55, 5.2, 0.108]];
+  const stagesO = keys.flatMap((key, i) => {
+    const after = keys[i + 1];
+    return after ? [snake(...key), snake(...key.map((n, k) => (n + after[k]) / 2))] : [snake(...key)];
+  });
 
   const stageBox = [-0.56, 0, -0.56, 0.56, 0.56, 0.56];
   const sculptStages = (shapes, player, seed) => shapes.map((shape) =>
-    piece(shape, stageBox, COLORS[player], { seed, detail: 50, dents: 2, lumps: 1.2, material: MARKS }).geometry);
+    piece(shape, stageBox, COLORS[player], { seed, detail: 40, dents: 2, lumps: 1.2, material: MARKS }).geometry);
   const stages = { X: sculptStages(stagesX, 'X', 11), O: sculptStages(stagesO, 'O', 12) };
 
   /* One piece per cell and player. They wait hidden until they are placed. */
@@ -177,8 +183,8 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
   const ballShape = sd.sphere(0, 0.1, 0, 0.11);
   const ballBox = [-0.16, 0, -0.16, 0.16, 0.26, 0.16];
   const ball = {
-    X: piece(ballShape, ballBox, COLORS.X, { seed: 31, detail: 70, dents: 0 }),
-    O: piece(ballShape, ballBox, COLORS.O, { seed: 32, detail: 70, dents: 0 }),
+    X: piece(ballShape, ballBox, COLORS.X, { seed: 31, detail: 50, dents: 0 }),
+    O: piece(ballShape, ballBox, COLORS.O, { seed: 32, detail: 50, dents: 0 }),
   };
   const hint = { X: ball.X.clone(), O: ball.O.clone() };
   scene.add(hint.X, hint.O);
@@ -199,7 +205,7 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
   const makePlayer = (name, x, seed) => {
     const group = new THREE.Group();
     group.add(piece(op.blend(0.06, torso, arm(-1), arm(1)), [-0.72, 0, -0.5, 0.72, 1.05, 0.62], COLORS[name],
-      { seed, detail: 56, dents: 4, lumps: 1.3, material: MARKS }));
+      { seed, detail: 42, dents: 4, lumps: 1.3, material: MARKS }));
     group.add(piece(op.union(
       op.skin(torso, sd.sphere(-0.235, 0.63, 0.29, 0.07), 0.03, 0.02),
       op.skin(torso, sd.sphere(0.235, 0.63, 0.29, 0.07), 0.03, 0.02)),
@@ -269,13 +275,14 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
   /* ===========================
      View state, changed by the game
      =========================== */
+  let demoStep = 0;
   let now = 0;               // time of the last pose
   let turn = null;           // player to move
   let turnAt = 0;
   let result = null;         // { winner, combo, at }, winner is null for a draw
   let hovered = -1;
   let lastCell = 4;          // where the players look
-  const next = () => now + BEAT;
+  const next = () => now + 1 / meta.fps;
 
   const view = {
     /* Model a piece on the board. With instant it is simply there. */
@@ -347,15 +354,15 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
       return;
     }
 
-    const step = Math.round(age / BEAT);
+    const step = Math.floor(age / STAGE + 1e-6);
     const series = stages[player];
     let y = 0;
     let s = PRESS[step - series.length] || 1;
 
-    /* Show the clay of this frame. It pops up small and wiggles back and forth while it is rolled. */
+    /* Show the clay of this stage. It pops up small and wiggles back and forth while it is rolled. */
     const modelling = step < series.length;
     p.mesh.geometry = modelling ? series[step] : master[player].geometry;
-    p.mesh.position.x = modelling && step > 0 ? (step % 2 ? 0.035 : -0.035) : 0;
+    p.mesh.position.x = modelling ? Math.sin(step * 1.3) * 0.035 : 0;
     if (step === 0) s = 0.8;
 
     /* After a win the three winners hop in turn, the others sag. A draw flattens everybody a little. */
@@ -401,7 +408,7 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
     }
 
     /* Blink for two frames every few seconds, each player at their own time */
-    const beat = Math.round(t / BEAT);
+    const beat = Math.floor(t / BEAT);
     const shut = (beat + (name === 'X' ? 0 : 23)) % 47 < 2;
 
     sad.visible = Boolean(result && result.winner && result.winner !== name && t >= result.at);
@@ -424,7 +431,7 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
 
   function update(t) {
     now = t;
-    if (headless) DEMO.forEach(([at, act]) => { if (Math.abs(at - t) < BEAT / 2) act(view); });
+    while (headless && demoStep < DEMO.length && DEMO[demoStep][0] <= t + 1e-6) DEMO[demoStep++][1](view);
 
     pieces.X.forEach((p) => posePiece(p, 'X', t));
     pieces.O.forEach((p) => posePiece(p, 'O', t));
@@ -444,11 +451,14 @@ export function build({ THREE, kit, scene, camera, aspect, headless }) {
     for (const name of ['X', 'O']) {
       hint[name].visible = hovered >= 0 && turn === name;
       if (!hint[name].visible) continue;
-      const up = Math.round(t / BEAT) % 8 < 4;
+      const up = Math.floor(t / BEAT) % 8 < 4;
       hint[name].position.set(cellX(hovered), TOP + (up ? 0.05 : 0), cellZ(hovered));
       squash(hint[name], up ? 1.06 : 0.94);
     }
   }
 
-  return { ...view, update, resize: fit };
+  /* Everything that can move. The stage redraws only where one of these changed. */
+  const movers = [...allPieces.map((p) => p.group), ...pads, hint.X, hint.O, ...players.map((p) => p.group)];
+
+  return { ...view, update, movers, resize: fit };
 }
