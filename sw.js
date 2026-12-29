@@ -1,5 +1,5 @@
 // Service Worker for Static Tools PWA
-const CACHE_NAME = 'static-tools-v32';
+const CACHE_NAME = 'static-tools-v33';
 
 // Files to cache on install
 const PRECACHE_URLS = [
@@ -24,6 +24,17 @@ const PRECACHE_URLS = [
   '/tools/parrot/index.html',
 
   '/tools/tic-tac-toe/index.html',
+  '/tools/tic-tac-toe/title.webp',
+  '/tools/tic-tac-toe/scene.js',
+  '/tools/tic-tac-toe/clay/stage/stage.js',
+  '/tools/tic-tac-toe/clay/lib/claykit.js',
+  '/tools/tic-tac-toe/clay/lib/claywasm.js',
+  '/tools/tic-tac-toe/clay/lib/claypost.js',
+  '/tools/tic-tac-toe/clay/lib/claystage.js',
+  '/tools/tic-tac-toe/clay/lib/claytext.js',
+  '/tools/tic-tac-toe/clay/lib/claydoodle.js',
+  '/tools/tic-tac-toe/clay/lib/claystickers.js',
+  '/tools/tic-tac-toe/clay/lib/clayalive.js',
 
   '/tools/connect-4/index.html',
 
